@@ -1,43 +1,43 @@
 // Main exports for @ownui/ui
-export { default as Button } from "./Button/src/Button";
-export type { ButtonProps } from "./Button/src/Button.types";
+//
+// El agregador re-exporta **desde los paquetes**, no por ruta relativa
+// (`./Button/src/Button`). Con rutas relativas, tsup compilaba el código de
+// cada componente dentro de este bundle y el consumidor que instalara
+// `@ownui/ui` + `@ownui/button` acababa con dos copias de `Loader`,
+// `useDOMRef` y compañía (deuda G-11 del lote 3). Importando por especificador
+// y declarando los `@ownui/*` como externos en `tsup.config.ts`, este paquete
+// es lo que debe ser: un barril de unos pocos cientos de bytes.
+//
+// `export type *` (TS 5.0+) re-exporta sólo los tipos: mantiene la superficie
+// pública de antes —el componente por defecto y sus tipos— sin arrastrar los
+// hooks internos de cada paquete, que se siguen importando desde el suyo.
 
-export { default as Dropdown } from "./Dropdown/src/Dropdown";
-export type { DropdownProps } from "./Dropdown/src/Dropdown.types";
+export { default as Button } from "@ownui/button";
+export type * from "@ownui/button";
 
-export { default as Loader } from "./Loader/src/Loader";
-export type { LoaderProps } from "./Loader/src/Loader.types";
+export { default as Dropdown } from "@ownui/dropdown";
+export type * from "@ownui/dropdown";
 
-// Re-export all component types
-export * from "./Button/src/Button.types";
-export * from "./Dropdown/src/Dropdown.types";
-export * from "./Loader/src/Loader.types";
+export { default as Loader } from "@ownui/loader";
+export type * from "@ownui/loader";
 
-export { default as Input } from "./Input/src/Input";
-export type { InputProps } from "./Input/src/Input.types";
-export * from "./Input/src/Input.types";
+export { default as Input } from "@ownui/input";
+export type * from "@ownui/input";
 
-export { default as Checkbox } from "./Checkbox/src/Checkbox";
-export { default as CheckboxGroup } from "./Checkbox/src/CheckboxGroup";
-export type { CheckboxProps } from "./Checkbox/src/Checkbox.types";
-export * from "./Checkbox/src/Checkbox.types";
+export { default as Checkbox, CheckboxGroup } from "@ownui/checkbox";
+export type * from "@ownui/checkbox";
 
-export { default as Radio } from "./Radio/src/Radio";
-export { default as RadioGroup } from "./Radio/src/RadioGroup";
-export type { RadioProps } from "./Radio/src/Radio.types";
-export * from "./Radio/src/Radio.types";
+export { default as Radio, RadioGroup } from "@ownui/radio";
+export type * from "@ownui/radio";
 
-export { default as Switch } from "./Switch/src/Switch";
-export type { SwitchProps } from "./Switch/src/Switch.types";
-export * from "./Switch/src/Switch.types";
-export { default as Card } from "./Card/src/Card";
-export type { CardProps } from "./Card/src/Card.types";
-export * from "./Card/src/Card.types";
+export { default as Switch } from "@ownui/switch";
+export type * from "@ownui/switch";
 
-export { default as Badge } from "./Badge/src/Badge";
-export type { BadgeProps } from "./Badge/src/Badge.types";
-export * from "./Badge/src/Badge.types";
+export { default as Card } from "@ownui/card";
+export type * from "@ownui/card";
 
-export { default as Avatar } from "./Avatar/src/Avatar";
-export type { AvatarProps } from "./Avatar/src/Avatar.types";
-export * from "./Avatar/src/Avatar.types";
+export { default as Badge } from "@ownui/badge";
+export type * from "@ownui/badge";
+
+export { default as Avatar } from "@ownui/avatar";
+export type * from "@ownui/avatar";
