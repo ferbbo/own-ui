@@ -1,7 +1,19 @@
 import { ThemeColors } from "../types.ts";
 
 /**
- * Default dark theme colors
+ * Tema oscuro por defecto.
+ *
+ * ── Contraste (lote 22) ───────────────────────────────────
+ * Mismo criterio que `light.ts`: cada par relleno/`-content` pasa AA (4.5:1)
+ * en reposo y en interacción. Aquí el `-content` es siempre tinta
+ * (`#1e293b`) sobre rellenos claros, así que **el `-focus` aclara** en las
+ * ocho familias: el hover se aleja del color del texto y el contraste sube.
+ *
+ * Antes de este lote, los `-focus` de `primary` (3.98), `accent` (3.45),
+ * `neutral` (3.03) y `error` (3.89) suspendían pese a que sus estados de
+ * reposo aprobaban: el estado de interacción no se había medido nunca.
+ *
+ * Se verifica con `pnpm check:contrast`, que es puerta de CI desde el lote 22.
  */
 export const darkTheme: ThemeColors = {
   // Escala de superficies (contrapartida oscura de la de light.ts).
@@ -12,45 +24,45 @@ export const darkTheme: ThemeColors = {
   "--color-base-300": "#15191e", // bordes y separadores
   "--color-base-content": "#e5e7eb", // texto sobre superficies
 
-  // Primary color and variants
-  "--color-primary": "#60a5fa", // Lighter blue for dark mode
-  "--color-primary-content": "#1e293b", // Dark text on light background
-  "--color-primary-focus": "#3b82f6",
+  // Primary (azul claro)
+  "--color-primary": "#60a5fa",
+  "--color-primary-content": "#1e293b",
+  "--color-primary-focus": "#93c5fd",
 
-  // Secondary color and variants
-  "--color-secondary": "#34d399", // Lighter green for dark mode
+  // Secondary (verde esmeralda claro)
+  "--color-secondary": "#34d399",
   "--color-secondary-content": "#1e293b",
-  "--color-secondary-focus": "#10b981",
+  "--color-secondary-focus": "#6ee7b7",
 
-  // Accent color and variants
-  "--color-accent": "#a78bfa", // Lighter purple for dark mode
+  // Accent (violeta claro)
+  "--color-accent": "#a78bfa",
   "--color-accent-content": "#1e293b",
-  "--color-accent-focus": "#8b5cf6",
+  "--color-accent-focus": "#c4b5fd",
 
-  // Neutral color and variants
-  "--color-neutral": "#9ca3af", // Lighter gray for dark mode
+  // Neutral (gris claro)
+  "--color-neutral": "#9ca3af",
   "--color-neutral-content": "#1e293b",
-  "--color-neutral-focus": "#6b7280",
+  "--color-neutral-focus": "#d1d5db",
 
-  // Info color and variants
-  "--color-info": "#38bdf8", // Lighter sky blue for dark mode
+  // Info (cian claro)
+  "--color-info": "#38bdf8",
   "--color-info-content": "#1e293b",
-  "--color-info-focus": "#0ea5e9",
+  "--color-info-focus": "#7dd3fc",
 
-  // Success color and variants
-  "--color-success": "#4ade80", // Lighter green for dark mode
+  // Success (verde claro)
+  "--color-success": "#4ade80",
   "--color-success-content": "#1e293b",
-  "--color-success-focus": "#22c55e",
+  "--color-success-focus": "#86efac",
 
-  // Warning color and variants
-  "--color-warning": "#fbbf24", // Lighter amber for dark mode
+  // Warning (ámbar claro)
+  "--color-warning": "#fbbf24",
   "--color-warning-content": "#1e293b",
-  "--color-warning-focus": "#f59e0b",
+  "--color-warning-focus": "#fcd34d",
 
-  // Error color and variants
-  "--color-error": "#f87171", // Lighter red for dark mode
+  // Error (rojo claro)
+  "--color-error": "#f87171",
   "--color-error-content": "#1e293b",
-  "--color-error-focus": "#ef4444",
+  "--color-error-focus": "#fca5a5",
 };
 
 export default darkTheme;

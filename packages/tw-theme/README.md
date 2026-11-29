@@ -52,17 +52,21 @@ yarn add -D @ownui/tw-theme
 
 ### 1. Import the plugin in your CSS
 
-
 #### Using default themes
+
 ```css
 @import "tailwindcss";
 
 /* Use the main plugin for complete theming system */
 @plugin "@ownui/tw-theme" {
-  themes: light --default, dark --prefersdark;
+  themes:
+    light --default,
+    dark --prefersdark;
 }
 ```
-#### Using custom  themes
+
+#### Using custom themes
+
 ```css
 /* First. Add configuration and root variables */
 @plugin "@ownui/tw-theme";
@@ -102,7 +106,7 @@ Or one component at a time:
 Without this import, a component from `@ownui/ui` renders **unstyled**: `<Button>` emits
 `class="btn btn-primary btn-md"` and nothing defines those classes.
 
-These files must go through *your* Tailwind build (they use `@apply` and native nesting), which
+These files must go through _your_ Tailwind build (they use `@apply` and native nesting), which
 is why they are imported from your CSS entry point instead of being linked as a static
 stylesheet. Verified end to end in the `component-styles` e2e fixture, which measures computed
 styles in Chromium, and against the real tarball in a clean project outside the monorepo.
@@ -121,7 +125,7 @@ module.exports = {
 ```jsx
 function Button({ children, variant = "primary", size = "md" }) {
   return (
-    <button 
+    <button
       className={`btn btn-${variant}
         bg-${variant} text-${variant}-content 
         hover:bg-${variant}-focus focus:ring-${variant}
@@ -135,9 +139,7 @@ function Button({ children, variant = "primary", size = "md" }) {
 
 function Card({ children }) {
   return (
-    <div className="bg-base-100 text-base-content border-base-300 rounded-lg p-6">
-      {children}
-    </div>
+    <div className="bg-base-100 text-base-content border-base-300 rounded-lg p-6">{children}</div>
   );
 }
 ```
@@ -153,7 +155,7 @@ Tailwind v4
 @plugin "@ownui/tw-theme" {
   themes: brand --default, dark --prefersdark;
   root: .app-container
-  "color-schema": light dark, 
+  "color-schema": light dark,
 }
 ```
 
@@ -161,36 +163,36 @@ Tailwind v3
 
 ```javascript
 // tailwind.config.js
-import twTheme from '@ownui/tw-theme';
+import twTheme from "@ownui/tw-theme";
 
 module.exports = {
   content: ["./src/**/*.{js,ts,jsx,tsx,html}"],
   plugins: [
     twTheme({
-      themes: ['light --default', 'dark --prefersdark'],
-      root: ':root',
-      colorScheme: 'light dark'
-    })
-  ]
+      themes: ["light --default", "dark --prefersdark"],
+      root: ":root",
+      colorScheme: "light dark",
+    }),
+  ],
 };
 ```
 
 **Note**: For Tailwind v3, the plugin is imported as a JavaScript module. For custom themes:
 
 ```javascript
-import twTheme from '@ownui/tw-theme';
-import customTheme from '@ownui/tw-theme/theme';
+import twTheme from "@ownui/tw-theme";
+import customTheme from "@ownui/tw-theme/theme";
 
 module.exports = {
   plugins: [
     twTheme({ themes: false }), // Disable default themes
     customTheme({
-      name: 'corporate --default',
-      '--color-primary': '#1e40af',
-      '--color-primary-content': '#ffffff',
+      name: "corporate --default",
+      "--color-primary": "#1e40af",
+      "--color-primary-content": "#ffffff",
       // ... other color variables
-    })
-  ]
+    }),
+  ],
 };
 ```
 
@@ -216,7 +218,6 @@ For creating single custom themes:
 }
 ```
 
-
 ## Theme Management
 
 ### Theme Switching
@@ -225,50 +226,58 @@ Switch themes at runtime using the `data-theme` attribute:
 
 ```javascript
 // Switch to dark theme
-document.documentElement.setAttribute('data-theme', 'dark');
+document.documentElement.setAttribute("data-theme", "dark");
 
 // Switch to light theme
-document.documentElement.setAttribute('data-theme', 'light');
+document.documentElement.setAttribute("data-theme", "light");
 
 // Switch to custom theme
-document.documentElement.setAttribute('data-theme', 'corporate');
+document.documentElement.setAttribute("data-theme", "corporate");
 
 // Remove theme (use default)
-document.documentElement.removeAttribute('data-theme');
+document.documentElement.removeAttribute("data-theme");
 ```
 
 ### Built-in Themes
 
 The plugin includes two built-in themes:
 
+Los 8 roles de los dos temas pasan **WCAG AA (4.5:1)** tanto en reposo como en
+interacción, verificado con `pnpm check:contrast` (puerta de CI desde el lote 22). La regla:
+**el `-focus` se aleja del color del texto**, así el contraste sube al interactuar en vez de
+bajar — y eso importa porque `button.css` pinta el hover con `--color-{rol}-focus`.
+
 #### Light Theme
+
 ```css
 :root {
-  --color-primary: #3b82f6;
-  --color-primary-content: #ffffff;
-  --color-primary-focus: #2563eb;
-  --color-secondary: #f59e0b;
-  --color-secondary-content: #000000;
-  /* ... */
+  --color-primary: #2563eb;
+  --color-primary-content: #ffffff; /* blanco: el relleno es oscuro */
+  --color-primary-focus: #1d4ed8; /* hover: oscurece, se aleja del blanco */
+  --color-success: #22c55e;
+  --color-success-content: #1f2937; /* tinta: el relleno es claro */
+  --color-success-focus: #4ade80; /* hover: aclara, se aleja de la tinta */
+  /* … y así las 8 familias */
 }
 ```
 
 #### Dark Theme
+
 ```css
 [data-theme="dark"] {
   --color-primary: #60a5fa;
-  --color-primary-content: #000000;
-  --color-primary-focus: #3b82f6;
-  --color-secondary: #fbbf24;
-  --color-secondary-content: #000000;
-  /* ... */
+  --color-primary-content: #1e293b; /* tinta sobre rellenos claros */
+  --color-primary-focus: #93c5fd; /* hover: aclara */
+  --color-success: #4ade80;
+  --color-success-content: #1e293b;
+  --color-success-focus: #86efac;
+  /* … y así las 8 familias */
 }
 ```
 
 ### Creating Custom Themes
 
 #### Complete Theme Definition
-
 
 ```css
 @plugin "@ownui/tw-theme/theme" {
@@ -277,28 +286,28 @@ name: "brand --default";
   "--color-primary": "#3b82f6",
   "--color-primary-content": "#ffffff",
   "--color-primary-focus": "#2563eb",
-  
+
   /* Secondary colors */
   "--color-secondary": "#f59e0b",
   "--color-secondary-content": "#000000",
   "--color-secondary-focus": "#d97706",
-  
+
   /* Accent colors */
   "--color-accent": "#10b981",
   "--color-accent-content": "#000000",
   "--color-accent-focus": "#059669",
-  
+
   /* Neutral colors */
   "--color-neutral": "#64748b",
   "--color-neutral-content": "#000000",
   "--color-neutral-focus": "#475569",
-  
+
   /* Base/Background colors */
   "--color-base-100": "#ffffff",
   "--color-base-200": "#f1f5f9",
   "--color-base-300": "#e2e8f0",
   "--color-base-content": "#1e293b",
-  
+
   /* State colors */
   "--color-info": "#0ea5e9",
   "--color-info-content": "#000000",
@@ -318,27 +327,27 @@ The theme system supports various color formats:
 ```css
 @plugin "@ownui/tw-theme/theme" {
   name: "multi-format --default";
-  
+
   /* Hexadecimal colors */
   "--color-primary": "#3b82f6";
   "--color-secondary": "#f59e0b";
-  
+
   /* RGB format */
   "--color-accent": "rgb(16, 185, 129)";
   "--color-info": "rgb(14, 165, 233)";
-  
+
   /* RGBA format with transparency */
   "--color-success": "rgba(34, 197, 94, 0.9)";
   "--color-warning": "rgba(245, 158, 11, 0.95)";
-  
+
   /* HSL format */
   "--color-error": "hsl(0, 84%, 60%)";
   "--color-neutral": "hsl(215, 16%, 47%)";
-  
+
   /* HSLA format with transparency */
   "--color-base-100": "hsla(0, 0%, 100%, 1)";
   "--color-base-200": "hsla(210, 40%, 96%, 1)";
-  
+
   /* Named CSS colors */
   "--color-base-content": "black";
   "--color-primary-content": "white";
@@ -352,6 +361,7 @@ The theme system supports various color formats:
 For each semantic color, the following utility classes are automatically generated:
 
 ### Background Colors
+
 - `bg-primary`, `bg-secondary`, `bg-accent`, `bg-neutral`
 - `bg-primary-content`, `bg-secondary-content`, etc.
 - `bg-primary-focus`, `bg-secondary-focus`, etc.
@@ -359,19 +369,23 @@ For each semantic color, the following utility classes are automatically generat
 - `bg-info`, `bg-success`, `bg-warning`, `bg-error`
 
 ### Text Colors
+
 - `text-primary`, `text-secondary`, `text-accent`, `text-neutral`
 - `text-primary-content`, `text-secondary-content`, etc.
 - `text-base-content`, `text-info`, `text-success`, `text-warning`, `text-error`
 
 ### Border Colors
+
 - `border-primary`, `border-secondary`, `border-accent`, `border-neutral`
 - `border-base-200`, `border-base-300`, etc.
 
 ### Ring Colors
+
 - `ring-primary`, `ring-secondary`, `ring-accent`, `ring-neutral`
 - `ring-info`, `ring-success`, `ring-warning`, `ring-error`
 
 ### Other Utilities
+
 - `divide-*` - Divide colors for lists
 - `decoration-*` - Text decoration colors
 - `placeholder-*` - Placeholder text colors
@@ -387,7 +401,7 @@ For large theme objects (1000+ colors), the plugin is optimized:
 // Performance test example
 const largeTheme = {};
 for (let i = 0; i < 1000; i++) {
-  largeTheme[`color-${i}`] = `#${i.toString(16).padStart(6, '0')}`;
+  largeTheme[`color-${i}`] = `#${i.toString(16).padStart(6, "0")}`;
 }
 
 // generateThemeProperties handles this efficiently
@@ -411,16 +425,16 @@ const invalidTheme = {
 
 ```javascript
 // React styled-components example
-import styled from 'styled-components';
+import styled from "styled-components";
 
 const Button = styled.button`
   background-color: var(--color-primary);
   color: var(--color-primary-content);
-  
+
   &:hover {
     background-color: var(--color-primary-focus);
   }
-  
+
   &:focus {
     ring: 2px solid var(--color-primary);
   }
@@ -432,16 +446,16 @@ const Button = styled.button`
 ```tsx
 // Design system example
 interface ButtonProps {
-  variant?: 'primary' | 'secondary' | 'accent' | 'neutral';
-  size?: 'sm' | 'md' | 'lg';
+  variant?: "primary" | "secondary" | "accent" | "neutral";
+  size?: "sm" | "md" | "lg";
   children: React.ReactNode;
 }
 
-export function Button({ variant = 'primary', size = 'md', children }: ButtonProps) {
+export function Button({ variant = "primary", size = "md", children }: ButtonProps) {
   const sizeClasses = {
-    sm: 'px-3 py-1.5 text-sm',
-    md: 'px-4 py-2 text-base',
-    lg: 'px-6 py-3 text-lg'
+    sm: "px-3 py-1.5 text-sm",
+    md: "px-4 py-2 text-base",
+    lg: "px-6 py-3 text-lg",
   };
 
   return (
@@ -544,7 +558,9 @@ packages/tw-theme/
 ```css
 /* Theme for e-commerce */
 @plugin "@ownui/tw-theme" {
-  themes: light --default, dark --prefersdark;
+  themes:
+    light --default,
+    dark --prefersdark;
 }
 ```
 
@@ -591,27 +607,12 @@ function Dashboard() {
       <nav className="bg-primary text-primary-content p-4">
         <h1 className="text-xl font-bold">Corporate Dashboard</h1>
       </nav>
-      
+
       <main className="p-6">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <StatCard 
-            title="Revenue" 
-            value="$12,345" 
-            change="+12%" 
-            variant="success" 
-          />
-          <StatCard 
-            title="Users" 
-            value="1,234" 
-            change="+5%" 
-            variant="info" 
-          />
-          <StatCard 
-            title="Orders" 
-            value="567" 
-            change="-2%" 
-            variant="warning" 
-          />
+          <StatCard title="Revenue" value="$12,345" change="+12%" variant="success" />
+          <StatCard title="Users" value="1,234" change="+5%" variant="info" />
+          <StatCard title="Orders" value="567" change="-2%" variant="warning" />
         </div>
       </main>
     </div>
@@ -637,13 +638,13 @@ function ThemeProvider({ tenant, children }) {
   useEffect(() => {
     // Load tenant-specific theme
     const themeConfig = {
-      tenant1: 'corporate',
-      tenant2: 'vibrant',
-      tenant3: 'minimal'
+      tenant1: "corporate",
+      tenant2: "vibrant",
+      tenant3: "minimal",
     };
-    
-    const themeName = themeConfig[tenant] || 'light';
-    document.documentElement.setAttribute('data-theme', themeName);
+
+    const themeName = themeConfig[tenant] || "light";
+    document.documentElement.setAttribute("data-theme", themeName);
   }, [tenant]);
 
   return children;
@@ -664,9 +665,7 @@ function ThemeProvider({ tenant, children }) {
 /* Make sure this is in your main CSS file */
 @import "tailwindcss";
 @plugin "@ownui/tw-theme";
-
 ```
-
 
 #### 2. Theme Not Switching
 
@@ -676,10 +675,10 @@ function ThemeProvider({ tenant, children }) {
 
 ```javascript
 // Check if theme exists
-console.log(document.documentElement.getAttribute('data-theme'));
+console.log(document.documentElement.getAttribute("data-theme"));
 
 // Verify CSS custom properties
-console.log(getComputedStyle(document.documentElement).getPropertyValue('--color-primary'));
+console.log(getComputedStyle(document.documentElement).getPropertyValue("--color-primary"));
 ```
 
 #### 3. Missing Utility Classes
@@ -699,10 +698,11 @@ console.log(getComputedStyle(document.documentElement).getPropertyValue('--color
 module.exports = {
   content: [
     "./src/**/*.{js,ts,jsx,tsx,html}",
-     "node_modules/ownui/button/src/**/*.{js}" // Make sure your files are included
+    "node_modules/ownui/button/src/**/*.{js}", // Make sure your files are included
   ],
 };
 ```
+
 #### 4. TypeScript Errors
 
 **Problem**: Type errors when using theme functions.
@@ -710,8 +710,8 @@ module.exports = {
 **Solution**: Ensure proper imports and type definitions:
 
 ```typescript
-import type { ThemeColors, PluginOptions } from '@ownui/tw-theme';
-import { generateThemeProperties } from '@ownui/tw-theme';
+import type { ThemeColors, PluginOptions } from "@ownui/tw-theme";
+import { generateThemeProperties } from "@ownui/tw-theme";
 ```
 
 ### Performance Issues
@@ -740,12 +740,12 @@ Currently, the plugin does not include a built-in debug mode. For troubleshootin
 2. **Browser DevTools**: Use the browser console to check CSS variable values:
    ```javascript
    // Check if theme is applied
-   console.log(getComputedStyle(document.documentElement).getPropertyValue('--color-primary'));
-   
+   console.log(getComputedStyle(document.documentElement).getPropertyValue("--color-primary"));
+
    // List all CSS custom properties
    const styles = getComputedStyle(document.documentElement);
-   const cssVars = Array.from(styles).filter(prop => prop.startsWith('--color-'));
-   console.log('Available theme colors:', cssVars);
+   const cssVars = Array.from(styles).filter((prop) => prop.startsWith("--color-"));
+   console.log("Available theme colors:", cssVars);
    ```
 3. **Enable Tailwind debugging**: Use Tailwind's built-in debugging features:
    ```javascript

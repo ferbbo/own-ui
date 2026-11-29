@@ -27,9 +27,9 @@ const hexToRgb = (hex: string): string => {
 
 /** `themes/light.ts` */
 const LIGHT = {
-  primary: "#3b82f6",
+  primary: "#2563eb",
   success: "#22c55e",
-  error: "#ef4444",
+  error: "#dc2626",
   base100: "#ffffff",
 };
 

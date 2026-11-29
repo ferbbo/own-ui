@@ -38,9 +38,9 @@ const LIGHT = {
   base100: "#ffffff",
   base200: "#f2f2f2",
   baseContent: "#1f2937",
-  primary: "#3b82f6",
-  primaryFocus: "#2563eb",
-  error: "#ef4444",
+  primary: "#2563eb",
+  primaryFocus: "#1d4ed8",
+  error: "#dc2626",
 };
 
 /** `--size-field` vale 0.25rem = 4px, y cada tamano son N de esos. */
