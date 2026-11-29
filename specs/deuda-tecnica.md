@@ -93,16 +93,28 @@
 
 Todo sobre la rama, tras el último commit:
 
-| Comando                             | Resultado                                                                    |
-| ----------------------------------- | ---------------------------------------------------------------------------- |
-| `pnpm lint`                         | 0 errores, 11 avisos (de 100)                                                |
-| `pnpm check:contract`               | 10 componentes, C1–C5 en verde                                               |
-| `pnpm check:contrast`               | **32/32 pares AA**, peor caso 4.83:1                                         |
-| `pnpm check:docs`                   | sin enlaces rotos                                                            |
-| `pnpm build`                        | 13 paquetes                                                                  |
-| `pnpm test`                         | 512 tests / 22 suites                                                        |
-| `pnpm --filter @ownui/tw-theme e2e` | 271 tests / 14 fixtures                                                      |
-| Consumo real                        | `require("@ownui/ui")` y `import` ESM resuelven; la app de ejemplo construye |
+| Comando                             | Resultado                                                                                                                                |
+| ----------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `pnpm lint`                         | 0 errores, 11 avisos (de 100)                                                                                                            |
+| `pnpm check:contract`               | 10 componentes, C1–C5 en verde                                                                                                           |
+| `pnpm check:contrast`               | **32/32 pares AA**, peor caso 4.83:1                                                                                                     |
+| `pnpm check:docs`                   | sin enlaces rotos                                                                                                                        |
+| `pnpm build`                        | 13 paquetes                                                                                                                              |
+| `pnpm test`                         | 512 tests / 22 suites                                                                                                                    |
+| `pnpm --filter @ownui/tw-theme e2e` | 271 tests / 14 fixtures                                                                                                                  |
+| Consumo real                        | `require("@ownui/ui")` y `import` ESM resuelven; la app de ejemplo construye                                                             |
+| CI (PR #40)                         | **Build and Test en verde** sobre `c6e6242`, 2m58s, con los pasos nuevos ejecutándose: lint como puerta, `check:contrast` y `check:docs` |
+
+> **El primer CI de la rama falló, y lo rompió este PR.** Al subir las actions,
+> `setup-node@v5` trae la caché del gestor de paquetes activada por defecto y busca `pnpm`
+> en el PATH al arrancar, así que con `pnpm/action-setup` por detrás el job moría en 10
+> segundos con `Unable to locate executable file: pnpm`. Arreglado poniendo pnpm delante y
+> desactivando esa caché, que el workflow ya hacía a mano. En local no se podía ver: las
+> seis puertas pasaban igual.
+>
+> Queda un aviso de GitHub que no depende de nosotros: `actions/cache@v4` y
+> `pnpm/action-setup@v4` siguen declarando Node 20 y el runner los fuerza a Node 24. Son
+> las últimas versiones mayores publicadas de las dos.
 
 ---
 
