@@ -683,9 +683,11 @@ andamio de `pnpm create-component` —que genera el genérico— hay que reescri
 Dos razones, por orden de peso: la unión permite **exigir `href` en `as="a"` y prohibirlo en
 el resto**, que es lo que convierte una regla de accesibilidad en un error de compilación; y
 el genérico no compila sus propias stories polimórficas, porque `Meta<typeof X>` de Storybook
-colapsa el parámetro de tipo a su valor por defecto. El Card es el primero que lo aplica
+colapsa el parámetro de tipo a su valor por defecto. El Card fue el primero que lo aplicó
 (`CardProps = CardAsElementProps | CardAsAnchorProps | CardAsButtonProps`); el Badge y el
-Avatar no son polimórficos a propósito. Queda el Loader por migrar.
+Avatar no son polimórficos a propósito. **Desde la tanda de deuda técnica no queda ninguno con
+el patrón genérico**: el Loader migró —su `as="span"` funcionaba y no compilaba— y
+`pnpm create-component` genera ya la unión.
 
 ### 5.5 Reglas de rendimiento y a11y (no negociables)
 
@@ -698,20 +700,20 @@ Avatar no son polimórficos a propósito. Queda el Loader por migrar.
 
 ### 5.6 Inventario de componentes (estado real)
 
-| Paquete            | Patrón                 | Props públicas                                                                                                                                                                                                         | Tests                        | Stories    | Estado                                                                                                                 |
-| ------------------ | ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------- | ---------- | ---------------------------------------------------------------------------------------------------------------------- |
-| `@ownui/button`    | Composición            | `as`, `theme`(10), `variant`(3), `size`(5), `shape`(2), `width`(2), `active`, `disabled`, `loading`, `icon`, `startIcon`, `endIcon`, `className`                                                                       | ✅ 39 reales (L5)            | 15 stories | **completo** (L5): contrato alineado, `loading` con `aria-busy`, iconos reales, sin fuga de props                      |
-| `@ownui/dropdown`  | Provider               | `variant`(8), `size`(5), `styleVariant`(3), `open`/`defaultOpen`/`onOpenChange` + `.Trigger`/`.Menu`/`.Item`                                                                                                           | ✅ reales                    | 296 ln     | **parcial**: sin CSS para menu/trigger, sin navegación por teclado, fuga de props al DOM                               |
-| `@ownui/input`     | Composición            | `label`, `description`, `errorMessage`, `invalid`, `theme`(8), `variant`(3), `size`(5), `type`(7), `startIcon`, `endIcon`, `readOnly`, `disabled`, `value`/`defaultValue`/`onChange`                                   | ✅ reales (33)               | 142 ln     | **sano** (L10): `useTextField`, el rol colorea borde y foco en vez del relleno, cobertura 100% líneas                  |
-| `@ownui/checkbox`  | Composición + Provider | `theme`(8), `size`(5), `checked`/`defaultChecked`/`onChange`, `indeterminate`, `value`, `invalid`, `readOnly`, `disabled` · `CheckboxGroup`: `label`, `description`, `errorMessage`, `value`/`defaultValue`/`onChange` | ✅ reales (32)               | 119 ln     | **sano** (L11): `useCheckbox` / `useCheckboxGroupItem`, tercer estado, 100% líneas                                     |
-| `@ownui/radio`     | Provider               | `RadioGroup`: `label`, `description`, `errorMessage`, `orientation`, `value`/`defaultValue`/`onChange` · `Radio`: `value` (obligatorio), `theme`, `size`, `disabled`                                                   | ✅ reales (23)               | 134 ln     | **sano** (L11): flechas y tabindex rotatorio; un `<Radio>` suelto lanza                                                |
-| `@ownui/switch`    | Composición            | `theme`(8), `size`(5), `checked`/`defaultChecked`/`onChange`, `invalid`, `readOnly`, `disabled`                                                                                                                        | ✅ reales (18)               | 95 ln      | **sano** (L11): `role="switch"`; sin tercer estado ni grupo, a propósito                                               |
-| `@ownui/card`      | Compound estático      | `as`(7), `theme`(8), `variant`(3), `size`(5), `className` + `.Header`/`.Title`/`.Body`/`.Footer`                                                                                                                       | ✅ 35 reales (L12)           | 6 stories  | **sano** (L12): rol sobre el borde, accionable sólo con `as="a"`/`"button"`, cobertura 100% líneas                     |
-| `@ownui/badge`     | Composición            | `theme`(8), `variant`(2), `size`(5), `dot`, `className`                                                                                                                                                                | ✅ 26 reales (L12)           | 5 stories  | **sano** (L12): relleno por rol, texto de `outline`/`soft` derivado y medido contra AA, punto decorativo vs anunciable |
-| `@ownui/avatar`    | Composición + contexto | `src`, `alt`, `name`, `initials`, `theme`(8), `shape`(2), `size`(5) + `.Group` (`max`, `total`, `size`, `shape`, `theme`)                                                                                              | ✅ 46 reales (L12)           | 7 stories  | **sano** (L12): cascada imagen→hijos→iniciales→reserva con recuperación de `onError`, cobertura 100% líneas            |
-| `@ownui/loader`    | Composición            | `as`, `color`(8 + `current`), `size`(5), `aria-label`, `id`                                                                                                                                                            | ✅ reales                    | 121 ln     | sano; `color="current"` desde L5 (hereda `currentColor`); `Loader.variants.ts` vacío                                   |
-| `@ownui/dom-utils` | —                      | `useDOMRef`                                                                                                                                                                                                            | ✅ 6 reales (L2)             | —          | ok                                                                                                                     |
-| `@ownui/tw-theme`  | —                      | ver §4                                                                                                                                                                                                                 | ✅ 3 suites + 6 fixtures e2e | —          | **maduro**                                                                                                             |
+| Paquete            | Patrón                 | Props públicas                                                                                                                                                                                                         | Tests                        | Stories    | Estado                                                                                                                                                                                                         |
+| ------------------ | ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------- | ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `@ownui/button`    | Composición            | `as`, `theme`(10), `variant`(3), `size`(5), `shape`(2), `width`(2), `active`, `disabled`, `loading`, `icon`, `startIcon`, `endIcon`, `className`                                                                       | ✅ 39 reales (L5)            | 15 stories | **completo** (L5): contrato alineado, `loading` con `aria-busy`, iconos reales, sin fuga de props                                                                                                              |
+| `@ownui/dropdown`  | Provider               | `variant`(8), `size`(5), `styleVariant`(3), `open`/`defaultOpen`/`onOpenChange` + `.Trigger`/`.Menu`/`.Item`                                                                                                           | ✅ 35 reales                 | 296 ln     | **sano** (L6 + L7): CSS de trigger y menú, flechas/`Home`/`End`/`Esc`, cierre por click fuera, retorno de foco y sin fuga de props. Desde la tanda de deuda el item envuelve su texto en `.dropdown-item-text` |
+| `@ownui/input`     | Composición            | `label`, `description`, `errorMessage`, `invalid`, `theme`(8), `variant`(3), `size`(5), `type`(7), `startIcon`, `endIcon`, `readOnly`, `disabled`, `value`/`defaultValue`/`onChange`                                   | ✅ reales (33)               | 142 ln     | **sano** (L10): `useTextField`, el rol colorea borde y foco en vez del relleno, cobertura 100% líneas                                                                                                          |
+| `@ownui/checkbox`  | Composición + Provider | `theme`(8), `size`(5), `checked`/`defaultChecked`/`onChange`, `indeterminate`, `value`, `invalid`, `readOnly`, `disabled` · `CheckboxGroup`: `label`, `description`, `errorMessage`, `value`/`defaultValue`/`onChange` | ✅ reales (32)               | 119 ln     | **sano** (L11): `useCheckbox` / `useCheckboxGroupItem`, tercer estado, 100% líneas                                                                                                                             |
+| `@ownui/radio`     | Provider               | `RadioGroup`: `label`, `description`, `errorMessage`, `orientation`, `value`/`defaultValue`/`onChange` · `Radio`: `value` (obligatorio), `theme`, `size`, `disabled`                                                   | ✅ reales (23)               | 134 ln     | **sano** (L11): flechas y tabindex rotatorio; un `<Radio>` suelto lanza                                                                                                                                        |
+| `@ownui/switch`    | Composición            | `theme`(8), `size`(5), `checked`/`defaultChecked`/`onChange`, `invalid`, `readOnly`, `disabled`                                                                                                                        | ✅ reales (18)               | 95 ln      | **sano** (L11): `role="switch"`; sin tercer estado ni grupo, a propósito                                                                                                                                       |
+| `@ownui/card`      | Compound estático      | `as`(7), `theme`(8), `variant`(3), `size`(5), `className` + `.Header`/`.Title`/`.Body`/`.Footer`                                                                                                                       | ✅ 35 reales (L12)           | 6 stories  | **sano** (L12): rol sobre el borde, accionable sólo con `as="a"`/`"button"`, cobertura 100% líneas                                                                                                             |
+| `@ownui/badge`     | Composición            | `theme`(8), `variant`(2), `size`(5), `dot`, `className`                                                                                                                                                                | ✅ 26 reales (L12)           | 5 stories  | **sano** (L12): relleno por rol, texto de `outline`/`soft` derivado y medido contra AA, punto decorativo vs anunciable                                                                                         |
+| `@ownui/avatar`    | Composición + contexto | `src`, `alt`, `name`, `initials`, `theme`(8), `shape`(2), `size`(5) + `.Group` (`max`, `total`, `size`, `shape`, `theme`)                                                                                              | ✅ 46 reales (L12)           | 7 stories  | **sano** (L12): cascada imagen→hijos→iniciales→reserva con recuperación de `onError`, cobertura 100% líneas                                                                                                    |
+| `@ownui/loader`    | Composición            | `as`, `color`(8 + `current`), `size`(5), `aria-label`, `id`                                                                                                                                                            | ✅ reales                    | 121 ln     | sano; `color="current"` desde L5 (hereda `currentColor`); `Loader.variants.ts` vacío                                                                                                                           |
+| `@ownui/dom-utils` | —                      | `useDOMRef`                                                                                                                                                                                                            | ✅ 6 reales (L2)             | —          | ok                                                                                                                                                                                                             |
+| `@ownui/tw-theme`  | —                      | ver §4                                                                                                                                                                                                                 | ✅ 3 suites + 6 fixtures e2e | —          | **maduro**                                                                                                                                                                                                     |
 
 ---
 
@@ -727,7 +729,7 @@ pnpm --filter "@ownui/ui..." build # el agregador + sus dependencias (ojo a los 
 turbo build --filter=@ownui/ui     # equivalente vía turbo (usa dependsOn: ["^build"])
 pnpm --filter @ownui/button build  # SÓLO ese paquete: falla en limpio si sus deps no están
 
-pnpm test                          # Jest, los 3 proyectos — 22 suites / 507 tests (sin coverage)
+pnpm test                          # Jest, los 3 proyectos — 22 suites / 512 tests (sin coverage)
 pnpm test:coverage                 # lo mismo + informe de cobertura
 pnpm test:tw-theme                 # sólo el plugin
 pnpm test:components               # componentes de packages/ui + utils de packages/utils
@@ -924,7 +926,7 @@ Lo que **sigue siendo tuyo** — el andamio no sabe qué hace el componente:
 Antes de abrir el PR, estas dos tienen que estar en verde:
 
 ```bash
-pnpm check:contract   # ninguna clase emitida sin CSS, ningún valor de tipo sin contrato
+pnpm check:contract   # clases, contrato y tipos alineados; y nada del contrato sin leer (C5)
 pnpm test             # los 3 proyectos de Jest
 ```
 
@@ -1133,50 +1135,71 @@ Queda aquí porque explica por qué existen `pnpm check:docs` y `apps/example-ap
 
 ### 9.10 🟡 Varios
 
-- ~~`peerDependencies: tailwindcss ">= 3.4.17 <4.1.1"`~~ **corregido a `">=4.1.0 <5"` en el
-  lote 1**: el rango viejo excluía las versiones realmente usadas (4.1.7 dev / 4.1.1 storybook)
-  y hacía fallar `npm install` del tarball con `ERESOLVE`. Este punto sale del alcance de L3.
-- `@ownui/ui` importa los componentes por ruta relativa, pero `Button` importa `@ownui/loader`
-  y `@ownui/dom-utils`, que **no están en las dependencias de `@ownui/ui`** ⇒ build frágil.
-- ~~`@ownui/dropdown` tiene `"main": ".src/index.ts"` (typo)~~ → corregido en el lote 3, junto
-  con su entrada de build (`tsup src --dts` metía `Dropdown.stories.tsx` en el bundle publicado).
-- `Loader.variants.ts` existe y está vacío.
-- `generateThemeProperties` está duplicado: en `functions/` (exportado y testeado) y
-  reimplementado literal dentro de `plugin.ts`.
-- `splitStyles.ts` está testeado pero no lo usa nadie (restos del pipeline PostCSS planeado).
-- `formatAndCleanPluginConfig` corrompe nombres de tema con mayúsculas/dígitos sin avisar.
-- ~~`@ownui/dom-utils` no tiene tests~~ **Corregido en el lote 2** (6 tests de `useDOMRef` en
-  `packages/utils/dom-utils/__test__/`). Sigue sin `tsconfig` propio de test — usa el
-  `tsconfig.jest.json` de la raíz. ~~`license: ISC`~~ → MIT desde el lote 3.
-- ~~`collectCoverage: true` global en Jest.~~ **Corregido en el lote 2**: sólo en
-  `pnpm test:coverage`.
-- ~~El ref de `Button` nunca llegaba al consumidor~~ **Corregido en el lote 2**: `Button.tsx`
-  montaba en el DOM el ref del consumidor mientras `useDOMRef` reflejaba en él su `innerRef`
-  vacío, así que `ref.current` quedaba en `null` y React Aria tampoco veía el nodo. Ahora
-  `useButton` devuelve `domRef` y el componente monta ese.
-- `useButton` **no saca `loading` de `restProps`**, así que llega al DOM y React protesta
-  (`Received \`true\` for a non-boolean attribute \`loading\``). Detectado en el lote 2;
-arreglo en el lote 5 junto al resto del comportamiento de `loading`.
-- Con `as="a"`, React Aria fuerza `role="button"` sobre el ancla: el nodo tiene `href` pero
-  **no** expone el rol `link`. Decidir en el lote 5 si un Button-enlace debe pasar por
-  `useLink` en lugar de `useButton`.
-- ~~`packages/tw-theme/test-results/` está versionado~~ → desindexado e ignorado en el lote 3.
-- ~~`getThemeNameConfig` (`theme.ts`) compara `flag !== "string"`…~~ **Corregido en el lote 0.**
-  Era una comparación contra el literal `"string"` donde se pretendía `typeof`, así que
-  `--prefersdark` se ignoraba y todo tema custom se registraba como `--default`. Cubierto con
-  10 tests en `src/__tests__/theme.test.ts`.
-- ✅ `variants/button.ts` declaraba `ghost` **dos veces**, en `theme` y en `variant`: era la
-  razón por la que `variant="ghost"` parecía funcionar pese al bug de §9.4 (el lookup caía en
-  `theme` y encontraba la clave por coincidencia). **Resuelto en el lote 5**: `ghost` es sólo un
-  rol, y el test de contrato impide que vuelva a duplicarse.
-- **Contraste fuera de norma, ya medido**: `node scripts/check-contrast.mjs` audita los dos
-  temas y **15 de los 32 pares relleno/`-content` suspenden AA (4.5:1)**. En el tema claro
-  fallan 11, por el patrón `-content: #ffffff` uniforme sobre rellenos claros (`warning`
-  2.15:1, `success` 2.28:1, `primary` 3.68:1). En el oscuro fallan 4, y todos son el estado de
-  **interacción**: los `-focus` de `primary` (3.98), `accent` (3.45), `neutral` (3.03) y `error`
-  (3.89) suspenden aunque su estado de reposo apruebe — ese estado no se había medido nunca.
-  La paleta correcta está calculada y aprobada en `@docs/BUILD-BATCHES.md` §L21; la corrección
-  de los temas built-in es el lote 22.
+> **Pasada completa contra el código (tanda de deuda técnica, 2026-11-29).** Esta lista llevaba
+> entradas resueltas hace lotes y entradas que ya no describían lo que hacía el código. Lo que
+> sigue está verificado uno a uno; lo tachado está cerrado y se conserva porque explica por qué
+> algo es como es.
+
+**Cerrado en esta tanda:**
+
+- ~~`@ownui/ui` importa los componentes por ruta relativa y arrastra `@ownui/loader` y
+  `@ownui/dom-utils` dentro de su bundle.~~ El agregador importa por especificador y todos los
+  `tsup.config.ts` externalizan `/^@ownui\/(?!tw-theme)/`. `@ownui/ui` pasó de 76.760 B a
+  **473 B** y `@ownui/button` de 29.537 B a **1.699 B**. `@ownui/tw-theme` se sigue
+  empaquetando a propósito: sólo publica ESM y externalizarlo rompería `require()` en Node 20.
+- ~~`@ownui/button` y `@ownui/dropdown` importan `@react-aria/*` sin declararlo.~~ Declarado.
+- ~~`Loader.variants.ts` existe y está vacío.~~ Borrado; el contrato vive en
+  `@ownui/tw-theme/variants`.
+- ~~`generateThemeProperties` está duplicado en `plugin.ts`.~~ `plugin.ts` importa el de
+  `functions/`, que es el exportado y testeado.
+- ~~`splitStyles.ts` está testeado y no lo usa nadie.~~ Borrado con su test.
+- ~~`formatAndCleanPluginConfig` corrompe nombres de tema sin avisar.~~ Avisa por consola con
+  el valor escrito y el resultante. Y hacía algo peor de lo documentado: filtraba **antes** de
+  pasar a minúsculas, así que `name: "Onion"` no daba `onion`, daba `nion`. Corregido, con 10
+  tests.
+- ~~Con `as="a"`, React Aria fuerza `role="button"`.~~ El ancla pasa por `useLink`. El lote 5
+  lo había tapado borrando el `role` a mano, lo que arreglaba el árbol de accesibilidad y
+  dejaba el teclado de un botón (`Space` activaba el enlace).
+- ~~El `Loader` sigue con el patrón polimórfico genérico y `as="span"` no compila.~~ Migrado a
+  unión discriminada; era el último que quedaba (§5.4).
+- ~~`check:contract` no comprueba nada en los componentes que leen el contrato.~~ El gate
+  resuelve los accesos al mapa y respeta el alias del import, y tiene una regla nueva (C5) que
+  exige que **todo lo que el contrato promete lo lea algún hook**. Encontró
+  `dropdown.item.text` a la primera.
+- ~~El andamio genera el patrón polimórfico que §5.4 abandona y sus stories no compilan.~~
+  `pnpm create-component` emite la unión discriminada.
+- ~~Contraste fuera de norma: 15 de los 32 pares suspenden AA.~~ **Lote 22.** Los dos temas
+  recalculados con la regla "el estado de interacción se aleja del color del texto";
+  `pnpm check:contrast` sale en verde y es puerta de CI. Ver §4.3.
+- ~~`prettier` 2.8.8 con `eslint-plugin-prettier@5`, que pide >= 3.~~ Subido a 3; `pnpm lint`
+  pasó de 100 avisos a 11 y el paso de CI dejó de ser `continue-on-error`.
+- ~~No hay archivo `LICENSE`~~ pese a que los 13 paquetes declaran MIT. Añadido en la raíz y
+  copiado en cada paquete publicable (npm sólo empaqueta el del propio directorio).
+
+**Cerrado en lotes anteriores** (se conserva el porqué):
+
+- ~~`peerDependencies: tailwindcss ">= 3.4.17 <4.1.1"`~~ → `">=4.1.0 <5"` en el lote 1: el
+  rango viejo excluía las versiones realmente usadas y hacía fallar `npm install` del tarball.
+- ~~`@ownui/dropdown` tiene `"main": ".src/index.ts"` (typo)~~ → lote 3, junto con su entrada
+  de build (`tsup src --dts` metía `Dropdown.stories.tsx` en el bundle publicado).
+- ~~`@ownui/dom-utils` no tiene tests~~ → lote 2 (6 tests de `useDOMRef`). ~~`license: ISC`~~ →
+  MIT desde el lote 3.
+- ~~`collectCoverage: true` global en Jest~~ → lote 2: sólo en `pnpm test:coverage`.
+- ~~El ref de `Button` nunca llegaba al consumidor~~ → lote 2: el componente montaba el ref del
+  consumidor mientras `useDOMRef` reflejaba en él su `innerRef` vacío.
+- ~~`useButton` no saca `loading` de `restProps`~~ → lote 5.
+- ~~`packages/tw-theme/test-results/` versionado~~ → lote 3.
+- ~~`getThemeNameConfig` compara `flag !== "string"`~~ → lote 0: era un `typeof` olvidado, así
+  que `--prefersdark` se ignoraba y todo tema custom se registraba como `--default`.
+- ~~`variants/button.ts` declara `ghost` dos veces~~ → lote 5.
+
+**Sigue abierto:**
+
+- `useButton` y `useDropdown` tienen 10 avisos de `no-explicit-any` y un `children` sin usar.
+  Es deuda de tipos: ninguna de las dos bolsas de props de React Aria está tipada.
+- `@ownui/dom-utils` no tiene `tsconfig` de test propio: usa el `tsconfig.jest.json` de la raíz.
+- El `typecheck` por paquete necesita un `pnpm build` previo, porque los imports entre paquetes
+  resuelven a `dist/*.d.ts` (gap G-03 del lote 5). Candidato a project references.
 
 ---
 

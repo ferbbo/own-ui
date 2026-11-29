@@ -388,7 +388,7 @@ Todos verificados ejecutándolos en el lote 9 (ver [`specs/lote-9.md`](./specs/l
 | Script                                                              | Qué hace                                                                                                     |
 | ------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
 | `pnpm build`                                                        | Construye los 13 paquetes publicables en orden topológico (Turborepo)                                        |
-| `pnpm test`                                                         | Jest, los 3 proyectos: 22 suites / 507 tests                                                                 |
+| `pnpm test`                                                         | Jest, los 3 proyectos: 22 suites / 512 tests                                                                 |
 | `pnpm test:components` · `test:tw-theme` · `test:scripts`           | Un proyecto de Jest cada uno                                                                                 |
 | `pnpm test:watch` · `test:components:watch` · `test:tw-theme:watch` | Modo watch                                                                                                   |
 | `pnpm test:coverage`                                                | Jest con informe de cobertura (la cobertura **no** va activada por defecto)                                  |
