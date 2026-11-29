@@ -181,9 +181,9 @@ describe("Button", () => {
         </Button>
       );
 
-      // React Aria fuerza `role="button"` sobre cualquier elementType que no
-      // sea <button>; el hook lo retira cuando hay href para no tapar el rol
-      // nativo del ancla (gap G-02 del lote 2).
+      // El ancla pasa por `useLink`, no por `useButton`: no hay `role` que
+      // retirar después y el lector de pantalla anuncia que navega
+      // (gap G-02 del lote 2, cerrado del todo).
       const anchor = screen.getByRole("link", { name: "Ir" });
       expect(anchor.tagName).toBe("A");
       expect(anchor).toHaveAttribute("href", "https://example.com");
@@ -201,6 +201,24 @@ describe("Button", () => {
       );
 
       expect(screen.getByText("Ir").tagName).toBe("A");
+    });
+
+    test("el ancla no se activa con Space, como cualquier enlace", async () => {
+      // `Space` en un enlace desplaza la página; sólo `Enter` navega. Mientras
+      // el ancla pasaba por `useButton` (lote 5) se activaba con los dos, que
+      // es comportamiento de botón disfrazado de enlace.
+      const user = userEvent.setup();
+      const handleClick = jest.fn();
+      render(
+        <Button as="a" href="#destino" onClick={handleClick}>
+          Ir
+        </Button>
+      );
+
+      screen.getByRole("link").focus();
+      await user.keyboard(" ");
+
+      expect(handleClick).not.toHaveBeenCalled();
     });
 
     test("el ancla sigue siendo accionable con teclado", async () => {
