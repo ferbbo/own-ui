@@ -195,6 +195,50 @@ describe("check-contract", () => {
       expect(result.status).toBe(1);
     });
 
+    test("C5: una entrada de contrato que ningún hook lee", () => {
+      // El reverso de C2: la clase existe en el CSS y en el contrato, pero la
+      // prop no se aplica. Es el bug del lote 5 (`variant="dash"` se perdía)
+      // visto desde el otro lado, y es lo que convierte el gate en algo útil
+      // para los componentes que leen el contrato en vez de escribir
+      // literales (lotes 10, 11 y 12 lo reportaron como agujero).
+      // La entrada se añade a un grupo de acceso **estático** (`part`): un
+      // acceso dinámico (`card.variant[variant]`) cubre todas las claves de
+      // su grupo por definición, así que ahí C5 no puede opinar.
+      patch(dir, join(PATHS.variantsDir, "card.ts"), (source) =>
+        source.replace('root: "card"', 'root: "card",\n    plain: "card-plain"')
+      );
+      patch(dir, join(PATHS.cssDir, "card.css"), (source) =>
+        source.concat("\n.card-plain {\n  --card-border: transparent;\n}\n")
+      );
+
+      const result = run(["--root", dir]);
+
+      expect(rulesOf(result.errors)).toContain("C5");
+      expect(messagesOf(result.errors)).toMatch(/card-plain/);
+      expect(result.status).toBe(1);
+    });
+
+    test("las clases que el hook lee del contrato cuentan como emitidas", () => {
+      // `useCard` hace `card.theme[theme]`, no escribe "card-primary": sin
+      // resolver el acceso al mapa, el informe decía "0 emitidas" y C1 pasaba
+      // en vacío en cinco de los diez componentes.
+      const result = run(["--root", dir]);
+      const card = result.report.find((row) => row.component === "card");
+      const avatar = result.report.find((row) => row.component === "avatar");
+
+      expect(card?.emitidas).toBeGreaterThan(0);
+      expect(avatar?.emitidas).toBeGreaterThan(0);
+    });
+
+    test("resuelve el contrato importado con alias (`switch as switchVariants`)", () => {
+      // `switch` es palabra reservada: su hook lo importa con alias. Mirando
+      // el nombre del contrato en vez del local, el gate no veía nada.
+      const result = run(["--root", dir]);
+      const switchRow = result.report.find((row) => row.component === "switch");
+
+      expect(switchRow?.emitidas).toBeGreaterThan(0);
+    });
+
     test("un selector del CSS que nadie emite ni declara es aviso, no error", () => {
       patch(dir, join(PATHS.cssDir, "loader.css"), (source) =>
         source.concat("\n.loader-glow {\n  --loader-glow: 1;\n}\n")
