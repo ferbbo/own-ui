@@ -876,6 +876,10 @@ Rama de trabajo para sesiones de agente: **`claude/great-archimedes-5f008a`**.
 
 ## 7. Cómo añadir un componente nuevo (receta end-to-end)
 
+> Para trabajar paso a paso —preparar el entorno, abrir la rama, generar el andamio, leer cada
+> puerta y cerrar el PR— está la **[guía de desarrollo manual](./@docs/GUIA-COMPONENTE.md)**.
+> Esta sección es el resumen conceptual; la guía es el procedimiento.
+
 Desde el lote 8 los pasos mecánicos **no se hacen a mano**: `pnpm create-component` los ejecuta
 en el orden correcto (**CSS y contrato antes que React**, que es lo que impide que un componente
 nazca sin estilos) y `pnpm check:contract` verifica que las tres capas digan lo mismo.

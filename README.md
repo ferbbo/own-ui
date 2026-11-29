@@ -10,6 +10,7 @@ estilo propio: emite `class="btn btn-primary btn-md"` y esas clases las define
 
 > **Arquitectura, convenciones y deuda técnica conocida: [`AGENTS.md`](./AGENTS.md).**
 > Plan de trabajo por lotes: [`@docs/BUILD-BATCHES.md`](./@docs/BUILD-BATCHES.md).
+> Cómo construir un componente paso a paso: [`@docs/GUIA-COMPONENTE.md`](./@docs/GUIA-COMPONENTE.md).
 > Este README documenta el uso; `AGENTS.md` documenta el sistema.
 
 - ⚛️ React 19 (peer `>=18 <20`), TypeScript 5.7 en modo estricto
