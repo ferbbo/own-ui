@@ -26,19 +26,20 @@ jobs:
 
     steps:
       - name: Checkout Repo
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           fetch-depth: 0
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
           node-version: 20
 
       - name: Setup pnpm
-        uses: pnpm/action-setup@v2
-        with:
-          version: 10
+        # Sin `version:` a proposito: action-setup@v4 toma la version del
+        # campo `packageManager` del package.json (pnpm@10.7.0) y avisa si se
+        # le dan las dos. Una sola fuente de verdad.
+        uses: pnpm/action-setup@v4
 
       - name: Get pnpm store directory
         id: pnpm-cache
@@ -57,13 +58,24 @@ jobs:
       - name: Install Dependencies
         run: pnpm install --frozen-lockfile
 
-      # No bloquea todavia: `develop` arrastra 4 errores de `rules-of-hooks` en
-      # Dropdown.stories.tsx, que son alcance del lote 6. En cuanto ese lote los
-      # cierre, hay que quitar el `continue-on-error` para que lint sea puerta.
-      # Ver specs/lote-3.md G-15.
+      # Puerta desde la tanda de deuda tecnica: los errores de `rules-of-hooks`
+      # que justificaban el `continue-on-error` los cerro el lote 6, y la
+      # subida a Prettier 3 dejo el repo formateado, asi que `pnpm lint` sale
+      # en 0 errores. Quedan avisos de `no-explicit-any` en dos hooks viejos:
+      # son avisos, no bloquean, y estan anotados como deuda abierta.
       - name: Lint
         run: pnpm lint
-        continue-on-error: true
+
+      # Contraste WCAG AA de todos los temas registrados, en reposo y en
+      # interaccion. El lote 22 corrigio los 15 pares que suspendian; este paso
+      # es lo que impide que vuelvan a entrar: cambiar un `-content` o un
+      # `-focus` por debajo de 4.5:1 rompe el pipeline, no la vista de alguien.
+      - name: Contrast Check
+        run: pnpm check:contrast
+
+      # Enlaces relativos de la documentacion (lote 9).
+      - name: Docs Links Check
+        run: pnpm check:docs
 
       # Puerta del contrato (lote 8): ninguna clase emitida por los hooks sin
       # selector en el CSS, ninguna entrada de contrato sin CSS, ningun valor de
