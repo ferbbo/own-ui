@@ -1,5 +1,5 @@
 // Loader.types.ts
-import { ElementType } from "react";
+import { HTMLAttributes } from "react";
 
 // Tamaños disponibles basados en el diseño de Figma
 export type LoaderSize = "2xs" | "xs" | "sm" | "md" | "lg";
@@ -33,16 +33,28 @@ export interface LoaderBaseProps {
   id?: string;
 }
 
-// Props polimórficas para diferentes elementos
-export interface LoaderPolymorphicProps<T extends ElementType = "div"> {
-  /** Elemento a renderizar */
-  as?: T;
+/**
+ * Elementos admitidos.
+ *
+ * Lista cerrada en vez de `ElementType`: un spinner es una caja con
+ * `role="status"` y los únicos elementos con sentido son los neutros. Con el
+ * genérico, `as="span"` **funcionaba en runtime y no compilaba**, porque
+ * `forwardRef<HTMLDivElement, LoaderProps>` colapsaba el parámetro de tipo a
+ * `"div"` (deuda G-05 del lote 5).
+ */
+export type LoaderElement = "div" | "span" | "output";
+
+/**
+ * Props del Loader: unión discriminada sobre `as` (`AGENTS.md` §5.4), el
+ * mismo patrón del Button, el Card y el andamio. Con un único miembro no hay
+ * discriminación todavía, pero sí la propiedad que importa: `as` queda
+ * acotado y los atributos del DOM son los de un elemento real.
+ */
+export interface LoaderProps
+  extends LoaderBaseProps, Omit<HTMLAttributes<HTMLElement>, keyof LoaderBaseProps> {
+  /** Elemento a renderizar. Por defecto, `div`. */
+  as?: LoaderElement;
 }
 
-// Props combinadas con atributos HTML
-export type LoaderProps<T extends ElementType = "div"> = LoaderBaseProps &
-  LoaderPolymorphicProps<T> &
-  Omit<React.ComponentPropsWithoutRef<T>, keyof LoaderBaseProps>;
-
-// Export por defecto con elemento div
-export type LoaderDefaultProps = LoaderProps<"div">;
+// Alias histórico: el Loader nunca tuvo más forma que la de arriba.
+export type LoaderDefaultProps = LoaderProps;

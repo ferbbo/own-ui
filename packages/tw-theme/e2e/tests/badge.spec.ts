@@ -45,9 +45,9 @@ const LIGHT = {
   base100: "#ffffff",
   base300: "#e5e6e6",
   baseContent: "#1f2937",
-  primary: "#3b82f6",
+  primary: "#2563eb",
   primaryContent: "#ffffff",
-  error: "#ef4444",
+  error: "#dc2626",
 };
 
 const DARK = { base100: "#1d232a", primary: "#60a5fa", primaryContent: "#1e293b" };

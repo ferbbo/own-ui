@@ -35,8 +35,8 @@ test.describe("E2E-1: Default Themes (Light/Dark)", () => {
       return window.getElementBgColor("light-primary");
     });
 
-    // Light theme primary: #3b82f6 = rgb(59, 130, 246)
-    expect(bgColor).toBe("rgb(59, 130, 246)");
+    // Light theme primary: #2563eb = rgb(37, 99, 235)
+    expect(bgColor).toBe("rgb(37, 99, 235)");
   });
 
   test('should apply dark theme colors when data-theme="dark"', async ({ page }) => {
@@ -115,14 +115,14 @@ test.describe("E2E-1: Default Themes (Light/Dark)", () => {
 
   test("all semantic colors should render correctly", async ({ page }) => {
     const expectedColors = {
-      "color-primary": "rgb(59, 130, 246)",
+      "color-primary": "rgb(37, 99, 235)",
       "color-secondary": "rgb(16, 185, 129)",
-      "color-accent": "rgb(139, 92, 246)",
+      "color-accent": "rgb(124, 58, 237)",
       "color-neutral": "rgb(107, 114, 128)",
       "color-info": "rgb(14, 165, 233)",
       "color-success": "rgb(34, 197, 94)",
       "color-warning": "rgb(245, 158, 11)",
-      "color-error": "rgb(239, 68, 68)",
+      "color-error": "rgb(220, 38, 38)",
     };
 
     for (const [id, expectedColor] of Object.entries(expectedColors)) {

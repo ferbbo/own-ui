@@ -34,8 +34,11 @@
   },
   "dependencies": {
     "@ownui/dom-utils": "workspace:*",
+    "@ownui/loader": "workspace:*",
     "@ownui/tw-theme": "workspace:*",
-    "@ownui/loader": "workspace:*"
+    "@react-aria/button": "^3.13.1",
+    "@react-aria/link": "^3.9.1",
+    "@react-aria/utils": "^3.29.0"
   },
   "devDependencies": {
     "@storybook/react": "^8.6.12",

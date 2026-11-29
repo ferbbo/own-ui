@@ -10,13 +10,6 @@
     "lib": ["ES2022", "DOM"],
     "skipLibCheck": true
   },
-  "include": [
-    "tests/**/*.ts",
-    "playwright.config.ts",
-    "types/**/*.d.ts"
-  ],
-  "exclude": [
-    "node_modules",
-    "dist"
-  ]
+  "include": ["tests/**/*.ts", "playwright.config.ts", "types/**/*.d.ts"],
+  "exclude": ["node_modules", "dist"]
 }

@@ -5,14 +5,16 @@ This guide covers essential patterns for creating CSS components in the Own UI d
 ## Architecture Overview
 
 ### Component CSS Structure
+
 Components follow a hierarchical CSS custom property pattern:
+
 ```css
 .btn {
   /* Core component styles using custom properties */
   background-color: var(--btn-bg);
   color: var(--btn-fg);
   border-color: var(--btn-border);
-  
+
   /* Default property definitions */
   --btn-color: var(--color-base-200);
   --btn-bg: var(--btn-color, var(--color-base-200));
@@ -21,7 +23,9 @@ Components follow a hierarchical CSS custom property pattern:
 ```
 
 ### CSS Variable Naming Convention
+
 Follow this strict naming pattern:
+
 - **Component prefix**: `--{component}-{property}` (e.g., `--btn-bg`, `--btn-fg`, `--btn-border`)
 - **Semantic colors**: `--color-{semantic}` (e.g., `--color-primary`, `--color-secondary`)
 - **Semantic variants**: `--color-{semantic}-{variant}` (e.g., `--color-primary-content`, `--color-primary-focus`)
@@ -30,23 +34,28 @@ Follow this strict naming pattern:
 ## Key Design Patterns
 
 ### 1. CSS Custom Property Cascade
+
 ```css
 .btn-primary {
   --btn-color: var(--color-primary);
   --btn-fg: var(--color-primary-content);
 }
 ```
+
 - Variants override `--btn-color` to cascade through dependent properties
 - Each semantic color automatically provides `-content` and `-focus` variants
 
 ### 2. Color-Mix Integration
+
 Advanced color mixing for consistent visual hierarchy:
+
 ```css
 --btn-border: color-mix(in oklab, var(--btn-bg), #000 calc(var(--depth) * 5%));
 --btn-shadow: color-mix(in oklab, var(--btn-bg) calc(var(--depth) * 30%), #0000);
 ```
 
 ### 3. State-Based Property Overrides
+
 ```css
 &:hover {
   --btn-bg: color-mix(in oklab, var(--btn-color), #000 7%);
@@ -59,6 +68,7 @@ Advanced color mixing for consistent visual hierarchy:
 ```
 
 ### 4. Variant Class Structure
+
 - **Base class**: `.btn` (defines all default properties)
 - **Semantic variants**: `.btn-primary`, `.btn-secondary`, etc.
 - **Style variants**: `.btn-ghost`, `.btn-outline`, `.btn-soft`, `.btn-dash`
@@ -68,9 +78,11 @@ Advanced color mixing for consistent visual hierarchy:
 ## Build Integration
 
 ### File Location
+
 Place component CSS files in: `packages/tw-theme/src/css/{component}.css`
 
 ### Build Process
+
 The CSS is **not** compiled into JavaScript. It ships as CSS:
 
 1. **Aggregator**: every component file is `@import`ed from
@@ -89,13 +101,16 @@ The CSS is **not** compiled into JavaScript. It ships as CSS:
 ## Critical Implementation Details
 
 ### Property Fallbacks
+
 Always provide fallbacks for robust theming:
+
 ```css
 --btn-color: var(--color-base-200);
 --btn-bg: var(--btn-color, var(--color-base-200));
 ```
 
 ### Accessibility Integration
+
 ```css
 outline-color: var(--btn-color, var(--color-base-content));
 &:focus-visible {
@@ -106,6 +121,7 @@ outline-color: var(--btn-color, var(--color-base-content));
 ```
 
 ### Disabled State Pattern
+
 ```css
 &:is(:disabled, [disabled], .btn-disabled) {
   @apply pointer-events-none;
@@ -115,6 +131,7 @@ outline-color: var(--btn-color, var(--color-base-content));
 ```
 
 ### Size System Implementation
+
 ```css
 .btn-md {
   --fontsize: 0.875rem;

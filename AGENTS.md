@@ -18,7 +18,7 @@ La tesis del proyecto tiene dos mitades:
 
 1. **`@ownui/tw-theme`** — Un plugin de Tailwind v4 que define un **sistema de color
    semántico** (`primary`, `secondary`, `accent`, `neutral`, `info`, `success`, `warning`,
-   `error`) materializado como *CSS custom properties* más utilidades generadas. Los temas se
+   `error`) materializado como _CSS custom properties_ más utilidades generadas. Los temas se
    intercambian en runtime con `data-theme` o `prefers-color-scheme`, sin recompilar y sin
    JS. Inspiración declarada: la arquitectura de tokens de daisyUI + la organización de
    paquetes de HeroUI (ver `project-structure-heroui.drawio`).
@@ -38,20 +38,20 @@ prototipo y tiene desconexiones reales con el plugin — documentadas sin eufemi
 
 ## 2. Stack
 
-| Capa | Herramienta | Nota |
-|---|---|---|
-| Lenguaje | TypeScript 5.7 (`strict: true`, `noImplicitAny: false`) | `tsconfig.base.json` |
-| UI | React 19.0.1 (forzado con `pnpm.overrides`) | peer: `>=18 <20` |
-| Accesibilidad | `@react-aria/button`, `@react-aria/utils` | |
-| Estilos | Tailwind CSS v4 (4.1.x) | plugin propio, sin preset |
-| Monorepo | pnpm 10 workspaces + Turborepo 2.4 | `pnpm-workspace.yaml`, `turbo.json` |
-| Bundler de librería | tsup (ESM + CJS, `dts: true`, banner `"use client"`) | por paquete |
-| Docs visual | Storybook 8.6 + `@storybook/react-vite` | `packages/storybook` |
-| Test unitario | Jest 29 + ts-jest ESM + React Testing Library | config multi-proyecto en raíz |
-| Test e2e | Playwright (Chromium) sobre CSS compilado real | `packages/tw-theme/e2e` |
-| Calidad | ESLint 9 flat config + Prettier + Husky | `printWidth: 100`, dobles comillas |
-| Versionado | Changesets | único sistema; `.releaserc` eliminado en el lote 3 |
-| Node | v20.16.0 (`.nvmrc`), `engines: node >=20, pnpm >=10` | |
+| Capa                | Herramienta                                             | Nota                                               |
+| ------------------- | ------------------------------------------------------- | -------------------------------------------------- |
+| Lenguaje            | TypeScript 5.7 (`strict: true`, `noImplicitAny: false`) | `tsconfig.base.json`                               |
+| UI                  | React 19.0.1 (forzado con `pnpm.overrides`)             | peer: `>=18 <20`                                   |
+| Accesibilidad       | `@react-aria/button`, `@react-aria/utils`               |                                                    |
+| Estilos             | Tailwind CSS v4 (4.1.x)                                 | plugin propio, sin preset                          |
+| Monorepo            | pnpm 10 workspaces + Turborepo 2.4                      | `pnpm-workspace.yaml`, `turbo.json`                |
+| Bundler de librería | tsup (ESM + CJS, `dts: true`, banner `"use client"`)    | por paquete                                        |
+| Docs visual         | Storybook 8.6 + `@storybook/react-vite`                 | `packages/storybook`                               |
+| Test unitario       | Jest 29 + ts-jest ESM + React Testing Library           | config multi-proyecto en raíz                      |
+| Test e2e            | Playwright (Chromium) sobre CSS compilado real          | `packages/tw-theme/e2e`                            |
+| Calidad             | ESLint 9 flat config + Prettier + Husky                 | `printWidth: 100`, dobles comillas                 |
+| Versionado          | Changesets                                              | único sistema; `.releaserc` eliminado en el lote 3 |
+| Node                | v20.16.0 (`.nvmrc`), `engines: node >=20, pnpm >=10`    |                                                    |
 
 ---
 
@@ -146,25 +146,25 @@ nombres de clase.
 
 Compartidos por todos los temas, inyectados en `:root`:
 
-| Token | Valor | Rol |
-|---|---|---|
-| `--paragraph` | `1rem` | padding horizontal base de controles |
-| `--fontsize` | `0.875rem` | tamaño de texto base de controles |
-| `--size-field` | `0.25rem` | **unidad atómica de escala** |
-| `--size` | `calc(var(--size-field) * 10)` | altura de control derivada |
-| `--radius-field` | `0.375rem` | radio de esquina de campos |
-| `--border` | `1px` | ancho de borde |
-| `--depth` | `1` | **multiplicador de profundidad**: escala sombras, bordes y text-shadow |
-| `--join-ss` / `-se` / `-es` / `-ee` | `var(--radius-field)` | radios por esquina (para `join`/grupos) |
-| `--hover-depth` | `7%` | cuánto oscurece el hover (vía `color-mix`) |
-| `--active-depth` | `5%` | cuánto oscurece el `:active` |
-| `--disabled-bg-opacity` | `60%` | opacidad del relleno deshabilitado |
-| `--disabled-fg-opacity` | `35%` | opacidad del texto deshabilitado |
-| `--transition-duration` | `0.2s` | duración de las transiciones de color |
-| `--control-size` · `-radius` · `-border-width` · `-gap` · `-mark-width` | `5 × --size-field`… | **capa de controles marcables** (L11): checkbox, radio y switch. Globales, no por componente, para que los tres se alineen entre sí cuando conviven en un formulario |
-| `--noise` | `0` | opacidad de la textura de ruido |
-| `--fx-noise` | `none` | imagen de ruido |
-| `--btn-noise` | `var(--fx-noise)` | alias por componente |
+| Token                                                                   | Valor                          | Rol                                                                                                                                                                  |
+| ----------------------------------------------------------------------- | ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--paragraph`                                                           | `1rem`                         | padding horizontal base de controles                                                                                                                                 |
+| `--fontsize`                                                            | `0.875rem`                     | tamaño de texto base de controles                                                                                                                                    |
+| `--size-field`                                                          | `0.25rem`                      | **unidad atómica de escala**                                                                                                                                         |
+| `--size`                                                                | `calc(var(--size-field) * 10)` | altura de control derivada                                                                                                                                           |
+| `--radius-field`                                                        | `0.375rem`                     | radio de esquina de campos                                                                                                                                           |
+| `--border`                                                              | `1px`                          | ancho de borde                                                                                                                                                       |
+| `--depth`                                                               | `1`                            | **multiplicador de profundidad**: escala sombras, bordes y text-shadow                                                                                               |
+| `--join-ss` / `-se` / `-es` / `-ee`                                     | `var(--radius-field)`          | radios por esquina (para `join`/grupos)                                                                                                                              |
+| `--hover-depth`                                                         | `7%`                           | cuánto oscurece el hover (vía `color-mix`)                                                                                                                           |
+| `--active-depth`                                                        | `5%`                           | cuánto oscurece el `:active`                                                                                                                                         |
+| `--disabled-bg-opacity`                                                 | `60%`                          | opacidad del relleno deshabilitado                                                                                                                                   |
+| `--disabled-fg-opacity`                                                 | `35%`                          | opacidad del texto deshabilitado                                                                                                                                     |
+| `--transition-duration`                                                 | `0.2s`                         | duración de las transiciones de color                                                                                                                                |
+| `--control-size` · `-radius` · `-border-width` · `-gap` · `-mark-width` | `5 × --size-field`…            | **capa de controles marcables** (L11): checkbox, radio y switch. Globales, no por componente, para que los tres se alineen entre sí cuando conviven en un formulario |
+| `--noise`                                                               | `0`                            | opacidad de la textura de ruido                                                                                                                                      |
+| `--fx-noise`                                                            | `none`                         | imagen de ruido                                                                                                                                                      |
+| `--btn-noise`                                                           | `var(--fx-noise)`              | alias por componente                                                                                                                                                 |
 
 Los cinco tokens de **estado** (`--hover-depth` … `--transition-duration`) entraron en el
 lote 0, rescatados de la rama `components`. Son la capa que permite ajustar la intensidad de
@@ -177,15 +177,15 @@ discretos, las sombras se **calculan** con `color-mix` sobre el color de fondo, 
 
 ### 4.2 Escala de superficies — `src/themes/light.ts` y `dark.ts`
 
-Las superficies son los colores de *fondo* del sistema y el color de texto que va encima.
+Las superficies son los colores de _fondo_ del sistema y el color de texto que va encima.
 **Son dependientes del tema**, así que viven en los temas, no en `root.ts`:
 
-| Token | Light | Dark | Rol |
-|---|---|---|---|
-| `--color-base-100` | `#ffffff` | `#1d232a` | superficie principal |
-| `--color-base-200` | `#f2f2f2` | `#191e24` | superficie elevada/alterna |
-| `--color-base-300` | `#e5e6e6` | `#15191e` | bordes y separadores |
-| `--color-base-content` | `#1f2937` | `#e5e7eb` | texto sobre superficies |
+| Token                  | Light     | Dark      | Rol                        |
+| ---------------------- | --------- | --------- | -------------------------- |
+| `--color-base-100`     | `#ffffff` | `#1d232a` | superficie principal       |
+| `--color-base-200`     | `#f2f2f2` | `#191e24` | superficie elevada/alterna |
+| `--color-base-300`     | `#e5e6e6` | `#15191e` | bordes y separadores       |
+| `--color-base-content` | `#1f2937` | `#e5e7eb` | texto sobre superficies    |
 
 La escala va **de la superficie principal a la más hundida en los dos temas**: `base-100` es la
 más clara en light y la más clara de las oscuras en dark. No es una inversión.
@@ -199,7 +199,7 @@ relleno por defecto y `--color-base-content` como texto del `.btn` **sin variant
 > dos defectos: (1) al ser globales no cambiaban con el tema, así que un `.btn` sin variante
 > salía **negro en tema claro**; (2) `--color-base-100` y `--color-base-300` simplemente **no
 > existían**, aunque `dropdown.css` referenciaba el primero tres veces — y un `var()` a un token
-> *indefinido* queda `guaranteed-invalid`, lo que **no** dispara el fallback (IACVT), así que el
+> _indefinido_ queda `guaranteed-invalid`, lo que **no** dispara el fallback (IACVT), así que el
 > fondo del dropdown caía a `transparent`. El lote 4 movió la escala a los temas, la completó y
 > borró `rootColors.ts`, que ya no tenía ningún color invariante que guardar.
 
@@ -228,20 +228,45 @@ nadie tenga que acordarse de actualizar nada. Ese mismo test exige WCAG AA (≥ 
 
 con `{name} ∈ primary | secondary | accent | neutral | info | success | warning | error`.
 
-| Familia | Light | Dark | Intención |
-|---|---|---|---|
-| primary | `#3b82f6` | `#60a5fa` | azul, acción principal |
-| secondary | `#10b981` | `#34d399` | verde |
-| accent | `#8b5cf6` | `#a78bfa` | violeta |
-| neutral | `#6b7280` | `#9ca3af` | gris |
-| info | `#0ea5e9` | `#38bdf8` | cian |
-| success | `#22c55e` | `#4ade80` | verde |
-| warning | `#f59e0b` | `#fbbf24` | ámbar |
-| error | `#ef4444` | `#f87171` | rojo |
+**Tema claro** (los 8 pares pasan AA en reposo y en interacción; lote 22):
 
-El tema dark **no es una inversión**: aclara el relleno y oscurece el `-content` a `#1e293b`,
-lo que mantiene el contraste en superficies oscuras. Los valores son hex planos de la paleta
-Tailwind; el `-focus` de light es un paso más oscuro, y en dark es el valor de light.
+| Familia   | Relleno   | `-content` | `-focus`  | Ratio reposo / interacción |
+| --------- | --------- | ---------- | --------- | -------------------------- |
+| primary   | `#2563eb` | `#ffffff`  | `#1d4ed8` | 5.17 / 6.70                |
+| secondary | `#10b981` | `#1f2937`  | `#34d399` | 5.79 / 7.64                |
+| accent    | `#7c3aed` | `#ffffff`  | `#6d28d9` | 5.70 / 7.10                |
+| neutral   | `#6b7280` | `#ffffff`  | `#4b5563` | 4.83 / 7.56                |
+| info      | `#0ea5e9` | `#1f2937`  | `#38bdf8` | 5.30 / 6.85                |
+| success   | `#22c55e` | `#1f2937`  | `#4ade80` | 6.44 / 8.42                |
+| warning   | `#f59e0b` | `#1f2937`  | `#fcd34d` | 6.83 / 10.18               |
+| error     | `#dc2626` | `#ffffff`  | `#b91c1c` | 4.83 / 6.47                |
+
+**Tema oscuro** (`-content` siempre `#1e293b`):
+
+| Familia   | Relleno   | `-focus`  | Ratio reposo / interacción |
+| --------- | --------- | --------- | -------------------------- |
+| primary   | `#60a5fa` | `#93c5fd` | 5.75 / 8.11                |
+| secondary | `#34d399` | `#6ee7b7` | 7.61 / 9.60                |
+| accent    | `#a78bfa` | `#c4b5fd` | 5.38 / 7.92                |
+| neutral   | `#9ca3af` | `#d1d5db` | 5.76 / 9.93                |
+| info      | `#38bdf8` | `#7dd3fc` | 6.83 / 8.77                |
+| success   | `#4ade80` | `#86efac` | 8.40 / 10.42               |
+| warning   | `#fbbf24` | `#fcd34d` | 8.76 / 10.15               |
+| error     | `#f87171` | `#fca5a5` | 5.29 / 7.71                |
+
+El tema dark **no es una inversión**: aclara el relleno y usa `-content` oscuro, lo que
+mantiene el contraste en superficies oscuras.
+
+**La regla que ordena los dos temas (lote 22): el estado de interacción se aleja del color del
+texto.** Donde el `-content` es blanco, el `-focus` oscurece; donde es tinta, aclara. Así el
+contraste sólo puede subir al interactuar, y eso importa porque `button.css` **pinta el hover
+con `--color-{rol}-focus`**: ese token es un relleno, no un detalle decorativo, y antes del
+lote 22 nadie lo había medido. De los 32 pares de los dos temas suspendían 15.
+
+En el tema claro conviven las dos formas a propósito: los rellenos que no admiten texto blanco
+(`secondary`, `info`, `success`, `warning`) conservan su color vivo y llevan texto tinta; los
+que sí lo admiten bajan un paso de la escala Tailwind (500 → 600) para alcanzar AA. El patrón
+`-content: #ffffff` uniforme era la causa raíz de la deuda.
 
 ✅ **Esta tabla describe el estado actual de `develop`, y es la paleta vigente.** El lote 0
 decidió **no** adoptar la paleta de marca que proponía la rama `components` (Piccolo
@@ -266,11 +291,20 @@ WCAG AA y sus 8 `-focus`). Ver `@docs/BUILD-BATCHES.md` L21.
 ### 4.4 Cómo se inyectan los temas — `src/plugin.ts`
 
 ```css
-:root                                    { /* root.ts: forma y geometria */ }
-:where(:root), [data-theme="light"]      { /* light.ts */ }
-[data-theme="dark"]                      { /* dark.ts */ }
+:root {
+  /* root.ts: forma y geometria */
+}
+:where(:root),
+[data-theme="light"] {
+  /* light.ts */
+}
+[data-theme="dark"] {
+  /* dark.ts */
+}
 @media (prefers-color-scheme: dark) {
-  :root                                  { /* dark.ts */ }
+  :root {
+    /* dark.ts */
+  }
 }
 ```
 
@@ -284,12 +318,12 @@ gana sobre el tema por defecto. Es el mecanismo que hace que
 
 Las **120 semánticas** son 8 colores × 3 variantes × 5 prefijos:
 
-| Prefijo | Propiedad emitida |
-|---|---|
-| `.bg-{token}` | `background-color` |
-| `.text-{token}` | `color` |
-| `.border-{token}` | `border-color` |
-| `.ring-{token}` | `--tw-ring-color` |
+| Prefijo           | Propiedad emitida   |
+| ----------------- | ------------------- |
+| `.bg-{token}`     | `background-color`  |
+| `.text-{token}`   | `color`             |
+| `.border-{token}` | `border-color`      |
+| `.ring-{token}`   | `--tw-ring-color`   |
 | `.divide-{token}` | `--tw-divide-color` |
 
 Ej.: `.bg-primary`, `.text-primary-content`, `.border-primary-focus`, `.ring-error`.
@@ -321,9 +355,9 @@ Dos entradas distintas, con responsabilidades separadas:
 
 ```css
 @plugin "@ownui/tw-theme" {
-  root: ":root";          /* selector raíz; default ":root" */
-  colorScheme: "light dark";
-  themes: false;          /* false = NO inyectar light/dark built-in */
+  root: ":root"; /* selector raíz; default ":root" */
+  colorscheme: "light dark";
+  themes: false; /* false = NO inyectar light/dark built-in */
 }
 ```
 
@@ -331,7 +365,7 @@ Dos entradas distintas, con responsabilidades separadas:
 
 ```css
 @plugin "@ownui/tw-theme/theme" {
-  name: "onion --prefersdark";   /* "<nombre> <flag>" */
+  name: "onion --prefersdark"; /* "<nombre> <flag>" */
   --color-primary: #8e44ad;
   --color-primary-content: #f0e9e0;
   /* … cualquier --* string */
@@ -340,10 +374,10 @@ Dos entradas distintas, con responsabilidades separadas:
 
 Flags (`src/types.ts`, enum `Flags`):
 
-| Flag | Efecto |
-|---|---|
-| `--default` | el tema se aplica en `:where(<root>)` y en `[data-theme="<name>"]` |
-| `--prefersdark` | además se aplica en `@media (prefers-color-scheme: dark)` |
+| Flag            | Efecto                                                             |
+| --------------- | ------------------------------------------------------------------ |
+| `--default`     | el tema se aplica en `:where(<root>)` y en `[data-theme="<name>"]` |
+| `--prefersdark` | además se aplica en `@media (prefers-color-scheme: dark)`          |
 
 `formatAndCleanPluginConfig` sanea las opciones de forma agresiva: `name` y `themes` pasan por
 `replace(/[^a-z,-\s]+/g, '')` → **nombres de tema con mayúsculas o dígitos se corrompen
@@ -385,7 +419,7 @@ Desde el lote 5 la regla **se verifica**, y hay dos tests que lo hacen:
 
 Dos aclaraciones del contrato de `button`, porque la intuición falla:
 
-- **No existe `variant="solid"`.** El botón sólido es la *ausencia* de tratamiento: el `.btn`
+- **No existe `variant="solid"`.** El botón sólido es la _ausencia_ de tratamiento: el `.btn`
   base ya pinta `--btn-bg: var(--btn-color)`. `.btn-solid` nunca existió en el CSS.
 - **`ghost` es un rol, no un tratamiento** (`theme="ghost"`): fija el color de texto desde
   `--btn-color`. Estaba duplicado en los dos mapas hasta el lote 5.
@@ -396,23 +430,27 @@ Patrón de cascada de custom properties (documentado en
 `.github/instructions/components-css.instructions.md`):
 
 ```css
-.btn {                                   /* 1. base define TODAS las props */
+.btn {
+  /* 1. base define TODAS las props */
   background-color: var(--btn-bg);
-  --btn-color: var(--color-base-200);     /*    color semántico actual */
+  --btn-color: var(--color-base-200); /*    color semántico actual */
   --btn-bg: var(--btn-color, var(--color-base-200));
   --btn-fg: var(--color-base-content);
   --btn-border: color-mix(in oklab, var(--btn-bg), #000 calc(var(--depth) * 5%));
 }
-.btn-primary {                           /* 2. la variante sólo cambia --btn-color */
+.btn-primary {
+  /* 2. la variante sólo cambia --btn-color */
   --btn-color: var(--color-primary);
-  --btn-fg:    var(--color-primary-content);
+  --btn-fg: var(--color-primary-content);
 }
-.btn:hover {                             /* 3. los estados recalculan por color-mix */
+.btn:hover {
+  /* 3. los estados recalculan por color-mix */
   --btn-bg: color-mix(in oklab, var(--btn-color), #000 7%);
 }
 ```
 
 Reglas duras de este patrón:
+
 - **Nomenclatura**: `--{componente}-{propiedad}` (`--btn-bg`, `--dropdown-item-fg`).
 - Una variante **nunca** escribe `background-color` directo; sólo redefine `--{c}-color`.
 - Los estados (`:hover`, `:active`, `:disabled`, `.{c}-active`) sólo redefinen custom properties.
@@ -430,16 +468,16 @@ pipeline de `@apply` para ese archivo. `dropdown.css` y `loader.css` sí lo sigu
 
 Clases existentes hoy:
 
-| Archivo | Selectores |
-|---|---|
-| `button.css` (306 ln) | `.btn`, `.btn-active`, 8 semánticos, `.btn-ghost`, `.btn-link`, `.btn-outline`, `.btn-dash`, `.btn-soft`, `.btn-{xs..xl}`, `.btn-square`, `.btn-circle`, `.btn-wide`, `.btn-block` |
+| Archivo                 | Selectores                                                                                                                                                                                                                                                                                                                                                             |
+| ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `button.css` (306 ln)   | `.btn`, `.btn-active`, 8 semánticos, `.btn-ghost`, `.btn-link`, `.btn-outline`, `.btn-dash`, `.btn-soft`, `.btn-{xs..xl}`, `.btn-square`, `.btn-circle`, `.btn-wide`, `.btn-block`                                                                                                                                                                                     |
 | `dropdown.css` (540 ln) | `.dropdown` (wrapper), `.dropdown-open`, `.dropdown-trigger` (+ `-active`, sobre `.btn`), `.dropdown-menu` (+ `-open`/`-closed`), `.dropdown-item` (+ selected/disabled/text), **8** semánticos, `.dropdown-{xs..xl}`, `.dropdown-{ghost,bordered,compact}`, y los mismos tres grupos repetidos con prefijo `.dropdown-menu-*`, más un bloque `prefers-reduced-motion` |
-| `loader.css` (119 ln) | `.loader`, `.loader-spinner`, `@keyframes loader-spin`, `.loader-{2xs..lg}`, 8 colores + `.loader-current` (hereda `currentColor`, L5), soporte `prefers-reduced-motion` |
-| `input.css` (335 ln) | `.input-field`, `.input` (la caja), `.input-label`, `.input-control`, `.input-icon`, `.input-description`, `.input-error-message`, 8 semánticos **sobre el borde**, `.input-{outline,ghost,bordered}`, `.input-{xs..xl}`, `.input-{invalid,readonly,disabled}` |
-| `card.css` (303 ln) | `.card` (superficie), `.card-{header,title,body,footer}`, 8 semánticos **sobre el borde**, `.card-{elevated,outlined,ghost}`, `.card-{xs..xl}`, `.card-clickable` |
-| `badge.css` (217 ln) | `.badge` (relleno por rol), 8 semánticos, `.badge-{outline,soft}` (texto derivado con `color-mix`), `.badge-{xs..xl}`, `.badge-dot` |
-| `avatar.css` (210 ln) | `.avatar` (caja cuadrada), `.avatar-{img,initials,fallback}`, `.avatar-group`, 8 semánticos, `.avatar-{circle,square}`, `.avatar-{xs..xl}` |
-| `index.css` | agregador: `@import` de los siete anteriores. Es el destino de `@ownui/tw-theme/css` |
+| `loader.css` (119 ln)   | `.loader`, `.loader-spinner`, `@keyframes loader-spin`, `.loader-{2xs..lg}`, 8 colores + `.loader-current` (hereda `currentColor`, L5), soporte `prefers-reduced-motion`                                                                                                                                                                                               |
+| `input.css` (335 ln)    | `.input-field`, `.input` (la caja), `.input-label`, `.input-control`, `.input-icon`, `.input-description`, `.input-error-message`, 8 semánticos **sobre el borde**, `.input-{outline,ghost,bordered}`, `.input-{xs..xl}`, `.input-{invalid,readonly,disabled}`                                                                                                         |
+| `card.css` (303 ln)     | `.card` (superficie), `.card-{header,title,body,footer}`, 8 semánticos **sobre el borde**, `.card-{elevated,outlined,ghost}`, `.card-{xs..xl}`, `.card-clickable`                                                                                                                                                                                                      |
+| `badge.css` (217 ln)    | `.badge` (relleno por rol), 8 semánticos, `.badge-{outline,soft}` (texto derivado con `color-mix`), `.badge-{xs..xl}`, `.badge-dot`                                                                                                                                                                                                                                    |
+| `avatar.css` (210 ln)   | `.avatar` (caja cuadrada), `.avatar-{img,initials,fallback}`, `.avatar-group`, 8 semánticos, `.avatar-{circle,square}`, `.avatar-{xs..xl}`                                                                                                                                                                                                                             |
+| `index.css`             | agregador: `@import` de los siete anteriores. Es el destino de `@ownui/tw-theme/css`                                                                                                                                                                                                                                                                                   |
 
 Estos archivos **sí llegan al paquete publicado** desde el lote 1: el build los copia a
 `dist/css/` y se exponen como `@ownui/tw-theme/css` (todos) y `@ownui/tw-theme/css/<archivo>`
@@ -463,15 +501,15 @@ cada token no es opcional: los hooks ponen la variante **dos veces**, en el wrap
 (`.dropdown-primary`) y en el panel (`.dropdown-menu-primary`). Como una custom property
 declarada en el mismo elemento que la consume gana siempre a la heredada, el patrón es:
 
-| Nivel | Clase | Rol |
-|---|---|---|
-| wrapper | `.dropdown` | `position: relative`, **sin superficie propia**. Declara TODOS los defaults de token |
-| trigger | `.dropdown-trigger` | **es un `.btn`** (ver abajo): aquí sólo ancho completo y reparto horizontal |
-| panel | `.dropdown-menu` | absoluto bajo el trigger, elevado, con superficie y radio. **No declara defaults** |
-| fila | `.dropdown-item` | estados por `color-mix`. **No declara defaults** |
+| Nivel   | Clase               | Rol                                                                                  |
+| ------- | ------------------- | ------------------------------------------------------------------------------------ |
+| wrapper | `.dropdown`         | `position: relative`, **sin superficie propia**. Declara TODOS los defaults de token |
+| trigger | `.dropdown-trigger` | **es un `.btn`** (ver abajo): aquí sólo ancho completo y reparto horizontal          |
+| panel   | `.dropdown-menu`    | absoluto bajo el trigger, elevado, con superficie y radio. **No declara defaults**   |
+| fila    | `.dropdown-item`    | estados por `color-mix`. **No declara defaults**                                     |
 
 - Los hijos consumen con cadena de fallback (`var(--dropdown-menu-bg, var(--dropdown-color,
-  var(--color-base-100)))`), así que siguen resolviendo sin wrapper.
+var(--color-base-100)))`), así que siguen resolviendo sin wrapper.
 - Cada variante se declara con lista de selectores (`.dropdown-x, .dropdown-menu-x`) para
   funcionar desde cualquiera de los dos niveles.
 - Los defaults **compuestos** (sombra, `border-color` derivado) van en el fallback del `var()`
@@ -572,7 +610,7 @@ DropdownRoot (forwardRef)   ← separa contextProps de domProps EXPLÍCITAMENTE
 
 - **Controlado vs no controlado**: `isControlled = controlledOpen !== undefined`; `setOpen`
   sólo escribe estado interno si no está controlado, y siempre llama `onOpenChange?.()`.
-- El compound se ensambla con un *cast*, no con `Object.assign` genérico:
+- El compound se ensambla con un _cast_, no con `Object.assign` genérico:
   `const Dropdown = MemoizedDropdown as DropdownCompoundComponent; Dropdown.Trigger = …`
 - `useDropdownContext()` lanza error si se usa fuera del provider (fail-fast intencional).
 - Los subcomponentes **no reciben props de configuración**: las leen del contexto.
@@ -589,15 +627,15 @@ DropdownRoot (forwardRef)   ← separa contextProps de domProps EXPLÍCITAMENTE
 
 #### Teclado del menú (patrón de la APG, lote 7)
 
-| Tecla | Dónde | Efecto |
-|---|---|---|
-| `Enter` / `Space` | trigger | abre/cierra (lo da React Aria `useButton`) |
-| `ArrowDown` / `ArrowUp` | trigger | abre y mete el foco en el primer/último item |
-| `ArrowDown` / `ArrowUp` | menú | mueven el foco, con vuelta circular, **saltando deshabilitados** |
-| `Home` / `End` | menú | primer / último item habilitado |
-| `Enter` / `Space` | item | selecciona, cierra y devuelve el foco |
-| `Esc` | menú | cierra y devuelve el foco al trigger |
-| `Tab` | menú | cierra **sin** `preventDefault`: el foco sigue su camino natural |
+| Tecla                   | Dónde   | Efecto                                                           |
+| ----------------------- | ------- | ---------------------------------------------------------------- |
+| `Enter` / `Space`       | trigger | abre/cierra (lo da React Aria `useButton`)                       |
+| `ArrowDown` / `ArrowUp` | trigger | abre y mete el foco en el primer/último item                     |
+| `ArrowDown` / `ArrowUp` | menú    | mueven el foco, con vuelta circular, **saltando deshabilitados** |
+| `Home` / `End`          | menú    | primer / último item habilitado                                  |
+| `Enter` / `Space`       | item    | selecciona, cierra y devuelve el foco                            |
+| `Esc`                   | menú    | cierra y devuelve el foco al trigger                             |
+| `Tab`                   | menú    | cierra **sin** `preventDefault`: el foco sigue su camino natural |
 
 Dos decisiones de implementación que conviene no deshacer sin leer `specs/lote-7.md`:
 
@@ -627,11 +665,11 @@ Uniones discriminadas sobre `as`, con props prohibidas vía `never`:
 interface ButtonAsButtonProps extends ButtonBaseProps, ButtonHTMLAttributes<HTMLButtonElement> {
   as?: "button";
 }
-interface ButtonAsAnchorProps extends ButtonBaseProps,
-  Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "disabled"> {
+interface ButtonAsAnchorProps
+  extends ButtonBaseProps, Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "disabled"> {
   as: "a";
-  href: string;        // obligatorio
-  disabled?: never;    // prohibido en <a>
+  href: string; // obligatorio
+  disabled?: never; // prohibido en <a>
 }
 export type ButtonProps = ButtonAsButtonProps | ButtonAsAnchorProps;
 ```
@@ -645,9 +683,11 @@ andamio de `pnpm create-component` —que genera el genérico— hay que reescri
 Dos razones, por orden de peso: la unión permite **exigir `href` en `as="a"` y prohibirlo en
 el resto**, que es lo que convierte una regla de accesibilidad en un error de compilación; y
 el genérico no compila sus propias stories polimórficas, porque `Meta<typeof X>` de Storybook
-colapsa el parámetro de tipo a su valor por defecto. El Card es el primero que lo aplica
+colapsa el parámetro de tipo a su valor por defecto. El Card fue el primero que lo aplicó
 (`CardProps = CardAsElementProps | CardAsAnchorProps | CardAsButtonProps`); el Badge y el
-Avatar no son polimórficos a propósito. Queda el Loader por migrar.
+Avatar no son polimórficos a propósito. **Desde la tanda de deuda técnica no queda ninguno con
+el patrón genérico**: el Loader migró —su `as="span"` funcionaba y no compilaba— y
+`pnpm create-component` genera ya la unión.
 
 ### 5.5 Reglas de rendimiento y a11y (no negociables)
 
@@ -660,20 +700,20 @@ Avatar no son polimórficos a propósito. Queda el Loader por migrar.
 
 ### 5.6 Inventario de componentes (estado real)
 
-| Paquete | Patrón | Props públicas | Tests | Stories | Estado |
-|---|---|---|---|---|---|
-| `@ownui/button` | Composición | `as`, `theme`(10), `variant`(3), `size`(5), `shape`(2), `width`(2), `active`, `disabled`, `loading`, `icon`, `startIcon`, `endIcon`, `className` | ✅ 39 reales (L5) | 15 stories | **completo** (L5): contrato alineado, `loading` con `aria-busy`, iconos reales, sin fuga de props |
-| `@ownui/dropdown` | Provider | `variant`(8), `size`(5), `styleVariant`(3), `open`/`defaultOpen`/`onOpenChange` + `.Trigger`/`.Menu`/`.Item` | ✅ reales | 296 ln | **parcial**: sin CSS para menu/trigger, sin navegación por teclado, fuga de props al DOM |
-| `@ownui/input` | Composición | `label`, `description`, `errorMessage`, `invalid`, `theme`(8), `variant`(3), `size`(5), `type`(7), `startIcon`, `endIcon`, `readOnly`, `disabled`, `value`/`defaultValue`/`onChange` | ✅ reales (33) | 142 ln | **sano** (L10): `useTextField`, el rol colorea borde y foco en vez del relleno, cobertura 100% líneas |
-| `@ownui/checkbox` | Composición + Provider | `theme`(8), `size`(5), `checked`/`defaultChecked`/`onChange`, `indeterminate`, `value`, `invalid`, `readOnly`, `disabled` · `CheckboxGroup`: `label`, `description`, `errorMessage`, `value`/`defaultValue`/`onChange` | ✅ reales (32) | 119 ln | **sano** (L11): `useCheckbox` / `useCheckboxGroupItem`, tercer estado, 100% líneas |
-| `@ownui/radio` | Provider | `RadioGroup`: `label`, `description`, `errorMessage`, `orientation`, `value`/`defaultValue`/`onChange` · `Radio`: `value` (obligatorio), `theme`, `size`, `disabled` | ✅ reales (23) | 134 ln | **sano** (L11): flechas y tabindex rotatorio; un `<Radio>` suelto lanza |
-| `@ownui/switch` | Composición | `theme`(8), `size`(5), `checked`/`defaultChecked`/`onChange`, `invalid`, `readOnly`, `disabled` | ✅ reales (18) | 95 ln | **sano** (L11): `role="switch"`; sin tercer estado ni grupo, a propósito |
-| `@ownui/card` | Compound estático | `as`(7), `theme`(8), `variant`(3), `size`(5), `className` + `.Header`/`.Title`/`.Body`/`.Footer` | ✅ 35 reales (L12) | 6 stories | **sano** (L12): rol sobre el borde, accionable sólo con `as="a"`/`"button"`, cobertura 100% líneas |
-| `@ownui/badge` | Composición | `theme`(8), `variant`(2), `size`(5), `dot`, `className` | ✅ 26 reales (L12) | 5 stories | **sano** (L12): relleno por rol, texto de `outline`/`soft` derivado y medido contra AA, punto decorativo vs anunciable |
-| `@ownui/avatar` | Composición + contexto | `src`, `alt`, `name`, `initials`, `theme`(8), `shape`(2), `size`(5) + `.Group` (`max`, `total`, `size`, `shape`, `theme`) | ✅ 46 reales (L12) | 7 stories | **sano** (L12): cascada imagen→hijos→iniciales→reserva con recuperación de `onError`, cobertura 100% líneas |
-| `@ownui/loader` | Composición | `as`, `color`(8 + `current`), `size`(5), `aria-label`, `id` | ✅ reales | 121 ln | sano; `color="current"` desde L5 (hereda `currentColor`); `Loader.variants.ts` vacío |
-| `@ownui/dom-utils` | — | `useDOMRef` | ✅ 6 reales (L2) | — | ok |
-| `@ownui/tw-theme` | — | ver §4 | ✅ 3 suites + 6 fixtures e2e | — | **maduro** |
+| Paquete            | Patrón                 | Props públicas                                                                                                                                                                                                         | Tests                        | Stories    | Estado                                                                                                                                                                                                         |
+| ------------------ | ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------- | ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `@ownui/button`    | Composición            | `as`, `theme`(10), `variant`(3), `size`(5), `shape`(2), `width`(2), `active`, `disabled`, `loading`, `icon`, `startIcon`, `endIcon`, `className`                                                                       | ✅ 39 reales (L5)            | 15 stories | **completo** (L5): contrato alineado, `loading` con `aria-busy`, iconos reales, sin fuga de props                                                                                                              |
+| `@ownui/dropdown`  | Provider               | `variant`(8), `size`(5), `styleVariant`(3), `open`/`defaultOpen`/`onOpenChange` + `.Trigger`/`.Menu`/`.Item`                                                                                                           | ✅ 35 reales                 | 296 ln     | **sano** (L6 + L7): CSS de trigger y menú, flechas/`Home`/`End`/`Esc`, cierre por click fuera, retorno de foco y sin fuga de props. Desde la tanda de deuda el item envuelve su texto en `.dropdown-item-text` |
+| `@ownui/input`     | Composición            | `label`, `description`, `errorMessage`, `invalid`, `theme`(8), `variant`(3), `size`(5), `type`(7), `startIcon`, `endIcon`, `readOnly`, `disabled`, `value`/`defaultValue`/`onChange`                                   | ✅ reales (33)               | 142 ln     | **sano** (L10): `useTextField`, el rol colorea borde y foco en vez del relleno, cobertura 100% líneas                                                                                                          |
+| `@ownui/checkbox`  | Composición + Provider | `theme`(8), `size`(5), `checked`/`defaultChecked`/`onChange`, `indeterminate`, `value`, `invalid`, `readOnly`, `disabled` · `CheckboxGroup`: `label`, `description`, `errorMessage`, `value`/`defaultValue`/`onChange` | ✅ reales (32)               | 119 ln     | **sano** (L11): `useCheckbox` / `useCheckboxGroupItem`, tercer estado, 100% líneas                                                                                                                             |
+| `@ownui/radio`     | Provider               | `RadioGroup`: `label`, `description`, `errorMessage`, `orientation`, `value`/`defaultValue`/`onChange` · `Radio`: `value` (obligatorio), `theme`, `size`, `disabled`                                                   | ✅ reales (23)               | 134 ln     | **sano** (L11): flechas y tabindex rotatorio; un `<Radio>` suelto lanza                                                                                                                                        |
+| `@ownui/switch`    | Composición            | `theme`(8), `size`(5), `checked`/`defaultChecked`/`onChange`, `invalid`, `readOnly`, `disabled`                                                                                                                        | ✅ reales (18)               | 95 ln      | **sano** (L11): `role="switch"`; sin tercer estado ni grupo, a propósito                                                                                                                                       |
+| `@ownui/card`      | Compound estático      | `as`(7), `theme`(8), `variant`(3), `size`(5), `className` + `.Header`/`.Title`/`.Body`/`.Footer`                                                                                                                       | ✅ 35 reales (L12)           | 6 stories  | **sano** (L12): rol sobre el borde, accionable sólo con `as="a"`/`"button"`, cobertura 100% líneas                                                                                                             |
+| `@ownui/badge`     | Composición            | `theme`(8), `variant`(2), `size`(5), `dot`, `className`                                                                                                                                                                | ✅ 26 reales (L12)           | 5 stories  | **sano** (L12): relleno por rol, texto de `outline`/`soft` derivado y medido contra AA, punto decorativo vs anunciable                                                                                         |
+| `@ownui/avatar`    | Composición + contexto | `src`, `alt`, `name`, `initials`, `theme`(8), `shape`(2), `size`(5) + `.Group` (`max`, `total`, `size`, `shape`, `theme`)                                                                                              | ✅ 46 reales (L12)           | 7 stories  | **sano** (L12): cascada imagen→hijos→iniciales→reserva con recuperación de `onError`, cobertura 100% líneas                                                                                                    |
+| `@ownui/loader`    | Composición            | `as`, `color`(8 + `current`), `size`(5), `aria-label`, `id`                                                                                                                                                            | ✅ reales                    | 121 ln     | sano; `color="current"` desde L5 (hereda `currentColor`); `Loader.variants.ts` vacío                                                                                                                           |
+| `@ownui/dom-utils` | —                      | `useDOMRef`                                                                                                                                                                                                            | ✅ 6 reales (L2)             | —          | ok                                                                                                                                                                                                             |
+| `@ownui/tw-theme`  | —                      | ver §4                                                                                                                                                                                                                 | ✅ 3 suites + 6 fixtures e2e | —          | **maduro**                                                                                                                                                                                                     |
 
 ---
 
@@ -689,7 +729,7 @@ pnpm --filter "@ownui/ui..." build # el agregador + sus dependencias (ojo a los 
 turbo build --filter=@ownui/ui     # equivalente vía turbo (usa dependsOn: ["^build"])
 pnpm --filter @ownui/button build  # SÓLO ese paquete: falla en limpio si sus deps no están
 
-pnpm test                          # Jest, los 3 proyectos — 22 suites / 507 tests (sin coverage)
+pnpm test                          # Jest, los 3 proyectos — 22 suites / 512 tests (sin coverage)
 pnpm test:coverage                 # lo mismo + informe de cobertura
 pnpm test:tw-theme                 # sólo el plugin
 pnpm test:components               # componentes de packages/ui + utils de packages/utils
@@ -743,11 +783,11 @@ exports `./css` y `./css/*`.
 
 ### 6.3 Jest — tres proyectos
 
-| Proyecto | Entorno | testMatch |
-|---|---|---|
-| `components` | jsdom | `packages/ui/**/__test__/**` + `packages/utils/**/__test__/**` ✅ |
-| `tw-theme` | node | `packages/tw-theme/src/**/*.{test,spec}.{ts,tsx}` ✅ |
-| `scripts` | node | `scripts/__tests__/**/*.{test,spec}.ts` ✅ (lote 8) |
+| Proyecto     | Entorno | testMatch                                                         |
+| ------------ | ------- | ----------------------------------------------------------------- |
+| `components` | jsdom   | `packages/ui/**/__test__/**` + `packages/utils/**/__test__/**` ✅ |
+| `tw-theme`   | node    | `packages/tw-theme/src/**/*.{test,spec}.{ts,tsx}` ✅              |
+| `scripts`    | node    | `scripts/__tests__/**/*.{test,spec}.ts` ✅ (lote 8)               |
 
 El proyecto `scripts` prueba los CLIs de `scripts/` invocándolos con `execFileSync` sobre un
 árbol temporal: así se verifica también su **código de salida**, que es lo que los convierte en
@@ -813,10 +853,10 @@ fixture.** Es el único mecanismo que detecta regresiones reales del plugin.
 
 **Modelo de ramas** (vigente desde el lote 0):
 
-| Rama | Rol |
-|---|---|
-| `main` | Release y publicación. **No se commitea, pushea ni mergea directamente.** |
-| `develop` | Integración. Base de todos los lotes y destino de sus PRs. |
+| Rama              | Rol                                                                             |
+| ----------------- | ------------------------------------------------------------------------------- |
+| `main`            | Release y publicación. **No se commitea, pushea ni mergea directamente.**       |
+| `develop`         | Integración. Base de todos los lotes y destino de sus PRs.                      |
 | `claude/lote-<N>` | Rama de trabajo de un lote, creada desde la última `develop`. Un lote = una PR. |
 
 - ✅ **Las PRs de lote sí ejecutan CI**, desde el lote 3: el trigger cubre PRs hacia `main` y
@@ -835,6 +875,10 @@ Rama de trabajo para sesiones de agente: **`claude/great-archimedes-5f008a`**.
 ---
 
 ## 7. Cómo añadir un componente nuevo (receta end-to-end)
+
+> Para trabajar paso a paso —preparar el entorno, abrir la rama, generar el andamio, leer cada
+> puerta y cerrar el PR— está la **[guía de desarrollo manual](./@docs/GUIA-COMPONENTE.md)**.
+> Esta sección es el resumen conceptual; la guía es el procedimiento.
 
 Desde el lote 8 los pasos mecánicos **no se hacen a mano**: `pnpm create-component` los ejecuta
 en el orden correcto (**CSS y contrato antes que React**, que es lo que impide que un componente
@@ -886,7 +930,7 @@ Lo que **sigue siendo tuyo** — el andamio no sabe qué hace el componente:
 Antes de abrir el PR, estas dos tienen que estar en verde:
 
 ```bash
-pnpm check:contract   # ninguna clase emitida sin CSS, ningún valor de tipo sin contrato
+pnpm check:contract   # clases, contrato y tipos alineados; y nada del contrato sin leer (C5)
 pnpm test             # los 3 proyectos de Jest
 ```
 
@@ -899,7 +943,7 @@ stories completas · build sin errores con banner `"use client"`.
 ## 8. Reglas para agentes
 
 1. **Lee el contrato antes de tocar un componente**: `variants/<name>.ts` + `css/<name>.css`
-   + `<Name>.types.ts`. Los tres deben decir lo mismo. Si no, eso *es* el bug.
+   - `<Name>.types.ts`. Los tres deben decir lo mismo. Si no, eso _es_ el bug.
 2. **Nunca escribas colores literales en un componente React ni en el CSS de componente.**
    Siempre `var(--color-*)`. Un hex nuevo sólo puede aparecer en `themes/*.ts`.
 3. **Nunca uses clases de utilidad de Tailwind para color dentro del CSS de componente.**
@@ -932,13 +976,15 @@ stories completas · build sin errores con banner `"use client"`.
 Ordenada por impacto. Cada ítem está convertido en lote de trabajo en
 [`@docs/BUILD-BATCHES.md`](./@docs/BUILD-BATCHES.md).
 
-### 9.1 ✅ El CSS de componentes nunca se publicaba — *bug raíz, RESUELTO en el lote 1*
+### 9.1 ✅ El CSS de componentes nunca se publicaba — _bug raíz, RESUELTO en el lote 1_
+
 **Era** el bug #1 del repo: `packages/tw-theme/src/css/*.css` no se importaba en ningún lado
 (`grep`: 0 referencias) y `tsup` no procesa CSS, así que quien instalaba `@ownui/ui` +
 `@ownui/tw-theme` obtenía `class="btn btn-primary btn-md"` **sin una sola regla que la
 defina**; la librería no renderizaba estilada fuera de Storybook.
 
 Resuelto con la opción (B) del plan: CSS plano publicado + subpath exports.
+
 - `src/css/index.css` agrega los tres componentes.
 - `exports["./css"] → ./dist/css/index.css` y `exports["./css/*"] → ./dist/css/*`. Ojo: el
   prototipo de `tw-theme/v1` era `"./css": "./dist/css"`, que apunta a un **directorio** y Node
@@ -948,14 +994,15 @@ Resuelto con la opción (B) del plan: CSS plano publicado + subpath exports.
 - Verificado con el fixture e2e `component-styles` (estilos computados en Chromium) **y** con
   el tarball de `npm pack` instalado en un proyecto limpio fuera del monorepo. Esto último es
   imprescindible: dentro del paquete, `@import "@ownui/tw-theme/css"` resuelve por
-  *self-reference* de Node y da un falso positivo.
+  _self-reference_ de Node y da un falso positivo.
 
 Sigue pendiente: `components-css.instructions.md` describe un paso `build:components` que
 genera `src/build/components.js` con exports `{component}Styles` — **ese script y esa carpeta
 no existen** y la opción (A) que describen no se implementó. La guía debería actualizarse o
 marcar ese apartado como no vigente (lote 9).
 
-### 9.2 ✅ Los tests de componentes no se ejecutaban — *corregido en el lote 2*
+### 9.2 ✅ Los tests de componentes no se ejecutaban — _corregido en el lote 2_
+
 `jest.config.js` → proyecto `components` → `testMatch: packages/components/**`, ruta que no
 existe (la real es `packages/ui/src/*/__test__/`). Los tests de Dropdown y Loader nunca
 corrieron, `Button.test.tsx` era un stub con `console.log` y `pnpm test` salía en verde con
@@ -970,7 +1017,8 @@ Hoy: `testMatch` y `collectCoverageFrom` apuntan a `packages/ui/**` y `packages/
 `pnpm test:$pkg || echo "No tests for $pkg"`, que se tragaba el fallo y además invocaba
 `test:ui`/`test:utils`, scripts inexistentes. Hoy el pipeline corre `pnpm test` incondicional.
 
-### 9.3 ✅ `pnpm build` no construye la librería — *resuelto en el lote 3*
+### 9.3 ✅ `pnpm build` no construye la librería — _resuelto en el lote 3_
+
 Era `"build": "turbo build --filter='@ownui/tw-theme'"`, así que `@ownui/ui`, `@ownui/button`,
 `@ownui/dropdown`, `@ownui/loader` y `@ownui/dom-utils` no se construían con el comando raíz,
 y `release.yml` llamaba exactamente a ese `pnpm build` antes de publicar.
@@ -978,7 +1026,8 @@ Hoy `pnpm build` es `turbo build` y la tarea `build` declara `dependsOn: ["^buil
 dependencias internas de `@ownui/ui` declaradas para que el grafo exista. Verificado en limpio:
 6/6 `dist/`. Ver `specs/lote-3.md`.
 
-### 9.4 ✅ `Button.variant` no aplicaba ninguna clase — *resuelto en el lote 5*
+### 9.4 ✅ `Button.variant` no aplicaba ninguna clase — _resuelto en el lote 5_
+
 `useButton.tsx` resolvía `button.theme[variant]`: consultaba el mapa de **roles** con una clave
 de **tratamiento**, así que `variant="dash"` y `variant="soft"` se perdían y `variant="outline"`
 sólo funcionaba por coincidencia de nombre entre los dos mapas. Las tres capas discrepaban
@@ -991,7 +1040,8 @@ Ahora el hook resuelve `button.variant[variant]`, `ButtonVariant` es
 Tailwind que el consumidor no genera, porque no escanea nuestro bundle— y emite `.btn-disabled`,
 que es el estado final del CSS.
 
-### 9.5 ✅ `Button loading` descartaba el contenido — *resuelto en el lote 5*
+### 9.5 ✅ `Button loading` descartaba el contenido — _resuelto en el lote 5_
+
 `{loading ? <Loader /> : <>{children}</>}` sustituía el label por el spinner, y el `<Loader />`
 se renderizaba sin `size`/`color` derivados del botón (siempre `primary`/`md`): azul sobre azul
 en un `btn-primary`. Las props `icon`, `startIcon`, `endIcon` estaban en los tipos y no se
@@ -1006,10 +1056,11 @@ token `-content` del rol— y contrasta en los 10 temas. `icon` define un botón
 al "spinner junto al contenido": mientras carga muestra sólo el spinner, porque un `.btn-square`
 mide lo mismo de ancho que de alto y no caben los dos.
 
-### 9.6 ✅ `--color-base-100` no existía — *corregido en el lote 4*
+### 9.6 ✅ `--color-base-100` no existía — _corregido en el lote 4_
+
 `dropdown.css` lo referenciaba 3 veces como color de superficie, y `rootColors.ts` sólo definía
 `--color-base-200` y `--color-base-content`. El fallback de `var()` no se dispara cuando el
-token está *indefinido* (queda `guaranteed-invalid`, no vacío) ⇒ el fondo del dropdown caía a
+token está _indefinido_ (queda `guaranteed-invalid`, no vacío) ⇒ el fondo del dropdown caía a
 `transparent`. Faltaba la escala de superficies completa que el patrón daisyUI-like presupone, y
 los dos tokens que sí existían eran **globales y fijos** (negro/blanco), de modo que un `.btn`
 sin variante salía negro en tema claro.
@@ -1019,7 +1070,8 @@ El lote 4 movió la escala a `light.ts`/`dark.ts`, la completó con `base-100`/`
 Queda fijado por `src/__tests__/surfaces.test.ts` (contrato token↔CSS + WCAG AA) y por el
 fixture e2e `base-surfaces/` (18 tests sobre estilos computados en Chromium).
 
-### 9.7 ✅ Dropdown: clases generadas sin CSS — *resuelto en el lote 6*
+### 9.7 ✅ Dropdown: clases generadas sin CSS — _resuelto en el lote 6_
+
 Los hooks emitían `dropdown-trigger`, `dropdown-trigger-active`, `dropdown-open`,
 `dropdown-menu`, `dropdown-menu-{variant|size|styleVariant}` y `dropdown-menu-open/closed`, y
 en `dropdown.css` **no había un solo selector** para ninguna: el menú salía en el flujo del
@@ -1033,7 +1085,8 @@ fijado por `src/__tests__/dropdown-contract.test.ts` (contrato de las tres capas
 fixture e2e `dropdown/` (23 tests sobre estilos computados en Chromium). Ver §4.8 y
 `specs/lote-6.md`.
 
-### 9.8 ✅ Dropdown: fuga de props al DOM y a11y incompleta — *resuelto en el lote 7*
+### 9.8 ✅ Dropdown: fuga de props al DOM y a11y incompleta — _resuelto en el lote 7_
+
 `DropdownContainer` hacía `{...restProps}` sobre un `<div>` incluyendo `variant`, `size`,
 `styleVariant`, `defaultOpen`, `open` y `onOpenChange` ⇒ warnings de React y atributos
 inválidos en el HTML servido. Y la a11y estaba a medias: `role="menu"` y `role="menuitem"`
@@ -1047,7 +1100,7 @@ de teclado de la APG completo. Queda fijado por 21 tests de RTL, entre ellos uno
 no se registra con el menú cerrado y se retira al desmontar. Ver §5.3 y `specs/lote-7.md`.
 
 De paso se arregló en el Dropdown el bug de refs que el lote 5 ya había corregido en el
-Button: el componente montaba la ref *forwarded* en vez de la `innerRef` que `useDOMRef`
+Button: el componente montaba la ref _forwarded_ en vez de la `innerRef` que `useDOMRef`
 devuelve, así que `innerRef.current` era siempre `null`, React Aria trabajaba sin nodo y la ref
 del consumidor resolvía a `null`. **El patrón correcto es el que documenta §5.2**: el hook
 devuelve la ref que hay que montar (`domRef` / `triggerRef`) y el componente monta **esa**, no
@@ -1063,6 +1116,7 @@ transición; el caso `prefers-reduced-motion` sirve de control negativo, porque 
 medida da 1.
 
 ### 9.9 ✅ Documentación que miente — **cerrado en el lote 9**
+
 Queda aquí porque explica por qué existen `pnpm check:docs` y `apps/example-app`.
 
 - README: documentaba `apps/example-app`, `pnpm example`, `pnpm dev` y `pnpm storybook` en la
@@ -1084,68 +1138,90 @@ Queda aquí porque explica por qué existen `pnpm check:docs` y `apps/example-ap
   workflows quedaba fuera de su alcance): candidato inmediato.
 
 ### 9.10 🟡 Varios
-- ~~`peerDependencies: tailwindcss ">= 3.4.17 <4.1.1"`~~ **corregido a `">=4.1.0 <5"` en el
-  lote 1**: el rango viejo excluía las versiones realmente usadas (4.1.7 dev / 4.1.1 storybook)
-  y hacía fallar `npm install` del tarball con `ERESOLVE`. Este punto sale del alcance de L3.
-- `@ownui/ui` importa los componentes por ruta relativa, pero `Button` importa `@ownui/loader`
-  y `@ownui/dom-utils`, que **no están en las dependencias de `@ownui/ui`** ⇒ build frágil.
-- ~~`@ownui/dropdown` tiene `"main": ".src/index.ts"` (typo)~~ → corregido en el lote 3, junto
-  con su entrada de build (`tsup src --dts` metía `Dropdown.stories.tsx` en el bundle publicado).
-- `Loader.variants.ts` existe y está vacío.
-- `generateThemeProperties` está duplicado: en `functions/` (exportado y testeado) y
-  reimplementado literal dentro de `plugin.ts`.
-- `splitStyles.ts` está testeado pero no lo usa nadie (restos del pipeline PostCSS planeado).
-- `formatAndCleanPluginConfig` corrompe nombres de tema con mayúsculas/dígitos sin avisar.
-- ~~`@ownui/dom-utils` no tiene tests~~ **Corregido en el lote 2** (6 tests de `useDOMRef` en
-  `packages/utils/dom-utils/__test__/`). Sigue sin `tsconfig` propio de test — usa el
-  `tsconfig.jest.json` de la raíz. ~~`license: ISC`~~ → MIT desde el lote 3.
-- ~~`collectCoverage: true` global en Jest.~~ **Corregido en el lote 2**: sólo en
-  `pnpm test:coverage`.
-- ~~El ref de `Button` nunca llegaba al consumidor~~ **Corregido en el lote 2**: `Button.tsx`
-  montaba en el DOM el ref del consumidor mientras `useDOMRef` reflejaba en él su `innerRef`
-  vacío, así que `ref.current` quedaba en `null` y React Aria tampoco veía el nodo. Ahora
-  `useButton` devuelve `domRef` y el componente monta ese.
-- `useButton` **no saca `loading` de `restProps`**, así que llega al DOM y React protesta
-  (`Received \`true\` for a non-boolean attribute \`loading\``). Detectado en el lote 2;
-  arreglo en el lote 5 junto al resto del comportamiento de `loading`.
-- Con `as="a"`, React Aria fuerza `role="button"` sobre el ancla: el nodo tiene `href` pero
-  **no** expone el rol `link`. Decidir en el lote 5 si un Button-enlace debe pasar por
-  `useLink` en lugar de `useButton`.
-- ~~`packages/tw-theme/test-results/` está versionado~~ → desindexado e ignorado en el lote 3.
-- ~~`getThemeNameConfig` (`theme.ts`) compara `flag !== "string"`…~~ **Corregido en el lote 0.**
-  Era una comparación contra el literal `"string"` donde se pretendía `typeof`, así que
-  `--prefersdark` se ignoraba y todo tema custom se registraba como `--default`. Cubierto con
-  10 tests en `src/__tests__/theme.test.ts`.
-- ✅ `variants/button.ts` declaraba `ghost` **dos veces**, en `theme` y en `variant`: era la
-  razón por la que `variant="ghost"` parecía funcionar pese al bug de §9.4 (el lookup caía en
-  `theme` y encontraba la clave por coincidencia). **Resuelto en el lote 5**: `ghost` es sólo un
-  rol, y el test de contrato impide que vuelva a duplicarse.
-- **Contraste fuera de norma, ya medido**: `node scripts/check-contrast.mjs` audita los dos
-  temas y **15 de los 32 pares relleno/`-content` suspenden AA (4.5:1)**. En el tema claro
-  fallan 11, por el patrón `-content: #ffffff` uniforme sobre rellenos claros (`warning`
-  2.15:1, `success` 2.28:1, `primary` 3.68:1). En el oscuro fallan 4, y todos son el estado de
-  **interacción**: los `-focus` de `primary` (3.98), `accent` (3.45), `neutral` (3.03) y `error`
-  (3.89) suspenden aunque su estado de reposo apruebe — ese estado no se había medido nunca.
-  La paleta correcta está calculada y aprobada en `@docs/BUILD-BATCHES.md` §L21; la corrección
-  de los temas built-in es el lote 22.
+
+> **Pasada completa contra el código (tanda de deuda técnica, 2026-11-29).** Esta lista llevaba
+> entradas resueltas hace lotes y entradas que ya no describían lo que hacía el código. Lo que
+> sigue está verificado uno a uno; lo tachado está cerrado y se conserva porque explica por qué
+> algo es como es.
+
+**Cerrado en esta tanda:**
+
+- ~~`@ownui/ui` importa los componentes por ruta relativa y arrastra `@ownui/loader` y
+  `@ownui/dom-utils` dentro de su bundle.~~ El agregador importa por especificador y todos los
+  `tsup.config.ts` externalizan `/^@ownui\/(?!tw-theme)/`. `@ownui/ui` pasó de 76.760 B a
+  **473 B** y `@ownui/button` de 29.537 B a **1.699 B**. `@ownui/tw-theme` se sigue
+  empaquetando a propósito: sólo publica ESM y externalizarlo rompería `require()` en Node 20.
+- ~~`@ownui/button` y `@ownui/dropdown` importan `@react-aria/*` sin declararlo.~~ Declarado.
+- ~~`Loader.variants.ts` existe y está vacío.~~ Borrado; el contrato vive en
+  `@ownui/tw-theme/variants`.
+- ~~`generateThemeProperties` está duplicado en `plugin.ts`.~~ `plugin.ts` importa el de
+  `functions/`, que es el exportado y testeado.
+- ~~`splitStyles.ts` está testeado y no lo usa nadie.~~ Borrado con su test.
+- ~~`formatAndCleanPluginConfig` corrompe nombres de tema sin avisar.~~ Avisa por consola con
+  el valor escrito y el resultante. Y hacía algo peor de lo documentado: filtraba **antes** de
+  pasar a minúsculas, así que `name: "Onion"` no daba `onion`, daba `nion`. Corregido, con 10
+  tests.
+- ~~Con `as="a"`, React Aria fuerza `role="button"`.~~ El ancla pasa por `useLink`. El lote 5
+  lo había tapado borrando el `role` a mano, lo que arreglaba el árbol de accesibilidad y
+  dejaba el teclado de un botón (`Space` activaba el enlace).
+- ~~El `Loader` sigue con el patrón polimórfico genérico y `as="span"` no compila.~~ Migrado a
+  unión discriminada; era el último que quedaba (§5.4).
+- ~~`check:contract` no comprueba nada en los componentes que leen el contrato.~~ El gate
+  resuelve los accesos al mapa y respeta el alias del import, y tiene una regla nueva (C5) que
+  exige que **todo lo que el contrato promete lo lea algún hook**. Encontró
+  `dropdown.item.text` a la primera.
+- ~~El andamio genera el patrón polimórfico que §5.4 abandona y sus stories no compilan.~~
+  `pnpm create-component` emite la unión discriminada.
+- ~~Contraste fuera de norma: 15 de los 32 pares suspenden AA.~~ **Lote 22.** Los dos temas
+  recalculados con la regla "el estado de interacción se aleja del color del texto";
+  `pnpm check:contrast` sale en verde y es puerta de CI. Ver §4.3.
+- ~~`prettier` 2.8.8 con `eslint-plugin-prettier@5`, que pide >= 3.~~ Subido a 3; `pnpm lint`
+  pasó de 100 avisos a 11 y el paso de CI dejó de ser `continue-on-error`.
+- ~~No hay archivo `LICENSE`~~ pese a que los 13 paquetes declaran MIT. Añadido en la raíz y
+  copiado en cada paquete publicable (npm sólo empaqueta el del propio directorio).
+
+**Cerrado en lotes anteriores** (se conserva el porqué):
+
+- ~~`peerDependencies: tailwindcss ">= 3.4.17 <4.1.1"`~~ → `">=4.1.0 <5"` en el lote 1: el
+  rango viejo excluía las versiones realmente usadas y hacía fallar `npm install` del tarball.
+- ~~`@ownui/dropdown` tiene `"main": ".src/index.ts"` (typo)~~ → lote 3, junto con su entrada
+  de build (`tsup src --dts` metía `Dropdown.stories.tsx` en el bundle publicado).
+- ~~`@ownui/dom-utils` no tiene tests~~ → lote 2 (6 tests de `useDOMRef`). ~~`license: ISC`~~ →
+  MIT desde el lote 3.
+- ~~`collectCoverage: true` global en Jest~~ → lote 2: sólo en `pnpm test:coverage`.
+- ~~El ref de `Button` nunca llegaba al consumidor~~ → lote 2: el componente montaba el ref del
+  consumidor mientras `useDOMRef` reflejaba en él su `innerRef` vacío.
+- ~~`useButton` no saca `loading` de `restProps`~~ → lote 5.
+- ~~`packages/tw-theme/test-results/` versionado~~ → lote 3.
+- ~~`getThemeNameConfig` compara `flag !== "string"`~~ → lote 0: era un `typeof` olvidado, así
+  que `--prefersdark` se ignoraba y todo tema custom se registraba como `--default`.
+- ~~`variants/button.ts` declara `ghost` dos veces~~ → lote 5.
+
+**Sigue abierto:**
+
+- `useButton` y `useDropdown` tienen 10 avisos de `no-explicit-any` y un `children` sin usar.
+  Es deuda de tipos: ninguna de las dos bolsas de props de React Aria está tipada.
+- `@ownui/dom-utils` no tiene `tsconfig` de test propio: usa el `tsconfig.jest.json` de la raíz.
+- El `typecheck` por paquete necesita un `pnpm build` previo, porque los imports entre paquetes
+  resuelven a `dist/*.d.ts` (gap G-03 del lote 5). Candidato a project references.
 
 ---
 
 ## 10. Dónde mirar primero
 
-| Pregunta | Archivo |
-|---|---|
-| ¿Qué tokens existen? | `packages/tw-theme/src/themes/{root,light,dark}.ts` |
-| ¿Cómo se inyecta un tema? | `packages/tw-theme/src/plugin.ts`, `src/theme.ts` |
-| ¿Qué clases genera el plugin? | `packages/tw-theme/src/utilities/colors.ts` |
-| ¿Qué prop → qué clase? | `packages/tw-theme/src/variants/*.ts` |
-| ¿Cómo se escribe CSS de componente? | `packages/tw-theme/src/css/button.css` + `.github/instructions/components-css.instructions.md` |
-| ¿Cómo se escribe un componente? | `packages/ui/src/Button/src/useButton.tsx` + `.github/instructions/components-react.instructions.md` |
-| ¿Cómo se hace un compound? | `packages/ui/src/Dropdown/src/{Dropdown.tsx,DropdownContext.tsx}` |
-| ¿Cómo se testea el plugin de verdad? | `packages/tw-theme/e2e/` |
-| ¿Las 3 formas de configurar el plugin? | `packages/storybook/.storybook/styles/tailwind.css` |
-| ¿Cómo se ve todo junto, consumido de verdad? | `apps/example-app/` (`pnpm example`) |
-| ¿Qué construir y qué publicar? | `turbo.json`, `.github/workflows/release.yml` |
+| Pregunta                                     | Archivo                                                                                              |
+| -------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| ¿Qué tokens existen?                         | `packages/tw-theme/src/themes/{root,light,dark}.ts`                                                  |
+| ¿Cómo se inyecta un tema?                    | `packages/tw-theme/src/plugin.ts`, `src/theme.ts`                                                    |
+| ¿Qué clases genera el plugin?                | `packages/tw-theme/src/utilities/colors.ts`                                                          |
+| ¿Qué prop → qué clase?                       | `packages/tw-theme/src/variants/*.ts`                                                                |
+| ¿Cómo se escribe CSS de componente?          | `packages/tw-theme/src/css/button.css` + `.github/instructions/components-css.instructions.md`       |
+| ¿Cómo se escribe un componente?              | `packages/ui/src/Button/src/useButton.tsx` + `.github/instructions/components-react.instructions.md` |
+| ¿Cómo se hace un compound?                   | `packages/ui/src/Dropdown/src/{Dropdown.tsx,DropdownContext.tsx}`                                    |
+| ¿Cómo se testea el plugin de verdad?         | `packages/tw-theme/e2e/`                                                                             |
+| ¿Las 3 formas de configurar el plugin?       | `packages/storybook/.storybook/styles/tailwind.css`                                                  |
+| ¿Cómo se ve todo junto, consumido de verdad? | `apps/example-app/` (`pnpm example`)                                                                 |
+| ¿Qué construir y qué publicar?               | `turbo.json`, `.github/workflows/release.yml`                                                        |
 
 ---
 
@@ -1167,17 +1243,17 @@ Ahead/behind medidos contra `origin/develop` el 2026-11-18. **No los fijes a man
 documento: caducan en el siguiente merge** — recalcúlalos con el bucle de
 `@docs/BUILD-BATCHES.md` §L0.
 
-| Rama | A/B | Decisión del lote 0 | Estado |
-|---|---|---|---|
-| `components` | 7/1 | Rescate parcial: entran los tokens de estado y `button.css`. **Fuera**: paleta de marca, bump de React (D-08), skill de React (fuera de alcance) | **Conservar**: es la única copia de los hex de marca, y P-02 decidió publicarlos como tema con nombre en el lote 21 |
-| `tw-theme/v1` | 4/10 | Rescate parcial: entra el fix de `getThemeNameConfig`. La publicación de CSS la resolvió el lote 1 (§9.1) | **Borrable**: P-01 se cerró conservando la semántica actual, así que su cambio de `:where(root)` se descarta; su mitad útil entra como flag `--opt-in` en el lote 21 |
-| `copilot/update-tw-theme-readme` | 5/38 | README extraído a `@docs/salvage/` (insumo del lote 9) | Borrable |
-| `copilot/update-react-to-19-0-3` | 2/42 | Fixture React extraído a `@docs/salvage/` (insumo de los lotes 1 y 9); el bump se descarta | Borrable |
-| `copilot/update-react-versions-to-19-0-3` | 2/45 | El mismo bump, sin contenido único | Borrable |
-| `claude/great-archimedes-5f008a` | 3/1 | Redundante: su árbol es idéntico al commit de squash de la PR #24 (`70d1d22`), ya en `develop`. El conteo de *ahead* no lo ve porque el lote 0 editó después esos archivos; la comprobación correcta es `git diff 70d1d22 origin/claude/great-archimedes-5f008a` → vacío | Borrable |
-| `copilot/update-copilot-instructions`, `copilot/delegate-to-cloud-agent` | 1/38, 1/42 | Un commit "Initial plan" cada una, **sin ningún cambio** | Borrable |
-| `feat/tw-theme`, `feat/v1`, `copilot/fix-release-workflow-error`, `copilot/fix-uncommitted-changes-detected`, `copilot/update-react-version-19-0-1` | 0/9–50 | Sin aporte: 0 commits ahead | Borrable |
-| `changeset-release/main` | 1/0 | La regenera Changesets sola | No tocar a mano |
+| Rama                                                                                                                                                | A/B        | Decisión del lote 0                                                                                                                                                                                                                                                      | Estado                                                                                                                                                               |
+| --------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `components`                                                                                                                                        | 7/1        | Rescate parcial: entran los tokens de estado y `button.css`. **Fuera**: paleta de marca, bump de React (D-08), skill de React (fuera de alcance)                                                                                                                         | **Conservar**: es la única copia de los hex de marca, y P-02 decidió publicarlos como tema con nombre en el lote 21                                                  |
+| `tw-theme/v1`                                                                                                                                       | 4/10       | Rescate parcial: entra el fix de `getThemeNameConfig`. La publicación de CSS la resolvió el lote 1 (§9.1)                                                                                                                                                                | **Borrable**: P-01 se cerró conservando la semántica actual, así que su cambio de `:where(root)` se descarta; su mitad útil entra como flag `--opt-in` en el lote 21 |
+| `copilot/update-tw-theme-readme`                                                                                                                    | 5/38       | README extraído a `@docs/salvage/` (insumo del lote 9)                                                                                                                                                                                                                   | Borrable                                                                                                                                                             |
+| `copilot/update-react-to-19-0-3`                                                                                                                    | 2/42       | Fixture React extraído a `@docs/salvage/` (insumo de los lotes 1 y 9); el bump se descarta                                                                                                                                                                               | Borrable                                                                                                                                                             |
+| `copilot/update-react-versions-to-19-0-3`                                                                                                           | 2/45       | El mismo bump, sin contenido único                                                                                                                                                                                                                                       | Borrable                                                                                                                                                             |
+| `claude/great-archimedes-5f008a`                                                                                                                    | 3/1        | Redundante: su árbol es idéntico al commit de squash de la PR #24 (`70d1d22`), ya en `develop`. El conteo de _ahead_ no lo ve porque el lote 0 editó después esos archivos; la comprobación correcta es `git diff 70d1d22 origin/claude/great-archimedes-5f008a` → vacío | Borrable                                                                                                                                                             |
+| `copilot/update-copilot-instructions`, `copilot/delegate-to-cloud-agent`                                                                            | 1/38, 1/42 | Un commit "Initial plan" cada una, **sin ningún cambio**                                                                                                                                                                                                                 | Borrable                                                                                                                                                             |
+| `feat/tw-theme`, `feat/v1`, `copilot/fix-release-workflow-error`, `copilot/fix-uncommitted-changes-detected`, `copilot/update-react-version-19-0-1` | 0/9–50     | Sin aporte: 0 commits ahead                                                                                                                                                                                                                                              | Borrable                                                                                                                                                             |
+| `changeset-release/main`                                                                                                                            | 1/0        | La regenera Changesets sola                                                                                                                                                                                                                                              | No tocar a mano                                                                                                                                                      |
 
 ### 11.1 `components` — 7 ahead, 1 behind
 
@@ -1214,7 +1290,7 @@ Es la rama más reciente y la que **más afecta al sistema de diseño**. Aporta:
 
 1. 🔴 **Elimina los 8 tokens `--color-*-focus`, pero el `button.css` de la misma rama depende
    de ellos**: los roles hacen `--btn-focus-color: var(--color-primary-focus)`. Un `var()` a un
-   token inexistente produce un valor *guaranteed-invalid*, así que `--btn-focus-color` queda
+   token inexistente produce un valor _guaranteed-invalid_, así que `--btn-focus-color` queda
    definido-pero-inválido y el fallback de `var(--btn-focus-color, …)` **no se dispara** (se
    aplica IACVT y la propiedad hereda o se desactiva). Hover y `outline` se rompen en silencio.
 2. 🔴 **`utilities/colors.ts` sigue con `semanticColorVariants = ["", "-content", "-focus"]`** y
@@ -1246,7 +1322,7 @@ opcionalmente `"./css": "./dist/css/index.css"`).
 
 También corrige el bug de `getThemeNameConfig` (§9.10) y cambia la semántica de aplicación de
 temas custom: elimina `:where(${root})` de la rama `--default`, de modo que un tema custom
-*default* ya no pinta la raíz y sólo aplica con `[data-theme="<name>"]`. **Es un cambio de
+_default_ ya no pinta la raíz y sólo aplica con `[data-theme="<name>"]`. **Es un cambio de
 comportamiento observable**, no una limpieza: hay que decidir si es el deseado y cubrirlo con
 fixture e2e. Incluye además el versionado a 1.0.1 y los CHANGELOG de 5 paquetes.
 

@@ -15,7 +15,7 @@ import { test, expect } from "@playwright/test";
  */
 
 /** Tokens de `src/themes/light.ts` y `dark.ts`, en el formato que devuelve Chromium. */
-const LIGHT_PRIMARY = "rgb(59, 130, 246)"; // #3b82f6
+const LIGHT_PRIMARY = "rgb(37, 99, 235)"; // #2563eb
 const DARK_PRIMARY = "rgb(96, 165, 250)"; // #60a5fa
 const LIGHT_SUCCESS = "rgb(34, 197, 94)"; // #22c55e
 const PRIMARY_CONTENT = "rgb(255, 255, 255)"; // #ffffff
@@ -40,7 +40,7 @@ test.describe("E2E-7: Component styles from the published CSS", () => {
       const token = await page.evaluate(() => window.getCSSVariable(":root", "--color-primary"));
       const bgColor = await page.evaluate(() => window.getElementBgColor("btn-primary"));
 
-      expect(token).toBe("#3b82f6");
+      expect(token).toBe("#2563eb");
       expect(bgColor).toBe(LIGHT_PRIMARY);
     });
 
@@ -170,7 +170,7 @@ test.describe("E2E-7: Component styles from the published CSS", () => {
         window.getComputedProp("loader-spinner", "width")
       );
 
-      expect(color).toBe("#3b82f6");
+      expect(color).toBe("#2563eb");
       expect(size).toBe("1.5rem");
       expect(spinnerWidth).toBe("24px");
     });
@@ -178,7 +178,7 @@ test.describe("E2E-7: Component styles from the published CSS", () => {
 
   test.describe("S-09b: .loader-current hereda el color del contexto (lote 5)", () => {
     const INHERITED = "rgb(12, 34, 56)";
-    const LIGHT_ERROR = "rgb(239, 68, 68)"; // #ef4444
+    const LIGHT_ERROR = "rgb(220, 38, 38)"; // #dc2626
 
     test("el spinner toma el color del contenedor, no un token semantico", async ({ page }) => {
       const borderTop = await page.evaluate(() =>

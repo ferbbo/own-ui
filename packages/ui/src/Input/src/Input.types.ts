@@ -10,14 +10,7 @@ import { InputHTMLAttributes, ReactNode } from "react";
  * la anatomía al principio de `css/input.css`.
  */
 export type InputTheme =
-  | "primary"
-  | "secondary"
-  | "accent"
-  | "neutral"
-  | "info"
-  | "success"
-  | "warning"
-  | "error";
+  "primary" | "secondary" | "accent" | "neutral" | "info" | "success" | "warning" | "error";
 
 /** Tratamiento del marco. Omitirlo es la caja rellena por defecto. */
 export type InputVariant = "outline" | "ghost" | "bordered";

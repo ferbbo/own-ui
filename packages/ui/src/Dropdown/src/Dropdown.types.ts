@@ -5,14 +5,7 @@ import { HTMLAttributes, ReactNode, ButtonHTMLAttributes, RefObject } from "reac
  * Variantes semánticas permitidas para el dropdown (coinciden con las clases CSS definidas).
  */
 export type DropdownVariant =
-  | "primary"
-  | "secondary"
-  | "accent"
-  | "neutral"
-  | "info"
-  | "success"
-  | "warning"
-  | "error";
+  "primary" | "secondary" | "accent" | "neutral" | "info" | "success" | "warning" | "error";
 
 /**
  * Tamaños permitidos para el dropdown (coinciden con las clases CSS definidas).
@@ -130,12 +123,7 @@ export interface DropdownItemProps extends HTMLAttributes<HTMLDivElement> {
  * como atributos inválidos en el HTML servido.
  */
 export type DropdownConfigPropNames =
-  | "variant"
-  | "size"
-  | "styleVariant"
-  | "defaultOpen"
-  | "open"
-  | "onOpenChange";
+  "variant" | "size" | "styleVariant" | "defaultOpen" | "open" | "onOpenChange";
 
 /**
  * Props del contenedor que sí son atributos DOM válidos.

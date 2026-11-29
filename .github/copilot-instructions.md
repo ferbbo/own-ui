@@ -14,14 +14,14 @@ puntero.
 
 ## Dónde está cada cosa
 
-| Pregunta | Dónde |
-| --- | --- |
-| Arquitectura, tokens, convenciones, deuda | [`AGENTS.md`](../AGENTS.md) |
-| Plan de trabajo por lotes | [`@docs/BUILD-BATCHES.md`](../@docs/BUILD-BATCHES.md) |
-| Cómo se escribe un componente React | [`instructions/components-react.instructions.md`](instructions/components-react.instructions.md) |
-| Cómo se escribe el CSS de un componente | [`instructions/components-css.instructions.md`](instructions/components-css.instructions.md) |
-| Cómo se publica | [`RELEASE_SETUP.md`](RELEASE_SETUP.md) |
-| Consumo real de los paquetes | [`apps/example-app/`](../apps/example-app/README.md) |
+| Pregunta                                  | Dónde                                                                                            |
+| ----------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| Arquitectura, tokens, convenciones, deuda | [`AGENTS.md`](../AGENTS.md)                                                                      |
+| Plan de trabajo por lotes                 | [`@docs/BUILD-BATCHES.md`](../@docs/BUILD-BATCHES.md)                                            |
+| Cómo se escribe un componente React       | [`instructions/components-react.instructions.md`](instructions/components-react.instructions.md) |
+| Cómo se escribe el CSS de un componente   | [`instructions/components-css.instructions.md`](instructions/components-css.instructions.md)     |
+| Cómo se publica                           | [`RELEASE_SETUP.md`](RELEASE_SETUP.md)                                                           |
+| Consumo real de los paquetes              | [`apps/example-app/`](../apps/example-app/README.md)                                             |
 
 ## Lo mínimo que no puedes saltarte
 

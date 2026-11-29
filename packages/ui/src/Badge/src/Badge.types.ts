@@ -10,14 +10,7 @@ import { HTMLAttributes, ReactNode } from "react";
  * exactamente lo que necesita.
  */
 export type BadgeTheme =
-  | "primary"
-  | "secondary"
-  | "accent"
-  | "neutral"
-  | "info"
-  | "success"
-  | "warning"
-  | "error";
+  "primary" | "secondary" | "accent" | "neutral" | "info" | "success" | "warning" | "error";
 
 /**
  * Tratamiento del relleno. Omitirlo es el relleno sólido del rol.

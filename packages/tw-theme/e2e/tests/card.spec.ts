@@ -35,8 +35,8 @@ const LIGHT = {
   base100: "#ffffff",
   base300: "#e5e6e6",
   baseContent: "#1f2937",
-  primary: "#3b82f6",
-  error: "#ef4444",
+  primary: "#2563eb",
+  error: "#dc2626",
 };
 
 /** `themes/dark.ts` */

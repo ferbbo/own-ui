@@ -1,25 +1,8 @@
-import { PluginOptions, ThemeColors, Flags } from "./types.ts";
+import { PluginOptions, Flags } from "./types.ts";
 import { builtInThemes } from "./themes/index.ts";
-import { formatAndCleanPluginConfig, plugin } from "./functions/index.ts";
+import { formatAndCleanPluginConfig, generateThemeProperties, plugin } from "./functions/index.ts";
 
-import { generateColorUtilities, cssVarName } from "./utilities/colors.ts";
-
-/**
- * Generates CSS custom properties for a given theme.
- *
- * @param theme - The theme object containing color definitions.
- * @returns A record of CSS custom properties.
- */
-const generateThemeProperties = (theme: ThemeColors): Record<string, string> => {
-  const properties: Record<string, string> = {};
-
-  // Generate CSS custom properties for each color
-  Object.entries(theme).map(([colorName, colorValue]) => {
-    properties[cssVarName(colorName)] = colorValue;
-  });
-
-  return properties;
-};
+import { generateColorUtilities } from "./utilities/colors.ts";
 
 /**
  * Combines default and custom themes into a single configuration.

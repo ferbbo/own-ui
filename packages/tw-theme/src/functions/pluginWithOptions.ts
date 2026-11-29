@@ -1,4 +1,4 @@
-import { PluginOptions } from "src/types.ts";
+import { PluginOptions } from "../types.ts";
 
 /**
  * Provides a utility to create Tailwind plugins with options.

@@ -1,6 +1,7 @@
 // useButton.tsx
 import { ReactNode, useMemo } from "react";
 import { useButton as useAriaButton } from "@react-aria/button";
+import { useLink as useAriaLink } from "@react-aria/link";
 import { mergeProps } from "@react-aria/utils";
 import { useDOMRef } from "@ownui/dom-utils";
 import { button } from "@ownui/tw-theme/variants";
@@ -139,7 +140,25 @@ export function useButton(
 
   const innerRef = useDOMRef(ref);
 
+  /**
+   * Los dos hooks se llaman siempre —las reglas de los hooks no admiten
+   * llamadas condicionales— y abajo se usa el que corresponda al elemento.
+   * Son baratos: construyen bolsas de props, no suscriben nada.
+   */
   const { buttonProps: ariaButtonProps } = useAriaButton(ariaOptions, innerRef);
+  const linkOptions = {
+    // `onClick` es un `MouseEventHandler` y `onPress` recibe un `PressEvent`
+    // de React Aria; la conversión es la misma que hace la rama del botón,
+    // sólo que ahí el objeto de opciones iba sin tipar.
+    onPress: onClick,
+    isDisabled: loading,
+    elementType: "a",
+  } as unknown as Parameters<typeof useAriaLink>[0];
+
+  const { linkProps: ariaLinkProps } = useAriaLink(
+    linkOptions,
+    innerRef as React.RefObject<HTMLAnchorElement>
+  );
 
   // 5) Combinar props de react-aria con atributos nativos según `as`
   let buttonProps: any;
@@ -154,14 +173,18 @@ export function useButton(
       type: _type,
       ...anchorRest
     } = restProps as ButtonAsAnchorProps & { type?: string };
-    buttonProps = mergeProps(ariaButtonProps, { href: hrefAttr }, anchorRest);
-    // React Aria fuerza `role="button"` sobre cualquier elementType que no
-    // sea <button>. En un ancla con href eso tapa el rol nativo `link` y el
-    // lector de pantalla deja de anunciar que navega (gap G-02 del lote 2).
-    // El resto de props de React Aria (teclado, foco) se conserva.
-    if (hrefAttr && buttonProps.role === "button") {
-      delete buttonProps.role;
-    }
+    /**
+     * El ancla pasa por `useLink`, no por `useButton`.
+     *
+     * El lote 5 dejó esto resuelto a medias: se llamaba a `useButton` con
+     * `elementType: "a"` y luego se borraba a mano el `role="button"` que
+     * React Aria añade, porque tapaba el rol nativo del enlace (gap G-02 del
+     * lote 2). Eso arreglaba el rol y dejaba el resto del comportamiento de
+     * un botón: en particular, `Space` activaba el enlace cuando lo que un
+     * enlace hace con `Space` es desplazar la página. `useLink` es el hook
+     * que corresponde al patrón y no hay nada que deshacer después.
+     */
+    buttonProps = mergeProps(ariaLinkProps, { href: hrefAttr }, anchorRest);
   }
 
   // `aria-busy` es lo que anuncia la carga; el `role="status"` del Loader da

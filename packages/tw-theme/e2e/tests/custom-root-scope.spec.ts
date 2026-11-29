@@ -57,8 +57,8 @@ test.describe("Custom Root Scope - Plugin Configuration", () => {
     expect(insideBgColor).not.toBe("rgba(0, 0, 0, 0)");
 
     // Debe ser el color primary del tema light (blue-ish)
-    // #3b82f6 = rgb(59, 130, 246)
-    expect(insideBgColor).toBe("rgb(59, 130, 246)");
+    // #2563eb = rgb(37, 99, 235)
+    expect(insideBgColor).toBe("rgb(37, 99, 235)");
   });
 
   test("bg-primary fuera del scope NO debe aplicar el color del tema", async ({ page }) => {
@@ -68,7 +68,7 @@ test.describe("Custom Root Scope - Plugin Configuration", () => {
 
     // Fuera del scope, bg-primary podría no funcionar o usar fallback
     // No debería ser el color del tema
-    expect(outsideBgColor).not.toBe("rgb(59, 130, 246)");
+    expect(outsideBgColor).not.toBe("rgb(37, 99, 235)");
   });
 
   test("debe soportar múltiples scopes independientes en la misma página", async ({ page }) => {
@@ -171,8 +171,8 @@ test.describe("Custom Root Scope - Plugin Configuration", () => {
       return window.getElementBgColor("deep-nested");
     });
 
-    // Primary color: #0ea5e9 = rgb(59, 130, 246)
-    expect(deepBgColor).toBe("rgb(59, 130, 246)");
+    // Primary color: #0ea5e9 = rgb(37, 99, 235)
+    expect(deepBgColor).toBe("rgb(37, 99, 235)");
   });
 
   test("selector :where(.app-container) debe tener menor especificidad que data-theme", async ({
@@ -233,8 +233,8 @@ test.describe("Custom Root Scope - Edge Cases", () => {
       return window.getElementBgColor("dynamic-child");
     });
 
-    // Accent color: #8b5cf6 = rgb(139, 92, 246)
-    expect(dynamicBgColor).toBe("rgb(139, 92, 246)");
+    // Accent color: #7c3aed = rgb(124, 58, 237)
+    expect(dynamicBgColor).toBe("rgb(124, 58, 237)");
   });
 
   test("quitar la clase .app-container debe remover el acceso a las variables CSS", async ({

@@ -92,8 +92,10 @@
   border: var(--input-border-width) solid var(--input-border);
   border-radius: var(--input-radius);
 
-  transition: color var(--input-transition-duration),
-    background-color var(--input-transition-duration), border-color var(--input-transition-duration);
+  transition:
+    color var(--input-transition-duration),
+    background-color var(--input-transition-duration),
+    border-color var(--input-transition-duration);
 }
 
 /* El anillo de foco va en la caja, no en el `<input>`: el `<input>` ya no

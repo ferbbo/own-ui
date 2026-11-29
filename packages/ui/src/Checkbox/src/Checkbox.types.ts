@@ -3,14 +3,7 @@ import { InputHTMLAttributes, ReactNode } from "react";
 
 /** Roles semanticos. Cada valor tiene entrada en `theme` de `variants/checkbox.ts`. */
 export type CheckboxTheme =
-  | "primary"
-  | "secondary"
-  | "accent"
-  | "neutral"
-  | "info"
-  | "success"
-  | "warning"
-  | "error";
+  "primary" | "secondary" | "accent" | "neutral" | "info" | "success" | "warning" | "error";
 
 /** Tamanos del control. */
 export type CheckboxSize = "xs" | "sm" | "md" | "lg" | "xl";

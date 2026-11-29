@@ -21,6 +21,12 @@
  *       tiene entrada en el grupo homónimo del contrato.
  *   C4  El CSS de todo componente con contrato está importado en
  *       `css/index.css`, que es lo que se publica (lote 1).
+ *   C5  Toda entrada del contrato la lee algún hook. Es el reverso de C2: una
+ *       clase que existe en el CSS y en el contrato pero que ningún hook
+ *       consulta es una prop prometida y no aplicada —el bug del lote 5 visto
+ *       desde el otro lado—. Un acceso dinámico (`card.variant[variant]`)
+ *       cubre todas las claves de su grupo; uno estático (`card.part.root`),
+ *       sólo la suya.
  *   W1  (aviso) Selectores del CSS que nadie emite ni declara: clase muerta.
  *   W2  (aviso) Plantillas de clase que no se pudieron expandir.
  *
@@ -241,9 +247,74 @@ function emittedClasses({ files, prefixes, unions, Name }) {
   return { classes, unexpanded };
 }
 
-/** Contratos de otros componentes que este importa (`import { button } from …`). */
+/**
+ * Clases que React emite **leyendo el contrato**, no escribiéndolas.
+ *
+ * Es el agujero que tenían los lotes 10, 11 y 12: un hook moderno no escribe
+ * `"card-primary"`, escribe `card.theme[theme]`, así que el escaneo de
+ * literales no veía **nada** y la regla C1 pasaba en vacío en cinco de los
+ * diez componentes (el informe decía "0 emitidas", que era literalmente
+ * cierto y completamente inútil).
+ *
+ * Se reconocen las dos formas en que un hook lee el mapa:
+ *
+ *   - `contrato.grupo[expr]`  → el componente puede emitir **cualquier** clase
+ *                               de ese grupo, así que cuentan todas.
+ *   - `contrato.grupo.clave`  → sólo esa.
+ *
+ * `contracts` es el mapa `nombre importado -> entradas del contrato`, que
+ * incluye los contratos cruzados (el trigger del Dropdown lee `button`).
+ */
+function contractAccesses({ files, contracts }) {
+  const classes = new Map(); // clase -> archivos
+  const paths = new Set(); // "grupo.clave" leídos, para la regla C5
+
+  const add = (cls, file) => {
+    if (!classes.has(cls)) classes.set(cls, new Set());
+    classes.get(cls).add(file);
+  };
+
+  for (const file of files) {
+    const source = classSource(file);
+
+    for (const [name, entries] of contracts) {
+      // contrato.grupo[...] — acceso dinámico: cuentan todas las claves.
+      for (const [, group] of source.matchAll(
+        new RegExp(`\\b${name}\\.([A-Za-z_$][\\w$]*)\\s*\\[`, "g")
+      )) {
+        for (const entry of entries.filter((item) => item.group === group)) {
+          add(entry.cls, file);
+          paths.add(entry.path);
+        }
+      }
+
+      // contrato.grupo.clave — acceso estático.
+      for (const [, group, key] of source.matchAll(
+        new RegExp(`\\b${name}\\.([A-Za-z_$][\\w$]*)\\.([A-Za-z_$][\\w$]*)`, "g")
+      )) {
+        const entry = entries.find((item) => item.group === group && item.key === key);
+        if (!entry) continue;
+        add(entry.cls, file);
+        paths.add(entry.path);
+      }
+    }
+  }
+
+  return { classes, paths };
+}
+
+/**
+ * Contratos que este componente importa, con su nombre local.
+ *
+ * El alias importa de verdad: `switch` es palabra reservada, así que su hook
+ * hace `import { switch as switchVariants }`. Quedarse con el nombre del
+ * contrato y no con el local dejaba al Switch con "0 emitidas" — el gate
+ * mirando una variable que no existe en el archivo.
+ *
+ * Devuelve pares `[nombreDelContrato, nombreLocal]`.
+ */
 function importedContracts(files) {
-  const imported = new Set();
+  const imported = new Map();
 
   for (const file of files) {
     const source = stripComments(read(file));
@@ -252,13 +323,14 @@ function importedContracts(files) {
       /import\s*\{([^}]+)\}\s*from\s*["']@ownui\/tw-theme\/variants["']/g
     )) {
       for (const name of names.split(",")) {
-        const clean = name.trim().split(/\s+as\s+/)[0].trim();
-        if (clean) imported.add(clean);
+        const [contract, alias] = name.trim().split(/\s+as\s+/);
+        const clean = contract?.trim();
+        if (clean) imported.set(clean, (alias ?? clean).trim());
       }
     }
   }
 
-  return [...imported];
+  return imported;
 }
 
 // ---------------------------------------------------------------------------
@@ -345,6 +417,8 @@ function checkAll({ root, only }) {
   });
 
   const prefixes = parsed.map((component) => component.prefix);
+  /** nombre del contrato -> componente, para resolver los contratos cruzados. */
+  const byName = new Map(parsed.map((component) => [component.name, component]));
   const cssByName = new Map(
     parsed
       .filter((component) => existsSync(component.cssFile))
@@ -398,8 +472,25 @@ function checkAll({ root, only }) {
     // persigue es la clase que no existe en ninguna parte, que es el bug del
     // lote 6: `dropdown-menu` emitida sin un solo selector detrás.
     const { classes, unexpanded } = emittedClasses({ files, prefixes, unions, Name });
-    const crossNames = importedContracts(files).filter((other) => other !== name);
+    const localNames = importedContracts(files);
+    const crossNames = [...localNames.keys()].filter((other) => other !== name);
     const allowed = new Set(allCssClasses);
+
+    // Clases que el hook emite leyendo el contrato (`card.theme[theme]`), que
+    // es como las escriben todos los componentes desde el lote 10. La clave
+    // del mapa es el nombre **local** (el alias del import), que es el que
+    // aparece en el código.
+    const readable = new Map(
+      [...new Map([[name, localNames.get(name) ?? name], ...localNames]).entries()]
+        .map(([other, local]) => [local, byName.get(other)?.contract.entries])
+        .filter(([, entries]) => entries && entries.length > 0)
+    );
+    const accesses = contractAccesses({ files, contracts: readable });
+
+    for (const [cls, where] of accesses.classes) {
+      if (!classes.has(cls)) classes.set(cls, new Set());
+      for (const file of where) classes.get(cls).add(file);
+    }
 
     for (const [cls, where] of classes) {
       if (allowed.has(cls)) continue;
@@ -430,6 +521,28 @@ function checkAll({ root, only }) {
         if (!keys.has(member)) {
           fail("C3", `\`${unionName} = "${member}"\` no tiene entrada en \`${group}\` del contrato`);
         }
+      }
+    }
+
+    // C5 — contrato que nadie lee desde React.
+    //
+    // La contraria de C2: una entrada que existe en el contrato y en el CSS
+    // pero que ningún hook consulta es una prop que el componente promete y
+    // no aplica — el bug del lote 5 (`variant="dash"` se perdía) visto desde
+    // el otro lado. Sólo se comprueba si el componente tiene código React:
+    // un contrato sin paquete todavía (CSS primero, §7) no es un error.
+    if (files.length > 0) {
+      const read = accesses.paths;
+
+      for (const entry of contract.entries) {
+        // Una clase escrita como literal también cuenta como leída.
+        if (read.has(entry.path) || classes.has(entry.cls)) continue;
+
+        fail(
+          "C5",
+          `contrato \`${entry.path}\` → \`.${entry.cls}\` no lo lee ningún hook: ` +
+            `la prop se promete y no se aplica`
+        );
       }
     }
 

@@ -88,8 +88,10 @@
   border: var(--badge-border-width) solid var(--badge-border);
   border-radius: var(--badge-radius);
 
-  transition: color var(--badge-transition-duration),
-    background-color var(--badge-transition-duration), border-color var(--badge-transition-duration);
+  transition:
+    color var(--badge-transition-duration),
+    background-color var(--badge-transition-duration),
+    border-color var(--badge-transition-duration);
 }
 
 /* =========================================================

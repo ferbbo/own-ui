@@ -1,6 +1,7 @@
 // Dropdown.tsx
 import React, { forwardRef, useMemo } from "react";
 import { mergeRefs } from "@react-aria/utils";
+import { dropdown } from "@ownui/tw-theme/variants";
 import { DropdownProvider } from "./DropdownContext";
 import { useDropdown, useDropdownTrigger, useDropdownMenu, useDropdownItem } from "./useDropdown";
 import {
@@ -126,7 +127,15 @@ const DropdownItem = forwardRef<HTMLDivElement, DropdownItemProps>(
 
     return (
       <div ref={ref} className={itemClasses} {...itemProps}>
-        {children}
+        {/*
+         * El contenido va envuelto en `.dropdown-item-text`, que es lo que
+         * `dropdown.css` y el fixture e2e del lote 6 dan por hecho: el item
+         * es una fila flex (icono + texto + adorno) y el texto necesita su
+         * propia caja para alinearse y truncar. El componente era el único
+         * de los tres sitios que no lo montaba, así que la clase existía,
+         * estaba en el contrato y no la emitía nadie.
+         */}
+        <span className={dropdown.item.text}>{children}</span>
       </div>
     );
   }

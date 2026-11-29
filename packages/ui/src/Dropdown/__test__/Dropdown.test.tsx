@@ -3,6 +3,17 @@ import { render, screen, fireEvent, act } from "@testing-library/react";
 import "@testing-library/jest-dom";
 import Dropdown from "../src/Dropdown";
 
+/**
+ * El item del menú es el nodo con `role="menuitem"`, no el texto.
+ *
+ * Desde que `Dropdown.Item` envuelve su contenido en
+ * `<span class="dropdown-item-text">` —que es lo que el CSS y el fixture e2e
+ * del lote 6 siempre dieron por hecho—, `getByText` devuelve el span. Las
+ * clases, el foco y el `tabindex` viven en el item, así que se busca por rol:
+ * además es la consulta que refleja lo que ve un lector de pantalla.
+ */
+const itemByText = (name: string) => screen.getByRole("menuitem", { name });
+
 /** Dropdown abierto con tres items, el del medio deshabilitado. */
 const renderOpenMenu = (onSelect?: () => void) =>
   render(
@@ -72,7 +83,7 @@ describe("Dropdown", () => {
       </Dropdown>
     );
 
-    const item = screen.getByText("Option 1");
+    const item = itemByText("Option 1");
     fireEvent.click(item);
 
     expect(handleSelect).toHaveBeenCalledTimes(1);
@@ -174,8 +185,8 @@ describe("Dropdown", () => {
       </Dropdown>
     );
 
-    const selectedItem = screen.getByText("Selected Option");
-    const regularItem = screen.getByText("Regular Option");
+    const selectedItem = itemByText("Selected Option");
+    const regularItem = itemByText("Regular Option");
 
     expect(selectedItem).toHaveClass("dropdown-item-selected");
     expect(regularItem).not.toHaveClass("dropdown-item-selected");
@@ -295,7 +306,7 @@ describe("Dropdown", () => {
     test("al abrir, el foco entra en el primer item", () => {
       renderOpenMenu();
 
-      expect(screen.getByText("Uno")).toHaveFocus();
+      expect(itemByText("Uno")).toHaveFocus();
     });
 
     test("al abrir, el foco va al item seleccionado si hay uno", () => {
@@ -309,7 +320,7 @@ describe("Dropdown", () => {
         </Dropdown>
       );
 
-      expect(screen.getByText("Dos")).toHaveFocus();
+      expect(itemByText("Dos")).toHaveFocus();
     });
 
     test("ArrowDown baja y salta los deshabilitados", () => {
@@ -319,7 +330,7 @@ describe("Dropdown", () => {
       fireEvent.keyDown(menu, { key: "ArrowDown" });
 
       // "Dos" está disabled: el foco se lo salta y aterriza en "Tres".
-      expect(screen.getByText("Tres")).toHaveFocus();
+      expect(itemByText("Tres")).toHaveFocus();
     });
 
     test("ArrowUp sube y hace la vuelta por el final", () => {
@@ -328,7 +339,7 @@ describe("Dropdown", () => {
 
       fireEvent.keyDown(menu, { key: "ArrowUp" });
 
-      expect(screen.getByText("Tres")).toHaveFocus();
+      expect(itemByText("Tres")).toHaveFocus();
     });
 
     test("ArrowDown hace la vuelta por el principio", () => {
@@ -338,7 +349,7 @@ describe("Dropdown", () => {
       fireEvent.keyDown(menu, { key: "End" });
       fireEvent.keyDown(menu, { key: "ArrowDown" });
 
-      expect(screen.getByText("Uno")).toHaveFocus();
+      expect(itemByText("Uno")).toHaveFocus();
     });
 
     test("Home y End van al primero y al último habilitado", () => {
@@ -346,17 +357,17 @@ describe("Dropdown", () => {
       const menu = screen.getByRole("menu");
 
       fireEvent.keyDown(menu, { key: "End" });
-      expect(screen.getByText("Tres")).toHaveFocus();
+      expect(itemByText("Tres")).toHaveFocus();
 
       fireEvent.keyDown(menu, { key: "Home" });
-      expect(screen.getByText("Uno")).toHaveFocus();
+      expect(itemByText("Uno")).toHaveFocus();
     });
 
     test("Enter selecciona, cierra y devuelve el foco al trigger", () => {
       const onSelect = jest.fn();
       renderOpenMenu(onSelect);
 
-      fireEvent.keyDown(screen.getByText("Uno"), { key: "Enter" });
+      fireEvent.keyDown(itemByText("Uno"), { key: "Enter" });
 
       expect(onSelect).toHaveBeenCalledTimes(1);
       expect(screen.queryByRole("menu")).not.toBeInTheDocument();
@@ -367,7 +378,7 @@ describe("Dropdown", () => {
       const onSelect = jest.fn();
       renderOpenMenu(onSelect);
 
-      fireEvent.keyDown(screen.getByText("Tres"), { key: " " });
+      fireEvent.keyDown(itemByText("Tres"), { key: " " });
 
       expect(onSelect).not.toHaveBeenCalled(); // "Tres" no lleva onSelect
       expect(screen.queryByRole("menu")).not.toBeInTheDocument();
@@ -386,7 +397,7 @@ describe("Dropdown", () => {
         </Dropdown>
       );
 
-      fireEvent.keyDown(screen.getByText("Dos"), { key: "Enter" });
+      fireEvent.keyDown(itemByText("Dos"), { key: "Enter" });
 
       expect(onSelect).not.toHaveBeenCalled();
       expect(screen.getByRole("menu")).toBeInTheDocument();
@@ -427,7 +438,7 @@ describe("Dropdown", () => {
       fireEvent.keyDown(screen.getByText("Menu"), { key: "ArrowDown" });
 
       expect(screen.getByRole("menu")).toBeInTheDocument();
-      expect(screen.getByText("Uno")).toHaveFocus();
+      expect(itemByText("Uno")).toHaveFocus();
     });
 
     test("los items no están en el orden de tabulación", () => {
@@ -436,7 +447,7 @@ describe("Dropdown", () => {
       // Patrón de menú de la APG: el único punto de entrada por Tab es el
       // trigger; dentro del menú el foco se mueve con las flechas.
       for (const label of ["Uno", "Dos", "Tres"]) {
-        expect(screen.getByText(label)).toHaveAttribute("tabindex", "-1");
+        expect(itemByText(label)).toHaveAttribute("tabindex", "-1");
       }
     });
   });

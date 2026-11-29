@@ -37,50 +37,50 @@ completo con React Testing Library, no se parchea.
 
 ## 3. Tabla de SLICES
 
-| ID  | Descripción                                                                         | Criterios (IDs) | Archivos afectados                                     | Depende de | Estado   |
-| --- | ----------------------------------------------------------------------------------- | --------------- | ------------------------------------------------------ | ---------- | -------- |
-| S01 | `testMatch` del proyecto `components` apunta a `packages/ui/**` (ruta real)          | AC1             | `jest.config.js`                                       | —          | HECHO |
-| S02 | `collectCoverageFrom` apunta a `packages/ui/**` y `packages/utils/**`                | AC3             | `jest.config.js`                                       | S01        | HECHO |
-| S03 | Resolución de los paquetes `@ownui/*` a su fuente (runtime y tipos) sin build previo | AC1             | `jest.config.js`, `tsconfig.jest.json`                 | S01        | HECHO |
-| S04 | `collectCoverage` deja de ser global: sólo en `pnpm test:coverage`                   | AC4             | `jest.config.js`                                       | S01        | HECHO |
-| S05 | `Button.test.tsx` reescrito con RTL real (render, theme, size, disabled, click)      | AC1, AC2, AC3   | `packages/ui/src/Button/__test__/Button.test.tsx`       | S01, S03   | HECHO |
-| S06 | Tests de Button para polimorfismo `as="a"`, forwarding de ref y `loading`            | AC2, AC3        | `packages/ui/src/Button/__test__/Button.test.tsx`       | S05        | HECHO |
-| S07 | Suite de Dropdown ejecutándose en verde (expectativas corregidas o hallazgo abierto) | AC1             | `packages/ui/src/Dropdown/__test__/Dropdown.test.tsx`   | S01, S03   | HECHO |
-| S08 | Suite de Loader ejecutándose en verde                                               | AC1             | — (verificación)                                       | S01, S03   | HECHO |
-| S09 | Tests de `useDOMRef` (`@ownui/dom-utils`): nodo expuesto, ref callback y `null`      | AC1             | `packages/utils/dom-utils/__test__/dom.test.tsx`        | S01, S03   | HECHO |
-| S10 | Spec cerrada, changeset y actualización de `AGENTS.md` §6.3/§9.2                     | —               | `specs/lote-2.md`, `AGENTS.md`, `.changeset/*`         | S05–S09    | HECHO |
+| ID  | Descripción                                                                          | Criterios (IDs) | Archivos afectados                                    | Depende de | Estado |
+| --- | ------------------------------------------------------------------------------------ | --------------- | ----------------------------------------------------- | ---------- | ------ |
+| S01 | `testMatch` del proyecto `components` apunta a `packages/ui/**` (ruta real)          | AC1             | `jest.config.js`                                      | —          | HECHO  |
+| S02 | `collectCoverageFrom` apunta a `packages/ui/**` y `packages/utils/**`                | AC3             | `jest.config.js`                                      | S01        | HECHO  |
+| S03 | Resolución de los paquetes `@ownui/*` a su fuente (runtime y tipos) sin build previo | AC1             | `jest.config.js`, `tsconfig.jest.json`                | S01        | HECHO  |
+| S04 | `collectCoverage` deja de ser global: sólo en `pnpm test:coverage`                   | AC4             | `jest.config.js`                                      | S01        | HECHO  |
+| S05 | `Button.test.tsx` reescrito con RTL real (render, theme, size, disabled, click)      | AC1, AC2, AC3   | `packages/ui/src/Button/__test__/Button.test.tsx`     | S01, S03   | HECHO  |
+| S06 | Tests de Button para polimorfismo `as="a"`, forwarding de ref y `loading`            | AC2, AC3        | `packages/ui/src/Button/__test__/Button.test.tsx`     | S05        | HECHO  |
+| S07 | Suite de Dropdown ejecutándose en verde (expectativas corregidas o hallazgo abierto) | AC1             | `packages/ui/src/Dropdown/__test__/Dropdown.test.tsx` | S01, S03   | HECHO  |
+| S08 | Suite de Loader ejecutándose en verde                                                | AC1             | — (verificación)                                      | S01, S03   | HECHO  |
+| S09 | Tests de `useDOMRef` (`@ownui/dom-utils`): nodo expuesto, ref callback y `null`      | AC1             | `packages/utils/dom-utils/__test__/dom.test.tsx`      | S01, S03   | HECHO  |
+| S10 | Spec cerrada, changeset y actualización de `AGENTS.md` §6.3/§9.2                     | —               | `specs/lote-2.md`, `AGENTS.md`, `.changeset/*`        | S05–S09    | HECHO  |
 
 ---
 
 ## 4. Tabla de TASKS
 
-| ID  | Slices   | Predecesora(s) | Modo + justificación | Commit | Estado |
-| --- | -------- | -------------- | -------------------- | ------ | ------ |
-| T1  | S01–S04  | —              | SECUENCIAL — habilitador de todo el lote: sin `testMatch` corregido no hay ninguna suite que ejecutar | `a43c6b7` | HECHO |
-| T2  | S05, S06 | T1             | SECUENCIAL — necesita la config de T1 para ejecutar lo que escribe | `bdcf147` | HECHO |
-| T3  | S07, S08 | T1             | SECUENCIAL por elección — archivos disjuntos de T2 (`Dropdown.test.tsx` vs `Button.test.tsx`), luego paralelizable; en serie porque orquestar worktrees/subagentes cuesta más que el beneficio en dos archivos de test | `dd99369` | HECHO |
-| T4  | S09      | T1             | SECUENCIAL por elección — igual que T3: archivos disjuntos (`packages/utils/**`), paralelizable en teoría, serie por coste | `939f1b4` | HECHO |
-| T5  | S10      | T2, T3, T4     | SECUENCIAL — consolida la evidencia de las tasks anteriores en spec, changeset y `AGENTS.md` | ver §9 | HECHO |
+| ID  | Slices   | Predecesora(s) | Modo + justificación                                                                                                                                                                                                   | Commit    | Estado |
+| --- | -------- | -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- | ------ |
+| T1  | S01–S04  | —              | SECUENCIAL — habilitador de todo el lote: sin `testMatch` corregido no hay ninguna suite que ejecutar                                                                                                                  | `a43c6b7` | HECHO  |
+| T2  | S05, S06 | T1             | SECUENCIAL — necesita la config de T1 para ejecutar lo que escribe                                                                                                                                                     | `bdcf147` | HECHO  |
+| T3  | S07, S08 | T1             | SECUENCIAL por elección — archivos disjuntos de T2 (`Dropdown.test.tsx` vs `Button.test.tsx`), luego paralelizable; en serie porque orquestar worktrees/subagentes cuesta más que el beneficio en dos archivos de test | `dd99369` | HECHO  |
+| T4  | S09      | T1             | SECUENCIAL por elección — igual que T3: archivos disjuntos (`packages/utils/**`), paralelizable en teoría, serie por coste                                                                                             | `939f1b4` | HECHO  |
+| T5  | S10      | T2, T3, T4     | SECUENCIAL — consolida la evidencia de las tasks anteriores en spec, changeset y `AGENTS.md`                                                                                                                           | ver §9    | HECHO  |
 
 ---
 
 ## 5. Checklist de criterios de aceptación
 
-| ID  | Criterio (de `@docs/BUILD-BATCHES.md` §L2)                                  | Estado      | Evidencia |
-| --- | --------------------------------------------------------------------------- | ----------- | --------- |
+| ID  | Criterio (de `@docs/BUILD-BATCHES.md` §L2)                                  | Estado      | Evidencia                                                                                                                                                                                                  |
+| --- | --------------------------------------------------------------------------- | ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | AC1 | `pnpm test:components` ejecuta **>0 suites** y las tres pasan               | ✅ CUMPLIDO | `a43c6b7`+`bdcf147`+`dd99369`+`939f1b4`. `pnpm test:components` → **4 suites / 54 tests**, todas en verde (las 3 del enunciado — Button, Dropdown, Loader — más la nueva de `useDOMRef`). Antes: 0 suites. |
-| AC2 | `grep -rn "const describe\|const expect\|const render" packages/ui` → vacío | ✅ CUMPLIDO | `bdcf147`. Salida vacía (ver §10). El stub de `Button.test.tsx` se reescribió completo con RTL. |
-| AC3 | Cobertura de `packages/ui/src/**` reportada (no 0%); Button ≥90% líneas     | ✅ CUMPLIDO | `pnpm test:coverage`: proyecto `components` **98.43 % de líneas**; `Button.tsx` 100 %, `useButton.tsx` 100 % de líneas (90.32 % de ramas). |
-| AC4 | `pnpm test` verde en limpio                                                 | ✅ CUMPLIDO | **8 suites / 89 tests** en verde (4 de componentes + 4 del plugin), sin cobertura activada. |
+| AC2 | `grep -rn "const describe\|const expect\|const render" packages/ui` → vacío | ✅ CUMPLIDO | `bdcf147`. Salida vacía (ver §10). El stub de `Button.test.tsx` se reescribió completo con RTL.                                                                                                            |
+| AC3 | Cobertura de `packages/ui/src/**` reportada (no 0%); Button ≥90% líneas     | ✅ CUMPLIDO | `pnpm test:coverage`: proyecto `components` **98.43 % de líneas**; `Button.tsx` 100 %, `useButton.tsx` 100 % de líneas (90.32 % de ramas).                                                                 |
+| AC4 | `pnpm test` verde en limpio                                                 | ✅ CUMPLIDO | **8 suites / 89 tests** en verde (4 de componentes + 4 del plugin), sin cobertura activada.                                                                                                                |
 
 ### Verificación adicional (no pedida por la ficha)
 
-| Comprobación | Resultado |
-| --- | --- |
-| Las suites corren sin `pnpm build` previo (no hay `dist/` en el repo) | ✅ — por el mapeo a `src/` (D-03) |
-| `npx eslint` sobre los archivos tocados | ✅ sin errores ni warnings (los warnings de `Button.stories.tsx` son preexistentes) |
-| `npx prettier --check` sobre los archivos tocados | ✅ |
-| Marcadores de defecto de otros lotes | 4 `test.failing` (3 de L5, 1 de L7) — pasan mientras el bug exista y avisarán al arreglarse |
+| Comprobación                                                          | Resultado                                                                                   |
+| --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| Las suites corren sin `pnpm build` previo (no hay `dist/` en el repo) | ✅ — por el mapeo a `src/` (D-03)                                                           |
+| `npx eslint` sobre los archivos tocados                               | ✅ sin errores ni warnings (los warnings de `Button.stories.tsx` son preexistentes)         |
+| `npx prettier --check` sobre los archivos tocados                     | ✅                                                                                          |
+| Marcadores de defecto de otros lotes                                  | 4 `test.failing` (3 de L5, 1 de L7) — pasan mientras el bug exista y avisarán al arreglarse |
 
 ---
 
@@ -205,11 +205,11 @@ B-03; esta sesión sí tiene permiso).
 
 ### Preguntas abiertas (requieren decisión del dueño)
 
-| ID | Pregunta |
-| --- | --- |
-| Q-01 | **¿Autorizas tocar `ci.yml`?** El pipeline sigue tragándose los fallos de test (`\|\| echo "No tests for $pkg"`). Mientras siga así, la señal verde de CI no garantiza que los tests pasen — justo el problema que L2 vino a resolver, pero del lado del pipeline. El arreglo son dos líneas. |
+| ID   | Pregunta                                                                                                                                                                                                                                                                                                     |
+| ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Q-01 | **¿Autorizas tocar `ci.yml`?** El pipeline sigue tragándose los fallos de test (`\|\| echo "No tests for $pkg"`). Mientras siga así, la señal verde de CI no garantiza que los tests pasen — justo el problema que L2 vino a resolver, pero del lado del pipeline. El arreglo son dos líneas.                |
 | Q-02 | **¿Un `Button` con `as="a"` debe anunciarse como enlace o como botón?** Hoy React Aria fuerza `role="button"` sobre el ancla, que pierde la semántica de enlace (abrir en pestaña nueva, lista de enlaces del lector de pantalla). El arreglo canónico es `useLink` para el caso `as="a"`. Afecta al lote 5. |
-| Q-03 | **¿Umbral de cobertura con `--coverageThreshold`?** Hoy la cobertura se mide pero nada impide que baje. Con 98 % de líneas en componentes, poner el umbral en 90 % sería gratis. Fuera del alcance de L2. |
+| Q-03 | **¿Umbral de cobertura con `--coverageThreshold`?** Hoy la cobertura se mide pero nada impide que baje. Con 98 % de líneas en componentes, poner el umbral en 90 % sería gratis. Fuera del alcance de L2.                                                                                                    |
 
 ### Objeciones a la ficha del lote
 
@@ -220,18 +220,18 @@ B-03; esta sesión sí tiene permiso).
 
 ### Gaps (fuera de alcance, para el backlog)
 
-| ID | Hallazgo | Lote sugerido |
-| --- | --- | --- |
-| G-01 | El **trigger del Dropdown no hereda ningún estilo semántico**: `useDropdownTrigger` emite sólo `dropdown-trigger`, y variante/tamaño van al contenedor y al menú. Un trigger sin color ni tamaño no es usable como botón. El test original esperaba `btn-primary`/`btn-lg` ahí, señal de que la intención era otra. **Hay que decidir si el trigger reutiliza el contrato de `button` o tiene el suyo.** | L6 |
-| G-02 | Con `as="a"`, React Aria fuerza `role="button"`: el ancla tiene `href` pero no expone el rol `link` (ver Q-02). | L5 |
-| G-03 | `useButton` **no saca `loading` de `restProps`**, así que llega al DOM: `Received \`true\` for a non-boolean attribute \`loading\``. Es una fuga de props del mismo tipo que la del Dropdown (§9.8), en el botón. | L5 |
-| G-04 | `ci.yml` sigue tragándose los fallos de test (ver Q-01) y no hay un paso `pnpm test` incondicional. | L3 o cuando se autorice tocar CI |
-| G-05 | **El lote 5 debe conservar `domRef`** en el retorno de `useButton` al reescribir el hook, o el forwarding de ref volverá a romperse (ahora hay test que lo cubre). | L5 |
-| G-06 | `@ownui/dom-utils` sigue con `license: ISC` mientras el resto del monorepo es MIT, y sin `tsconfig` propio de test (usa el `tsconfig.jest.json` de la raíz). | L3 |
-| G-07 | `Button.stories.tsx` tiene ~40 warnings de Prettier preexistentes (`pnpm lint` los reporta como warning, no error). No se tocó para no mezclar ruido de formato con el diff de tests. | L5 |
-| G-09 | **`pnpm lint` ya salía con 5 errores antes de este lote** y ninguno está en los archivos tocados aquí: `jest.setup.js` (1, `require()` prohibido por `@typescript-eslint/no-require-imports`) y `Dropdown.stories.tsx` (4, `useState` dentro de las funciones `render` de las stories, que violan `react-hooks/rules-of-hooks`). Con `pnpm lint` en rojo de base, nadie puede usarlo como puerta de calidad. | L3 (lint) / L6 (stories) |
-| G-10 | **`pnpm --filter @ownui/button build` falla en un clon limpio** con `TS2307: Cannot find module '@ownui/loader'`: los `exports` apuntan a `dist/` y nada construye las dependencias antes. Construyendo a mano `dom-utils → loader → button` funciona. Es la confirmación empírica de §9.3: falta `dependsOn: ["^build"]` en `turbo.json`. | L3 |
-| G-08 | `AGENTS.md` no pasa `prettier --check` (ya era así antes de este lote). Reformatearlo generaría un diff de miles de líneas; conviene hacerlo en un commit de formato aparte. | L9 |
+| ID   | Hallazgo                                                                                                                                                                                                                                                                                                                                                                                                     | Lote sugerido                    |
+| ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------- |
+| G-01 | El **trigger del Dropdown no hereda ningún estilo semántico**: `useDropdownTrigger` emite sólo `dropdown-trigger`, y variante/tamaño van al contenedor y al menú. Un trigger sin color ni tamaño no es usable como botón. El test original esperaba `btn-primary`/`btn-lg` ahí, señal de que la intención era otra. **Hay que decidir si el trigger reutiliza el contrato de `button` o tiene el suyo.**     | L6                               |
+| G-02 | Con `as="a"`, React Aria fuerza `role="button"`: el ancla tiene `href` pero no expone el rol `link` (ver Q-02).                                                                                                                                                                                                                                                                                              | L5                               |
+| G-03 | `useButton` **no saca `loading` de `restProps`**, así que llega al DOM: `Received \`true\` for a non-boolean attribute \`loading\``. Es una fuga de props del mismo tipo que la del Dropdown (§9.8), en el botón.                                                                                                                                                                                            | L5                               |
+| G-04 | `ci.yml` sigue tragándose los fallos de test (ver Q-01) y no hay un paso `pnpm test` incondicional.                                                                                                                                                                                                                                                                                                          | L3 o cuando se autorice tocar CI |
+| G-05 | **El lote 5 debe conservar `domRef`** en el retorno de `useButton` al reescribir el hook, o el forwarding de ref volverá a romperse (ahora hay test que lo cubre).                                                                                                                                                                                                                                           | L5                               |
+| G-06 | `@ownui/dom-utils` sigue con `license: ISC` mientras el resto del monorepo es MIT, y sin `tsconfig` propio de test (usa el `tsconfig.jest.json` de la raíz).                                                                                                                                                                                                                                                 | L3                               |
+| G-07 | `Button.stories.tsx` tiene ~40 warnings de Prettier preexistentes (`pnpm lint` los reporta como warning, no error). No se tocó para no mezclar ruido de formato con el diff de tests.                                                                                                                                                                                                                        | L5                               |
+| G-09 | **`pnpm lint` ya salía con 5 errores antes de este lote** y ninguno está en los archivos tocados aquí: `jest.setup.js` (1, `require()` prohibido por `@typescript-eslint/no-require-imports`) y `Dropdown.stories.tsx` (4, `useState` dentro de las funciones `render` de las stories, que violan `react-hooks/rules-of-hooks`). Con `pnpm lint` en rojo de base, nadie puede usarlo como puerta de calidad. | L3 (lint) / L6 (stories)         |
+| G-10 | **`pnpm --filter @ownui/button build` falla en un clon limpio** con `TS2307: Cannot find module '@ownui/loader'`: los `exports` apuntan a `dist/` y nada construye las dependencias antes. Construyendo a mano `dom-utils → loader → button` funciona. Es la confirmación empírica de §9.3: falta `dependsOn: ["^build"]` en `turbo.json`.                                                                   | L3                               |
+| G-08 | `AGENTS.md` no pasa `prettier --check` (ya era así antes de este lote). Reformatearlo generaría un diff de miles de líneas; conviene hacerlo en un commit de formato aparte.                                                                                                                                                                                                                                 | L9                               |
 
 ---
 
@@ -315,7 +315,7 @@ Ran all test suites in 2 projects.
 
 ## 11. Impacto de versión
 
-| Paquete | Impacto | Motivo |
-| --- | --- | --- |
-| `@ownui/button` | **patch** | Arreglo del forwarding de ref (changeset `lote-2-tests.md`). Sin cambios de API. |
-| resto de paquetes | **ninguno** | Sólo configuración de tests, tests nuevos y documentación. |
+| Paquete           | Impacto     | Motivo                                                                           |
+| ----------------- | ----------- | -------------------------------------------------------------------------------- |
+| `@ownui/button`   | **patch**   | Arreglo del forwarding de ref (changeset `lote-2-tests.md`). Sin cambios de API. |
+| resto de paquetes | **ninguno** | Sólo configuración de tests, tests nuevos y documentación.                       |

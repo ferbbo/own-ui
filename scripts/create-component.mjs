@@ -198,7 +198,11 @@ ${SIZES.map(
    3) Estados: sólo redefinen custom properties
    ========================================================= */
 
-.${prefix}-active {
+${
+  compound
+    ? `/* El root del compound no tiene estados propios: es un envoltorio que
+   posiciona. Los estados viven en el trigger y en los items, más abajo. */`
+    : `.${prefix}-active {
   --${prefix}-bg: color-mix(
     in oklab,
     var(--${prefix}-color),
@@ -218,6 +222,7 @@ ${SIZES.map(
     var(--${prefix}-fg) var(--${prefix}-disabled-fg-opacity),
     #0000
   );
+}`
 }
 ${
   compound
@@ -344,10 +349,21 @@ ${THEMES.map((theme) => `    ${theme}: "${prefix}-${theme}",`).join("\n")}
   size: {
 ${SIZES.map(({ key }) => `    ${key}: "${prefix}-${key}",`).join("\n")}
   },
-  /** Estados que no derivan de un pseudo-selector. */
-  state: {
+  /**
+   * Estados que no derivan de un pseudo-selector.
+   *
+   * Sólo entran los que el hook lee de verdad: una entrada que nadie consulta
+   * es una prop prometida y no aplicada, y \`pnpm check:contract\` la rechaza
+   * (regla C5).
+   */
+  state: {${
+    compound
+      ? `
+    open: "${prefix}-open",`
+      : `
     active: "${prefix}-active",
-    disabled: "${prefix}-disabled",${compound ? `\n    open: "${prefix}-open",` : ""}
+    disabled: "${prefix}-disabled",`
+  }
   },${
     compound
       ? `
@@ -457,9 +473,12 @@ export default defineConfig({
 `;
 
 const typesTemplate = ({ Name, compound }) => `// ${Name}.types.ts
-import {${
-  compound ? "\n  ButtonHTMLAttributes,\n  HTMLAttributes," : ""
-} ElementType, ComponentPropsWithoutRef, ReactNode } from "react";
+import {
+  AnchorHTMLAttributes,
+  ButtonHTMLAttributes,
+  HTMLAttributes,
+  ReactNode,
+} from "react";
 
 /**
  * Roles semánticos del ${Name}. Cada valor tiene que tener entrada en
@@ -477,6 +496,8 @@ export interface ${Name}BaseProps {
   theme?: ${Name}Theme;
   /** Tamaño. */
   size?: ${Name}Size;
+  /** Aspecto de pulsado, sin depender de \`:active\`. */
+  active?: boolean;
   /** Estado deshabilitado. */
   disabled?: boolean;
   /** Clases CSS adicionales. */
@@ -485,16 +506,56 @@ export interface ${Name}BaseProps {
   children?: ReactNode;
 }
 
-/** Elemento que se renderiza (patrón polimórfico de \`AGENTS.md\` §5.4). */
-export interface ${Name}PolymorphicProps<T extends ElementType = "div"> {
-  as?: T;
+/**
+ * Elementos de agrupación admitidos cuando el componente no es accionable.
+ *
+ * Lista cerrada y no \`ElementType\`: el hook tiene que poder razonar sobre los
+ * atributos que recibe, y \`as="input"\` o \`as="table"\` no significan nada aquí.
+ */
+export type ${Name}Element = "div" | "span" | "article" | "section" | "aside" | "li";
+
+/** Variante de agrupación: no responde a pulsaciones. */
+export interface ${Name}AsElementProps
+  extends ${Name}BaseProps,
+    Omit<HTMLAttributes<HTMLDivElement>, keyof ${Name}BaseProps> {
+  as?: ${Name}Element;
+  /** Prohibido: con \`href\` hay que declarar \`as="a"\`. */
+  href?: never;
 }
 
-export type ${Name}Props<T extends ElementType = "div"> = ${Name}BaseProps &
-  ${Name}PolymorphicProps<T> &
-  Omit<ComponentPropsWithoutRef<T>, keyof ${Name}BaseProps>;
+/** Variante enlace. */
+export interface ${Name}AsAnchorProps
+  extends ${Name}BaseProps,
+    Omit<AnchorHTMLAttributes<HTMLAnchorElement>, keyof ${Name}BaseProps> {
+  as: "a";
+  /** Obligatorio: un \`<a>\` sin \`href\` no es enfocable ni anunciable. */
+  href: string;
+}
 
-export type ${Name}DefaultProps = ${Name}Props<"div">;
+/** Variante botón. */
+export interface ${Name}AsButtonProps
+  extends ${Name}BaseProps,
+    Omit<ButtonHTMLAttributes<HTMLButtonElement>, keyof ${Name}BaseProps> {
+  as: "button";
+  href?: never;
+}
+
+/**
+ * Props del ${Name}: **unión discriminada sobre \`as\`** (\`AGENTS.md\` §5.4).
+ *
+ * Es el patrón del Button y del Card, no el genérico
+ * \`Props<T extends ElementType>\`: la unión permite exigir \`href\` en
+ * \`as="a"\` y prohibirlo en el resto, y además el genérico no compila sus
+ * propias stories, porque \`Meta<typeof X>\` de Storybook colapsa el parámetro
+ * de tipo a su valor por defecto.
+ */
+export type ${Name}Props =
+  | ${Name}AsElementProps
+  | ${Name}AsAnchorProps
+  | ${Name}AsButtonProps;
+
+/** Forma por defecto (\`as="div"\`), útil para tipar envoltorios. */
+export type ${Name}DefaultProps = ${Name}AsElementProps;
 ${
   compound
     ? `
@@ -524,7 +585,7 @@ export interface ${Name}ItemProps
 }
 
 /** Props de configuración del root (las consume el Provider, no el DOM). */
-export interface ${Name}RootProps extends ${Name}Props<"div"> {
+export interface ${Name}RootProps extends ${Name}AsElementProps {
   /** Abierto por defecto (no controlado). */
   defaultOpen?: boolean;
   /** Abierto (controlado). */
@@ -549,7 +610,7 @@ export interface ${Name}ContextValue {
 const hookTemplate = ({ name, Name, prefix, contract, contractImport }) => `// use${Name}.tsx
 import { ElementType, useMemo } from "react";
 import { ${contractImport} } from "@ownui/tw-theme/variants";
-import { ${Name}Props } from "./${Name}.types";
+import { ${Name}AsElementProps, ${Name}Props } from "./${Name}.types";
 
 /**
  * Hook del ${Name}: concentra TODA la lógica (clases, atributos, elemento) y
@@ -572,11 +633,12 @@ export function use${Name}(props: ${Name}Props): {
     as: rawAs,
     theme = "primary",
     size = "md",
+    active = false,
     disabled = false,
     className = "",
     children: _children,
     ...restProps
-  } = props;
+  } = props as ${Name}AsElementProps & { as?: string };
 
   const as = (rawAs ?? "div") as ElementType;
 
@@ -584,12 +646,15 @@ export function use${Name}(props: ${Name}Props): {
     const base = "${prefix}";
     const themeCls = ${contract}.theme[theme] ?? "";
     const sizeCls = ${contract}.size[size] ?? "";
+    const activeCls = active ? ${contract}.state.active : "";
     const disabledCls = disabled ? ${contract}.state.disabled : "";
 
-    return [base, themeCls, sizeCls, disabledCls, className].filter(Boolean).join(" ");
-  }, [theme, size, disabled, className]);
+    return [base, themeCls, sizeCls, activeCls, disabledCls, className].filter(Boolean).join(" ");
+  }, [theme, size, active, disabled, className]);
 
   const ${name}Props = {
+    // Un <button> sin \`type\` envía el formulario que lo contenga.
+    ...(as === "button" ? { type: "button" } : {}),
     ...restProps,
     "aria-disabled": disabled || undefined,
   };
@@ -711,6 +776,26 @@ ${SIZES.map(({ key }) => `      <${Name} size="${key}">${key}</${Name}>`).join("
 export const Disabled: Story = {
   args: { theme: "primary", disabled: true, children: "Deshabilitado" },
 };
+
+/**
+ * Polimorfismo. La unión discriminada sobre \`as\` exige \`href\` en el enlace y
+ * lo prohíbe en el resto, así que un enlace sin destino no compila.
+ */
+export const AsLink: Story = {
+  render: () => (
+    <div className="flex flex-wrap items-center gap-3">
+      <${Name} as="a" href="#destino" theme="primary">
+        Enlace
+      </${Name}>
+      <${Name} as="button" theme="accent">
+        Boton
+      </${Name}>
+      <${Name} as="article" theme="neutral">
+        Articulo
+      </${Name}>
+    </div>
+  ),
+};
 ${
   compound
     ? `
@@ -772,6 +857,16 @@ describe("${Name}", () => {
     );
 
     expect(screen.getByTestId("${name}")).toHaveClass(cls);
+  });
+
+  test("active aplica la clase de estado", () => {
+    render(
+      <${Name} data-testid="${name}" active>
+        x
+      </${Name}>
+    );
+
+    expect(screen.getByTestId("${name}")).toHaveClass(${contract}.state.active);
   });
 
   test("disabled aplica la clase de estado y aria-disabled", () => {

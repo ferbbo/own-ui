@@ -9,14 +9,7 @@ import { AnchorHTMLAttributes, ButtonHTMLAttributes, HTMLAttributes, ReactNode }
  * partes y el anillo de foco. Ver la anatomía al principio de `css/card.css`.
  */
 export type CardTheme =
-  | "primary"
-  | "secondary"
-  | "accent"
-  | "neutral"
-  | "info"
-  | "success"
-  | "warning"
-  | "error";
+  "primary" | "secondary" | "accent" | "neutral" | "info" | "success" | "warning" | "error";
 
 /**
  * Tratamiento del marco. Omitirlo es la superficie por defecto: borde
@@ -55,8 +48,7 @@ export interface CardBaseProps {
 
 /** Card de agrupación: una superficie que no responde a pulsaciones. */
 export interface CardAsElementProps
-  extends CardBaseProps,
-    Omit<HTMLAttributes<HTMLDivElement>, keyof CardBaseProps> {
+  extends CardBaseProps, Omit<HTMLAttributes<HTMLDivElement>, keyof CardBaseProps> {
   as?: CardElement;
   /** Prohibido: un card con `href` tiene que declarar `as="a"`. */
   href?: never;
@@ -64,8 +56,7 @@ export interface CardAsElementProps
 
 /** Card accionable como enlace. Recibe el tratamiento de hover y foco. */
 export interface CardAsAnchorProps
-  extends CardBaseProps,
-    Omit<AnchorHTMLAttributes<HTMLAnchorElement>, keyof CardBaseProps> {
+  extends CardBaseProps, Omit<AnchorHTMLAttributes<HTMLAnchorElement>, keyof CardBaseProps> {
   as: "a";
   /** Obligatorio: un `<a>` sin `href` no es enfocable ni anunciable. */
   href: string;
@@ -73,8 +64,7 @@ export interface CardAsAnchorProps
 
 /** Card accionable como botón. Recibe el tratamiento de hover y foco. */
 export interface CardAsButtonProps
-  extends CardBaseProps,
-    Omit<ButtonHTMLAttributes<HTMLButtonElement>, keyof CardBaseProps> {
+  extends CardBaseProps, Omit<ButtonHTMLAttributes<HTMLButtonElement>, keyof CardBaseProps> {
   as: "button";
   /** Prohibido en un `<button>`. */
   href?: never;

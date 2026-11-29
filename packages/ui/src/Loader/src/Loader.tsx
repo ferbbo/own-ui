@@ -3,7 +3,7 @@ import React, { forwardRef } from "react";
 import useLoader from "./useLoader";
 import { LoaderProps } from "./Loader.types";
 
-const Loader = forwardRef<HTMLDivElement, LoaderProps>(
+const Loader = forwardRef<HTMLDivElement | HTMLSpanElement, LoaderProps>(
   function Loader(props, ref) {
     const { classNames, loaderProps, Comp } = useLoader(props);
 

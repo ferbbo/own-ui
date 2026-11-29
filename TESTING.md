@@ -5,12 +5,14 @@ Este proyecto utiliza una configuración unificada de Jest que maneja pruebas pa
 ## Estructura de Configuración
 
 ### Configuración Principal
+
 - **`jest.config.js`**: Configuración principal en CommonJS que define proyectos separados
 - **`jest.setup.js`**: Archivo de configuración global para React Testing Library
 
 ### Proyectos de Jest
 
 #### 1. Componentes React (`components`)
+
 - **Entorno**: `jsdom` (para simulación de DOM)
 - **Archivos**: `packages/ui/**/__test__/**/*.{test,spec}.{ts,tsx}` y
   `packages/utils/**/__test__/**/*.{test,spec}.{ts,tsx}`, más los `*.{test,spec}.{ts,tsx}`
@@ -24,6 +26,7 @@ Este proyecto utiliza una configuración unificada de Jest que maneja pruebas pa
   - Cobertura de código para archivos fuente (excluyendo stories e index)
 
 #### 2. TW-Theme (`tw-theme`)
+
 - **Entorno**: `node` (para pruebas de lógica pura)
 - **Archivos**: `packages/tw-theme/src/**/*.{test,spec}.{ts,tsx}`
 - **Características**:
@@ -32,6 +35,7 @@ Este proyecto utiliza una configuración unificada de Jest que maneja pruebas pa
   - Excluye archivos de build y utilidades de prueba
 
 #### 3. Scripts de mantenimiento (`scripts`)
+
 - **Entorno**: `node`
 - **Archivos**: `scripts/__tests__/**/*.{test,spec}.ts`
 - **Características**:
@@ -49,6 +53,7 @@ su fixture; las pruebas unitarias no capturan regresiones de CSS compilado.
 ## Scripts Disponibles
 
 ### Scripts Principales
+
 ```bash
 pnpm test                    # Ejecuta todas las pruebas
 pnpm test:watch              # Modo watch para todas las pruebas
@@ -56,6 +61,7 @@ pnpm test:coverage           # Ejecuta pruebas con reporte de cobertura
 ```
 
 ### Scripts Específicos por Proyecto
+
 ```bash
 pnpm test:components         # Solo pruebas de componentes React
 pnpm test:tw-theme           # Solo pruebas del paquete tw-theme
@@ -69,10 +75,12 @@ Estado actual de la suite: **15 suites / 271 tests** en verde (`pnpm test`).
 ## Configuración de Cobertura
 
 ### Directorios de Cobertura
+
 - **Global**: `coverage/` (reporte combinado)
 - **Por proyecto**: Se genera automáticamente por Jest
 
 ### Reportes
+
 - **Formatos**: text, lcov, html, json
 - **Exclusiones**:
   - Archivos `.stories.{ts,tsx}`
@@ -84,16 +92,19 @@ Estado actual de la suite: **15 suites / 271 tests** en verde (`pnpm test`).
 ## Características Técnicas
 
 ### ESModule Support
+
 - Usa `ts-jest/presets/default-esm` para soporte nativo de ESM
 - `extensionsToTreatAsEsm: ['.ts', '.tsx']` para archivos TypeScript
 - Mapeo de módulos para imports relativos con extensión `.js`
 
 ### TypeScript Configuration
+
 - JSX configurado como `react-jsx` para componentes
 - `esModuleInterop` y `allowSyntheticDefaultImports` habilitados
 - Resolución de módulos optimizada para bundlers
 
 ### Performance
+
 - `maxWorkers: '50%'` para optimizar el uso de CPU
 - `testTimeout: 10000ms` para pruebas que requieren más tiempo
 
@@ -106,7 +117,9 @@ Estado actual de la suite: **15 suites / 271 tests** en verde (`pnpm test`).
 3. **Errores de módulos CSS**: Los archivos CSS se mapean automáticamente a `identity-obj-proxy`
 
 ### Debugging
+
 Para debug detallado, usar:
+
 ```bash
 pnpm test --verbose --no-cache
 ```
