@@ -21,7 +21,6 @@ import { PluginOptions } from "../types.ts";
 type SanitizedOption = "colorScheme" | "themes" | "name";
 
 const warn = (option: SanitizedOption, raw: string, clean: string): void => {
-  // eslint-disable-next-line no-console
   console.warn(
     `[@ownui/tw-theme] La opción \`${option}\` se ha saneado: "${raw}" → "${clean}". ` +
       "El valor acaba en un selector CSS, así que se pasa a minúsculas y se queda " +
@@ -66,11 +65,11 @@ const formatAndCleanPluginConfig = (options: PluginOptions): Record<string, stri
       themes === false
         ? "false"
         : themes && !Number.isNaN(themes)
-        ? sanitize("themes", themes, /[^a-z,-\s]+/g)
-            .split(",")
-            .filter((config) => config.length > 0)
-            .join(",")
-        : "",
+          ? sanitize("themes", themes, /[^a-z,-\s]+/g)
+              .split(",")
+              .filter((config) => config.length > 0)
+              .join(",")
+          : "",
     name: name && !Number.isNaN(name) ? sanitize("name", name, /[^a-z,-\s]+/g) : "",
     ...rest,
   };

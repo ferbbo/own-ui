@@ -65,7 +65,18 @@ que emiten no existirían en ningún sitio. Para cargar un único componente:
 ### Uso
 
 ```jsx
-import { Avatar, Badge, Button, Card, Checkbox, Dropdown, Input, Loader, Radio, Switch } from "@ownui/ui";
+import {
+  Avatar,
+  Badge,
+  Button,
+  Card,
+  Checkbox,
+  Dropdown,
+  Input,
+  Loader,
+  Radio,
+  Switch,
+} from "@ownui/ui";
 
 function App() {
   return (
@@ -374,24 +385,24 @@ pnpm storybook        # escaparate visual en :6006
 
 Todos verificados ejecutándolos en el lote 9 (ver [`specs/lote-9.md`](./specs/lote-9.md)).
 
-| Script | Qué hace |
-| --- | --- |
-| `pnpm build` | Construye los 13 paquetes publicables en orden topológico (Turborepo) |
-| `pnpm test` | Jest, los 3 proyectos: 22 suites / 507 tests |
-| `pnpm test:components` · `test:tw-theme` · `test:scripts` | Un proyecto de Jest cada uno |
-| `pnpm test:watch` · `test:components:watch` · `test:tw-theme:watch` | Modo watch |
-| `pnpm test:coverage` | Jest con informe de cobertura (la cobertura **no** va activada por defecto) |
-| `pnpm --filter @ownui/tw-theme e2e` | Playwright sobre CSS compilado: 14 fixtures / 271 tests |
-| `pnpm lint` · `pnpm lint:fix` | ESLint sobre todo el repo |
-| `pnpm format` | Prettier sobre todo el repo |
-| `pnpm check:contract` | Cruza React ⇄ `variants/` ⇄ CSS de cada componente. Puerta de CI |
-| `pnpm check:docs` | Verifica que ningún enlace relativo de los `.md` esté roto |
-| `pnpm check:contrast` | Audita el contraste WCAG AA de los temas. **Sale con 1 a propósito**: reporta la deuda pendiente del lote 22 |
-| `pnpm create-component <Name>` | Genera un componente con sus tres capas ya registradas (`--compound` para el patrón provider) |
-| `pnpm storybook` · `pnpm build-storybook` | Storybook en :6006 / build estático |
-| `pnpm example` · `pnpm example:build` · `pnpm dev` | App de ejemplo (`dev` es un alias de `example`) |
-| `pnpm changeset` | Registra un changeset antes de abrir un PR (interactivo) |
-| `pnpm version` · `pnpm release` | Los ejecuta el workflow de release, no tú |
+| Script                                                              | Qué hace                                                                                                     |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `pnpm build`                                                        | Construye los 13 paquetes publicables en orden topológico (Turborepo)                                        |
+| `pnpm test`                                                         | Jest, los 3 proyectos: 22 suites / 507 tests                                                                 |
+| `pnpm test:components` · `test:tw-theme` · `test:scripts`           | Un proyecto de Jest cada uno                                                                                 |
+| `pnpm test:watch` · `test:components:watch` · `test:tw-theme:watch` | Modo watch                                                                                                   |
+| `pnpm test:coverage`                                                | Jest con informe de cobertura (la cobertura **no** va activada por defecto)                                  |
+| `pnpm --filter @ownui/tw-theme e2e`                                 | Playwright sobre CSS compilado: 14 fixtures / 271 tests                                                      |
+| `pnpm lint` · `pnpm lint:fix`                                       | ESLint sobre todo el repo                                                                                    |
+| `pnpm format`                                                       | Prettier sobre todo el repo                                                                                  |
+| `pnpm check:contract`                                               | Cruza React ⇄ `variants/` ⇄ CSS de cada componente. Puerta de CI                                             |
+| `pnpm check:docs`                                                   | Verifica que ningún enlace relativo de los `.md` esté roto                                                   |
+| `pnpm check:contrast`                                               | Audita el contraste WCAG AA de los temas. **Sale con 1 a propósito**: reporta la deuda pendiente del lote 22 |
+| `pnpm create-component <Name>`                                      | Genera un componente con sus tres capas ya registradas (`--compound` para el patrón provider)                |
+| `pnpm storybook` · `pnpm build-storybook`                           | Storybook en :6006 / build estático                                                                          |
+| `pnpm example` · `pnpm example:build` · `pnpm dev`                  | App de ejemplo (`dev` es un alias de `example`)                                                              |
+| `pnpm changeset`                                                    | Registra un changeset antes de abrir un PR (interactivo)                                                     |
+| `pnpm version` · `pnpm release`                                     | Los ejecuta el workflow de release, no tú                                                                    |
 
 Para construir un paquete junto con sus dependencias, pídelas explícitamente:
 `pnpm --filter "@ownui/ui..." build` (con los tres puntos) o `turbo build --filter=@ownui/ui`.

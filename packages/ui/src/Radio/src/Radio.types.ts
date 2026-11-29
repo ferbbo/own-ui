@@ -3,14 +3,7 @@ import { InputHTMLAttributes, ReactNode } from "react";
 
 /** Roles semanticos. Cada valor tiene entrada en `theme` de `variants/radio.ts`. */
 export type RadioTheme =
-  | "primary"
-  | "secondary"
-  | "accent"
-  | "neutral"
-  | "info"
-  | "success"
-  | "warning"
-  | "error";
+  "primary" | "secondary" | "accent" | "neutral" | "info" | "success" | "warning" | "error";
 
 /** Tamanos del control. */
 export type RadioSize = "xs" | "sm" | "md" | "lg" | "xl";

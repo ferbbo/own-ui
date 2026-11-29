@@ -2,14 +2,14 @@
 
 ## 1. Meta
 
-| Campo           | Valor                                                                           |
-| --------------- | ------------------------------------------------------------------------------- |
-| Lote            | **L6** — Dropdown: CSS de menu y trigger (`@docs/BUILD-BATCHES.md` §L6)         |
-| Rama base       | `develop` (en `0afe779`, lote 4). **Integrado después `0366c3d`**, que trae el lote 5 |
-| Rama de trabajo | `claude/lote-6`                                                                 |
+| Campo           | Valor                                                                                                                 |
+| --------------- | --------------------------------------------------------------------------------------------------------------------- |
+| Lote            | **L6** — Dropdown: CSS de menu y trigger (`@docs/BUILD-BATCHES.md` §L6)                                               |
+| Rama base       | `develop` (en `0afe779`, lote 4). **Integrado después `0366c3d`**, que trae el lote 5                                 |
+| Rama de trabajo | `claude/lote-6`                                                                                                       |
 | Estado general  | **COMPLETO** — 7 tasks, 0 bloqueadas, 5/5 criterios cumplidos. Incluye las dos decisiones de la revisión (D-08, D-09) |
-| Fecha           | 2026-11-21                                                                      |
-| PR              | [#33 → `develop`](https://github.com/ferbbo/own-ui/pull/33) — listo para revisión |
+| Fecha           | 2026-11-21                                                                                                            |
+| PR              | [#33 → `develop`](https://github.com/ferbbo/own-ui/pull/33) — listo para revisión                                     |
 
 > **Nota sobre el número de lote.** El prompt programado llegó de nuevo con el marcador
 > `{{N}}` sin sustituir. Se resuelve a **N = 6**. Justificación en **D-01**.
@@ -39,77 +39,77 @@ Reglas de oro de `@docs/BUILD-BATCHES.md` que condicionan este lote:
 
 ### Criterios de aceptación del lote (del backlog)
 
-| ID  | Criterio                                                                                      |
-| --- | --------------------------------------------------------------------------------------------- |
-| AC1 | Fixture e2e `dropdown/`: con el menú abierto, `position` computado = `absolute` y `box-shadow` ≠ `none` |
+| ID  | Criterio                                                                                                                                |
+| --- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| AC1 | Fixture e2e `dropdown/`: con el menú abierto, `position` computado = `absolute` y `box-shadow` ≠ `none`                                 |
 | AC2 | Ninguna clase emitida por los hooks carece de selector (script/test que cruce los literales de `useDropdown.tsx` contra `dropdown.css`) |
-| AC3 | Las 8 variantes semánticas aplican color distinto                                             |
-| AC4 | Con `prefers-reduced-motion: reduce` la transición se anula                                   |
-| AC5 | Story `AllVariants` muestra las 8                                                             |
+| AC3 | Las 8 variantes semánticas aplican color distinto                                                                                       |
+| AC4 | Con `prefers-reduced-motion: reduce` la transición se anula                                                                             |
+| AC5 | Story `AllVariants` muestra las 8                                                                                                       |
 
 ---
 
 ## 3. Tabla de SLICES
 
-| ID  | Descripción                                                                                   | Criterios | Archivos afectados | Depende de | Estado |
-| --- | --------------------------------------------------------------------------------------------- | --------- | ------------------ | ---------- | ------ |
-| S01 | `.dropdown` pasa a ser wrapper de posicionamiento (sin superficie propia) y declara los tokens del componente | AC1, AC2 | `src/css/dropdown.css` | — | HECHO |
-| S02 | `.dropdown-trigger` + `.dropdown-trigger-active` con cascada de custom properties y `:focus-visible` | AC2 | `src/css/dropdown.css` | S01 | HECHO |
-| S03 | `.dropdown-menu`: panel absoluto, `z-index`, `min-width`, elevación, radio y superficie       | AC1, AC2 | `src/css/dropdown.css` | S01 | HECHO |
-| S04 | `.dropdown-menu-open` / `-closed` + `prefers-reduced-motion`                                  | AC2, AC4 | `src/css/dropdown.css` | S03 | HECHO |
-| S05 | Las 8 variantes semánticas en los dos niveles (`.dropdown-*` y `.dropdown-menu-*`)            | AC2, AC3 | `src/css/dropdown.css` | S01 | HECHO |
-| S06 | Variantes de tamaño en los dos niveles + tamaño de texto del item por token                   | AC2 | `src/css/dropdown.css` | S01 | HECHO |
-| S07 | Variantes de estilo (`ghost`/`bordered`/`compact`) en los dos niveles, aplicadas al panel      | AC2 | `src/css/dropdown.css` | S03 | HECHO |
-| S08 | `.dropdown-open` con significado real (contexto de apilamiento mientras está abierto)         | AC2 | `src/css/dropdown.css` | S01 | HECHO |
-| S09 | `variants/dropdown.ts` alineado con el contrato real                                          | AC2 | `src/variants/dropdown.ts` | S01–S08 | HECHO |
-| S10 | Test de contrato: literales de `useDropdown.tsx` ⇄ `dropdown.css` ⇄ `variants/dropdown.ts`    | AC2 | `src/__tests__/dropdown-contract.test.ts` (nuevo) | S09 | HECHO |
-| S11 | Fixture e2e `dropdown/`                                                                       | AC1, AC3, AC4 | `e2e/fixtures/dropdown/*` | S01–S08 | HECHO |
-| S12 | Spec e2e sobre estilos computados en Chromium                                                 | AC1, AC3, AC4 | `e2e/tests/dropdown.spec.ts` | S11 | HECHO |
-| S13 | Adaptar el fixture `base-surfaces` a la nueva semántica de `.dropdown`                        | AC1 | `e2e/fixtures/base-surfaces/index.html`, `e2e/tests/base-surfaces.spec.ts` | S01 | HECHO |
-| S14 | Stories: `AllVariants` con las 8, `AllSizes` con las 5, nueva `StyleVariants`                  | AC5 | `Dropdown.stories.tsx` | S05–S07 | HECHO |
-| S15 | `AGENTS.md` al día (§4.8 y §9.7)                                                              | — | `AGENTS.md` | S01–S13 | HECHO |
-| S16 | Changeset con el impacto de versión                                                           | — | `.changeset/lote-6-*.md` | S01–S15 | HECHO |
-| S17 | **D-09** El rol semántico pasa a ser acento: panel neutro, color sólo en el item activo        | AC3 | `src/css/dropdown.css`, `src/__tests__/dropdown-contract.test.ts`, `e2e/fixtures/dropdown/`, `e2e/tests/dropdown.spec.ts` | S01–S12 | HECHO |
-| S18 | **D-08** El trigger reutiliza `.btn`                                                           | AC2, AC3 | `useDropdown.tsx`, `src/css/dropdown.css`, `src/css/index.css`, test de contrato, fixture y spec e2e, `Dropdown.test.tsx` | S01–S12 | HECHO |
-| S19 | Documentación de las dos decisiones (`AGENTS.md`, changeset, stories, spec)                   | — | `AGENTS.md`, `.changeset/`, `Dropdown.stories.tsx`, `specs/lote-6.md` | S17, S18 | HECHO |
+| ID  | Descripción                                                                                                   | Criterios     | Archivos afectados                                                                                                        | Depende de | Estado |
+| --- | ------------------------------------------------------------------------------------------------------------- | ------------- | ------------------------------------------------------------------------------------------------------------------------- | ---------- | ------ |
+| S01 | `.dropdown` pasa a ser wrapper de posicionamiento (sin superficie propia) y declara los tokens del componente | AC1, AC2      | `src/css/dropdown.css`                                                                                                    | —          | HECHO  |
+| S02 | `.dropdown-trigger` + `.dropdown-trigger-active` con cascada de custom properties y `:focus-visible`          | AC2           | `src/css/dropdown.css`                                                                                                    | S01        | HECHO  |
+| S03 | `.dropdown-menu`: panel absoluto, `z-index`, `min-width`, elevación, radio y superficie                       | AC1, AC2      | `src/css/dropdown.css`                                                                                                    | S01        | HECHO  |
+| S04 | `.dropdown-menu-open` / `-closed` + `prefers-reduced-motion`                                                  | AC2, AC4      | `src/css/dropdown.css`                                                                                                    | S03        | HECHO  |
+| S05 | Las 8 variantes semánticas en los dos niveles (`.dropdown-*` y `.dropdown-menu-*`)                            | AC2, AC3      | `src/css/dropdown.css`                                                                                                    | S01        | HECHO  |
+| S06 | Variantes de tamaño en los dos niveles + tamaño de texto del item por token                                   | AC2           | `src/css/dropdown.css`                                                                                                    | S01        | HECHO  |
+| S07 | Variantes de estilo (`ghost`/`bordered`/`compact`) en los dos niveles, aplicadas al panel                     | AC2           | `src/css/dropdown.css`                                                                                                    | S03        | HECHO  |
+| S08 | `.dropdown-open` con significado real (contexto de apilamiento mientras está abierto)                         | AC2           | `src/css/dropdown.css`                                                                                                    | S01        | HECHO  |
+| S09 | `variants/dropdown.ts` alineado con el contrato real                                                          | AC2           | `src/variants/dropdown.ts`                                                                                                | S01–S08    | HECHO  |
+| S10 | Test de contrato: literales de `useDropdown.tsx` ⇄ `dropdown.css` ⇄ `variants/dropdown.ts`                    | AC2           | `src/__tests__/dropdown-contract.test.ts` (nuevo)                                                                         | S09        | HECHO  |
+| S11 | Fixture e2e `dropdown/`                                                                                       | AC1, AC3, AC4 | `e2e/fixtures/dropdown/*`                                                                                                 | S01–S08    | HECHO  |
+| S12 | Spec e2e sobre estilos computados en Chromium                                                                 | AC1, AC3, AC4 | `e2e/tests/dropdown.spec.ts`                                                                                              | S11        | HECHO  |
+| S13 | Adaptar el fixture `base-surfaces` a la nueva semántica de `.dropdown`                                        | AC1           | `e2e/fixtures/base-surfaces/index.html`, `e2e/tests/base-surfaces.spec.ts`                                                | S01        | HECHO  |
+| S14 | Stories: `AllVariants` con las 8, `AllSizes` con las 5, nueva `StyleVariants`                                 | AC5           | `Dropdown.stories.tsx`                                                                                                    | S05–S07    | HECHO  |
+| S15 | `AGENTS.md` al día (§4.8 y §9.7)                                                                              | —             | `AGENTS.md`                                                                                                               | S01–S13    | HECHO  |
+| S16 | Changeset con el impacto de versión                                                                           | —             | `.changeset/lote-6-*.md`                                                                                                  | S01–S15    | HECHO  |
+| S17 | **D-09** El rol semántico pasa a ser acento: panel neutro, color sólo en el item activo                       | AC3           | `src/css/dropdown.css`, `src/__tests__/dropdown-contract.test.ts`, `e2e/fixtures/dropdown/`, `e2e/tests/dropdown.spec.ts` | S01–S12    | HECHO  |
+| S18 | **D-08** El trigger reutiliza `.btn`                                                                          | AC2, AC3      | `useDropdown.tsx`, `src/css/dropdown.css`, `src/css/index.css`, test de contrato, fixture y spec e2e, `Dropdown.test.tsx` | S01–S12    | HECHO  |
+| S19 | Documentación de las dos decisiones (`AGENTS.md`, changeset, stories, spec)                                   | —             | `AGENTS.md`, `.changeset/`, `Dropdown.stories.tsx`, `specs/lote-6.md`                                                     | S17, S18   | HECHO  |
 
 ---
 
 ## 4. Tabla de TASKS
 
-| ID  | Slices        | Predecesora | Modo + justificación | Commit | Estado |
-| --- | ------------- | ----------- | -------------------- | ------ | ------ |
-| T1  | S01–S08       | —           | **SECUENCIAL** — es la base: un solo archivo (`dropdown.css`) y todo lo demás lo verifica. Partirlo por slice daría 8 commits sobre el mismo archivo sin ningún punto verificable intermedio | `e8aa686` | HECHO |
-| T2  | S09, S10      | T1          | **SECUENCIAL** — el test cruza los selectores que escribe T1; sin T1 fallaría por construcción | `ecd566b` | HECHO |
-| T3  | S11, S12, S13 | T1          | **PARALELO posible** con T2 y T4 — analizado: T2 toca `src/variants` y `src/__tests__`, T3 sólo `e2e/`, T4 sólo `packages/ui`; cero archivos en común y cero imports entre ellas. Ejecutadas en serie por un único agente (una task = un commit, y el coste de coordinar worktrees supera el de esperar ~20 s de suite) | `e89d0ba` | HECHO |
-| T4  | S14           | T1          | **PARALELO posible** con T2 y T3 (único archivo, en otro paquete) — misma justificación que T3 | `2f1ac9b` | HECHO |
-| T5  | S15, S16      | T1–T4       | **SECUENCIAL** — documenta y versiona el resultado de las cuatro | `594e0c1` | HECHO |
-| T6  | S17, S18      | T5          | **SECUENCIAL** — las dos decisiones de la revisión se cruzan en los mismos cuatro archivos (`dropdown.css`, test de contrato, fixture y spec e2e); separarlas daría dos commits que no compilan por sí solos | `4caeacd` | HECHO |
-| T7  | S19           | T6          | **SECUENCIAL** — documenta el resultado de T6 | `(este commit)` | HECHO |
+| ID  | Slices        | Predecesora | Modo + justificación                                                                                                                                                                                                                                                                                                    | Commit          | Estado |
+| --- | ------------- | ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- | ------ |
+| T1  | S01–S08       | —           | **SECUENCIAL** — es la base: un solo archivo (`dropdown.css`) y todo lo demás lo verifica. Partirlo por slice daría 8 commits sobre el mismo archivo sin ningún punto verificable intermedio                                                                                                                            | `e8aa686`       | HECHO  |
+| T2  | S09, S10      | T1          | **SECUENCIAL** — el test cruza los selectores que escribe T1; sin T1 fallaría por construcción                                                                                                                                                                                                                          | `ecd566b`       | HECHO  |
+| T3  | S11, S12, S13 | T1          | **PARALELO posible** con T2 y T4 — analizado: T2 toca `src/variants` y `src/__tests__`, T3 sólo `e2e/`, T4 sólo `packages/ui`; cero archivos en común y cero imports entre ellas. Ejecutadas en serie por un único agente (una task = un commit, y el coste de coordinar worktrees supera el de esperar ~20 s de suite) | `e89d0ba`       | HECHO  |
+| T4  | S14           | T1          | **PARALELO posible** con T2 y T3 (único archivo, en otro paquete) — misma justificación que T3                                                                                                                                                                                                                          | `2f1ac9b`       | HECHO  |
+| T5  | S15, S16      | T1–T4       | **SECUENCIAL** — documenta y versiona el resultado de las cuatro                                                                                                                                                                                                                                                        | `594e0c1`       | HECHO  |
+| T6  | S17, S18      | T5          | **SECUENCIAL** — las dos decisiones de la revisión se cruzan en los mismos cuatro archivos (`dropdown.css`, test de contrato, fixture y spec e2e); separarlas daría dos commits que no compilan por sí solos                                                                                                            | `4caeacd`       | HECHO  |
+| T7  | S19           | T6          | **SECUENCIAL** — documenta el resultado de T6                                                                                                                                                                                                                                                                           | `(este commit)` | HECHO  |
 
 ---
 
 ## 5. Checklist de criterios de aceptación
 
-| ID  | Criterio | Estado | Evidencia |
-| --- | -------- | ------ | --------- |
-| AC1 | Menú abierto: `position` = `absolute` y `box-shadow` ≠ `none` | ✅ **CUMPLIDO** | `e89d0ba` — `e2e/tests/dropdown.spec.ts`, bloque «AC-1: el panel abierto se posiciona y se eleva» (6 tests). Mide `position`, `box-shadow`, `z-index` resuelto, que el panel flote bajo el trigger (`getBoundingClientRect`) y que el wrapper no crezca. Fixture `e2e/fixtures/dropdown/`. Verificado en Chromium: 23/23 en verde |
-| AC2 | Ninguna clase emitida por los hooks carece de selector | ✅ **CUMPLIDO** | `ecd566b` — `src/__tests__/dropdown-contract.test.ts`. No usa lista escrita a mano: extrae los literales de `useDropdown.tsx` y expande las 6 plantillas `dropdown-${…}` con las uniones reales de `Dropdown.types.ts` (40 clases), y las cruza contra los selectores de `dropdown.css` **y** contra `variants/dropdown.ts`. Incluye la comprobación inversa (CSS que nadie declara) |
-| AC3 | Las 8 variantes semánticas aplican color distinto | ✅ **CUMPLIDO** | `e8aa686` (CSS) + `e89d0ba` (spec), **revisado en `4caeacd`** — tras D-09 el rol es acento: el bloque «AC-3» mide el **item activo** de cada rol (pinta su token leído del `:root`, los 8 distintos entre sí, texto con su `-content`) y el trigger de cada rol (`btn-{rol}`). Se añade el bloque «D-09», que comprueba lo contrario para el panel: los 8 paneles pintan `--color-base-100`, son iguales al panel sin variante, y el texto del item **pasa WCAG AA en las ocho** |
-| AC4 | Con `prefers-reduced-motion: reduce` la transición se anula | ✅ **CUMPLIDO** | `e89d0ba` — bloque «AC-4»: con `emulateMedia({ reducedMotion: "reduce" })`, `transition-duration` es `0s` en panel, trigger e item, y el panel sigue visible. Este criterio **cazó una regresión real**: el bloque estaba antes de las reglas del item y perdía por orden de aparición (ver §9, log) |
-| AC5 | Story `AllVariants` muestra las 8 | ✅ **CUMPLIDO** | `2f1ac9b` — `Dropdown.stories.tsx`: `AllVariants` itera `VARIANTS`, derivado de `DropdownVariant` (8). `AllSizes` pasa de 3 a 5 y se añade `StyleVariants` |
+| ID  | Criterio                                                      | Estado          | Evidencia                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| --- | ------------------------------------------------------------- | --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| AC1 | Menú abierto: `position` = `absolute` y `box-shadow` ≠ `none` | ✅ **CUMPLIDO** | `e89d0ba` — `e2e/tests/dropdown.spec.ts`, bloque «AC-1: el panel abierto se posiciona y se eleva» (6 tests). Mide `position`, `box-shadow`, `z-index` resuelto, que el panel flote bajo el trigger (`getBoundingClientRect`) y que el wrapper no crezca. Fixture `e2e/fixtures/dropdown/`. Verificado en Chromium: 23/23 en verde                                                                                                                                                |
+| AC2 | Ninguna clase emitida por los hooks carece de selector        | ✅ **CUMPLIDO** | `ecd566b` — `src/__tests__/dropdown-contract.test.ts`. No usa lista escrita a mano: extrae los literales de `useDropdown.tsx` y expande las 6 plantillas `dropdown-${…}` con las uniones reales de `Dropdown.types.ts` (40 clases), y las cruza contra los selectores de `dropdown.css` **y** contra `variants/dropdown.ts`. Incluye la comprobación inversa (CSS que nadie declara)                                                                                             |
+| AC3 | Las 8 variantes semánticas aplican color distinto             | ✅ **CUMPLIDO** | `e8aa686` (CSS) + `e89d0ba` (spec), **revisado en `4caeacd`** — tras D-09 el rol es acento: el bloque «AC-3» mide el **item activo** de cada rol (pinta su token leído del `:root`, los 8 distintos entre sí, texto con su `-content`) y el trigger de cada rol (`btn-{rol}`). Se añade el bloque «D-09», que comprueba lo contrario para el panel: los 8 paneles pintan `--color-base-100`, son iguales al panel sin variante, y el texto del item **pasa WCAG AA en las ocho** |
+| AC4 | Con `prefers-reduced-motion: reduce` la transición se anula   | ✅ **CUMPLIDO** | `e89d0ba` — bloque «AC-4»: con `emulateMedia({ reducedMotion: "reduce" })`, `transition-duration` es `0s` en panel, trigger e item, y el panel sigue visible. Este criterio **cazó una regresión real**: el bloque estaba antes de las reglas del item y perdía por orden de aparición (ver §9, log)                                                                                                                                                                             |
+| AC5 | Story `AllVariants` muestra las 8                             | ✅ **CUMPLIDO** | `2f1ac9b` — `Dropdown.stories.tsx`: `AllVariants` itera `VARIANTS`, derivado de `DropdownVariant` (8). `AllSizes` pasa de 3 a 5 y se añade `StyleVariants`                                                                                                                                                                                                                                                                                                                       |
 
 ### Fuera de los criterios del backlog, verificado igualmente
 
-| Comprobación | Evidencia |
-| --- | --- |
-| El wrapper `.dropdown` no pinta (cambio de semántica D-02) | `e89d0ba` — test «el wrapper .dropdown no pinta: solo posiciona»: `background-color` transparente, `box-shadow: none`, `position: relative` |
-| Menú cerrado oculto y sin eventos | `e89d0ba` — `visibility: hidden`, `opacity: 0`, `pointer-events: none` |
-| Variantes de estilo aplicadas al panel | `e89d0ba` — `ghost` sin superficie ni sombra, `bordered` con borde en el panel y no en el wrapper, `compact` con menos relleno |
-| Escala de tamaños del trigger igual a la de `.btn` | `e89d0ba` — 24/32/40/48/56 px |
-| `data-theme="dark"` cambia el panel | `e89d0ba` — 2 tests (superficie y rol primary) |
-| El trigger se pinta con `button.css` (D-08) | `4caeacd` — bloque «D-08» del spec e2e: altura 40px, relleno 16px y radio 6px vienen de `btn-md`, y `dropdown.css` sólo añade `justify-content: space-between` y el ancho del wrapper. Más el bloque «D-08» del test de contrato, que cruza las clases que el trigger emite contra `button.css` |
-| Suite completa en verde | **138** unitarios (122 en la línea base), **144** e2e (116 en la base), `pnpm lint` en **código 0** (en `develop` salía 1), `pnpm build` de los 6 paquetes |
+| Comprobación                                               | Evidencia                                                                                                                                                                                                                                                                                       |
+| ---------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| El wrapper `.dropdown` no pinta (cambio de semántica D-02) | `e89d0ba` — test «el wrapper .dropdown no pinta: solo posiciona»: `background-color` transparente, `box-shadow: none`, `position: relative`                                                                                                                                                     |
+| Menú cerrado oculto y sin eventos                          | `e89d0ba` — `visibility: hidden`, `opacity: 0`, `pointer-events: none`                                                                                                                                                                                                                          |
+| Variantes de estilo aplicadas al panel                     | `e89d0ba` — `ghost` sin superficie ni sombra, `bordered` con borde en el panel y no en el wrapper, `compact` con menos relleno                                                                                                                                                                  |
+| Escala de tamaños del trigger igual a la de `.btn`         | `e89d0ba` — 24/32/40/48/56 px                                                                                                                                                                                                                                                                   |
+| `data-theme="dark"` cambia el panel                        | `e89d0ba` — 2 tests (superficie y rol primary)                                                                                                                                                                                                                                                  |
+| El trigger se pinta con `button.css` (D-08)                | `4caeacd` — bloque «D-08» del spec e2e: altura 40px, relleno 16px y radio 6px vienen de `btn-md`, y `dropdown.css` sólo añade `justify-content: space-between` y el ancho del wrapper. Más el bloque «D-08» del test de contrato, que cruza las clases que el trigger emite contra `button.css` |
+| Suite completa en verde                                    | **138** unitarios (122 en la línea base), **144** e2e (116 en la base), `pnpm lint` en **código 0** (en `develop` salía 1), `pnpm build` de los 6 paquetes                                                                                                                                      |
 
 ---
 
@@ -179,7 +179,7 @@ Reglas de oro de `@docs/BUILD-BATCHES.md` que condicionan este lote:
 
 - **Contexto.** Mover la superficie de `.dropdown` a `.dropdown-menu` (D-02) retira fondo,
   relleno y sombra de un selector público. Para quien considere el CSS publicado como API,
-  eso es *breaking*.
+  eso es _breaking_.
 - **Opciones.** (a) `major` en `@ownui/tw-theme` (hoy 1.0.1 → 2.0.0). (b) `minor`, declarando
   el cambio observable de forma destacada en el changeset.
 - **Decisión.** (b) `minor` para `@ownui/tw-theme` y `patch` para `@ownui/dropdown`.
@@ -201,7 +201,7 @@ Reglas de oro de `@docs/BUILD-BATCHES.md` que condicionan este lote:
   panel. (b) Mover la medición al panel conservando los mismos `id`, para que los asserts del
   lote 4 no cambien. (c) Borrar esos tests.
 - **Decisión.** (b).
-- **Razón.** La *intención* del criterio del lote 4 era "una superficie resuelve
+- **Razón.** La _intención_ del criterio del lote 4 era "una superficie resuelve
   `--color-base-100` y sigue al tema", no "el selector se llama `.dropdown`". Con el panel
   dentro de un wrapper y los ids intactos, los cuatro asserts (fondo claro, fondo oscuro,
   item, contraste WCAG AA) siguen verificando lo mismo. Sólo cambia el HTML del fixture y dos
@@ -221,7 +221,7 @@ Reglas de oro de `@docs/BUILD-BATCHES.md` que condicionan este lote:
   que falla si se separan.
 - **Reversibilidad.** Total; queda anotado como gap **G-06** para el lote 7.
 
-### D-08 — El trigger reutiliza `.btn` *(decisión del usuario en la revisión)*
+### D-08 — El trigger reutiliza `.btn` _(decisión del usuario en la revisión)_
 
 - **Contexto.** Pregunta abierta 3 del PR #33: `.dropdown-trigger` reimplementaba superficie,
   tamaños y foco que `button.css` ya resuelve. Respuesta: **sí**, reutilizarlo.
@@ -243,7 +243,7 @@ Reglas de oro de `@docs/BUILD-BATCHES.md` que condicionan este lote:
 - **Reversibilidad.** Media: volver atrás es restaurar el bloque de trigger en `dropdown.css`
   y el `triggerClasses` anterior, los dos en el historial de este lote.
 
-### D-09 — El rol semántico es acento, no superficie *(decisión del usuario en la revisión)*
+### D-09 — El rol semántico es acento, no superficie _(decisión del usuario en la revisión)_
 
 - **Contexto.** Pregunta abierta 2 del PR #33: el panel se pintaba entero del color del rol.
   Respuesta: **panel neutro, con el rol sólo en el item activo.**
@@ -306,20 +306,20 @@ quien reproduzca la suite en otra máquina sepa a qué se debe.
 
 ### Gaps (fuera de alcance, para lotes posteriores)
 
-| ID | Hallazgo | Dónde corresponde |
-| --- | --- | --- |
-| G-01 | **La transición de apertura no se ve nunca en React.** `DropdownMenu` devuelve `null` cuando está cerrado, así que el panel se monta ya abierto y se desmonta al cerrar: ni la entrada ni la salida llegan a animarse. El CSS de `-closed` existe y está probado en el fixture, pero es inalcanzable desde el componente. El arreglo es mantener el menú montado (con `aria-hidden` y `pointer-events: none`, que ya están) o usar `@starting-style` | L7 (reescribe los hooks del Dropdown) |
-| G-02 | Contraste de los roles claros sobre el panel (ver O-01) | L22 — auditoría WCAG AA |
-| G-03 | Fuga de props al DOM: `DropdownContainer` sigue haciendo `{...restProps}` con `variant`, `size`, `styleVariant`, `open`… ⇒ avisos de React | L7 (§9.8) |
-| G-04 | Sin navegación por teclado, sin `Esc`, sin click-outside, sin `aria-controls` | L7 (§9.8) |
-| G-05 | El posicionamiento es sólo CSS: el panel siempre se abre hacia abajo y a la izquierda, sin detección de colisión con el viewport. Resolverlo bien pide estrategia JS (portal + floating), y es la misma que necesitarán Tooltip y Popover | L15, o L7 si se decide portalizar |
-| G-06 | `useDropdown.tsx` no lee `variants/dropdown.ts` (D-07), y `useDropdownItem` devuelve `className` dentro de `itemProps`, a diferencia de los demás hooks | L7 |
-| G-07 | Desajuste de build de Chromium entre el `playwright` del repo y el preinstalado en el entorno de sesión (ver §7) | — (entorno, no repo) |
-| G-08 | `pnpm lint` tenía **4 errores** en `develop`, todos en `Dropdown.stories.tsx` (`useState` dentro de `render`). Al tocar ese archivo en T4 se arreglaron, así que `pnpm lint` ya sale en verde. Quedan **228 avisos** repo-wide, ninguno de este lote | L9 o un lote de higiene |
-| G-09 | `AGENTS.md` no pasa `prettier --check` en `develop` (ya ocurría antes de este lote; `pnpm format` sólo cubre `src/**`) | L9 |
-| G-11 | **`button.css` no tiene bloque `prefers-reduced-motion`.** El Dropdown se lo presta a su trigger (el bloque de `dropdown.css` incluye `.dropdown-trigger`), pero un `.btn` suelto sigue animando con `reduce` | Un lote de higiene del Button |
-| G-12 | ✅ **Resuelto.** D-08 ata el Dropdown al contrato del Button, y el lote 5 se mergeó en `develop` mientras este lote estaba en revisión. Integrado y revalidado: conserva `theme` y `size`, el test de contrato pasa y la suite entera también. Queda como aviso para el futuro: cualquier cambio en esos dos mapas afecta al trigger del Dropdown | — |
-| G-10 | **El build copia `src/css` → `dist/css` entero**, sin filtrar. Cualquier archivo que caiga en `src/css/` acaba publicado: lo descubrí al meter ahí el test de contrato (resuelto moviéndolo, ver §9). Convendría que el script de copia filtrase por extensión, o un test que compruebe el contenido de `dist/css` | L9, o el lote que vuelva a tocar el empaquetado |
+| ID   | Hallazgo                                                                                                                                                                                                                                                                                                                                                                                                                                             | Dónde corresponde                               |
+| ---- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
+| G-01 | **La transición de apertura no se ve nunca en React.** `DropdownMenu` devuelve `null` cuando está cerrado, así que el panel se monta ya abierto y se desmonta al cerrar: ni la entrada ni la salida llegan a animarse. El CSS de `-closed` existe y está probado en el fixture, pero es inalcanzable desde el componente. El arreglo es mantener el menú montado (con `aria-hidden` y `pointer-events: none`, que ya están) o usar `@starting-style` | L7 (reescribe los hooks del Dropdown)           |
+| G-02 | Contraste de los roles claros sobre el panel (ver O-01)                                                                                                                                                                                                                                                                                                                                                                                              | L22 — auditoría WCAG AA                         |
+| G-03 | Fuga de props al DOM: `DropdownContainer` sigue haciendo `{...restProps}` con `variant`, `size`, `styleVariant`, `open`… ⇒ avisos de React                                                                                                                                                                                                                                                                                                           | L7 (§9.8)                                       |
+| G-04 | Sin navegación por teclado, sin `Esc`, sin click-outside, sin `aria-controls`                                                                                                                                                                                                                                                                                                                                                                        | L7 (§9.8)                                       |
+| G-05 | El posicionamiento es sólo CSS: el panel siempre se abre hacia abajo y a la izquierda, sin detección de colisión con el viewport. Resolverlo bien pide estrategia JS (portal + floating), y es la misma que necesitarán Tooltip y Popover                                                                                                                                                                                                            | L15, o L7 si se decide portalizar               |
+| G-06 | `useDropdown.tsx` no lee `variants/dropdown.ts` (D-07), y `useDropdownItem` devuelve `className` dentro de `itemProps`, a diferencia de los demás hooks                                                                                                                                                                                                                                                                                              | L7                                              |
+| G-07 | Desajuste de build de Chromium entre el `playwright` del repo y el preinstalado en el entorno de sesión (ver §7)                                                                                                                                                                                                                                                                                                                                     | — (entorno, no repo)                            |
+| G-08 | `pnpm lint` tenía **4 errores** en `develop`, todos en `Dropdown.stories.tsx` (`useState` dentro de `render`). Al tocar ese archivo en T4 se arreglaron, así que `pnpm lint` ya sale en verde. Quedan **228 avisos** repo-wide, ninguno de este lote                                                                                                                                                                                                 | L9 o un lote de higiene                         |
+| G-09 | `AGENTS.md` no pasa `prettier --check` en `develop` (ya ocurría antes de este lote; `pnpm format` sólo cubre `src/**`)                                                                                                                                                                                                                                                                                                                               | L9                                              |
+| G-11 | **`button.css` no tiene bloque `prefers-reduced-motion`.** El Dropdown se lo presta a su trigger (el bloque de `dropdown.css` incluye `.dropdown-trigger`), pero un `.btn` suelto sigue animando con `reduce`                                                                                                                                                                                                                                        | Un lote de higiene del Button                   |
+| G-12 | ✅ **Resuelto.** D-08 ata el Dropdown al contrato del Button, y el lote 5 se mergeó en `develop` mientras este lote estaba en revisión. Integrado y revalidado: conserva `theme` y `size`, el test de contrato pasa y la suite entera también. Queda como aviso para el futuro: cualquier cambio en esos dos mapas afecta al trigger del Dropdown                                                                                                    | —                                               |
+| G-10 | **El build copia `src/css` → `dist/css` entero**, sin filtrar. Cualquier archivo que caiga en `src/css/` acaba publicado: lo descubrí al meter ahí el test de contrato (resuelto moviéndolo, ver §9). Convendría que el script de copia filtrase por extensión, o un test que compruebe el contenido de `dist/css`                                                                                                                                   | L9, o el lote que vuelva a tocar el empaquetado |
 
 ### Preguntas abiertas (no bloquean; decididas con criterio y reversibles)
 
@@ -403,12 +403,12 @@ Texto original de las preguntas:
   lote estaba en revisión**, que es exactamente el riesgo anotado en G-12. Integrado en la rama
   con `git merge origin/develop`: **un conflicto, en `AGENTS.md`**, en dos pasajes donde los dos
   lotes describían el mismo contrato:
-    · §4.7 — el lote 5 escribió que «`dropdown` queda fuera del test a propósito: hoy promete
-      clases que su CSS no define, y repararlo es el lote 6». Resuelto combinando: ahora se
-      documentan **los dos** tests de contrato y por qué el Dropdown necesita uno aparte
-      (plantillas en vez de mapa, y contrato cruzado con `button.css`).
-    · §4.8 — la tabla de clases: se queda la fila de `dropdown.css` de este lote (540 ln, tras
-      el recorte de D-08) y la de `loader.css` del lote 5 (119 ln, con `.loader-current`).
+  · §4.7 — el lote 5 escribió que «`dropdown` queda fuera del test a propósito: hoy promete
+  clases que su CSS no define, y repararlo es el lote 6». Resuelto combinando: ahora se
+  documentan **los dos** tests de contrato y por qué el Dropdown necesita uno aparte
+  (plantillas en vez de mapa, y contrato cruzado con `button.css`).
+  · §4.8 — la tabla de clases: se queda la fila de `dropdown.css` de este lote (540 ln, tras
+  el recorte de D-08) y la de `loader.css` del lote 5 (119 ln, con `.loader-current`).
   Actualizado también el comentario de `variants/__tests__/contract.test.ts` (del lote 5), que
   seguía diciendo que el Dropdown está fuera porque §9.7 estaba sin arreglar.
   Revalidación completa sobre el merge: **211** unitarios, **147** e2e, lint en código 0,

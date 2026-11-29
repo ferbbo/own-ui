@@ -2,13 +2,13 @@
 
 ## 1. Meta
 
-| Campo           | Valor                                                                        |
-| --------------- | ---------------------------------------------------------------------------- |
+| Campo           | Valor                                                                            |
+| --------------- | -------------------------------------------------------------------------------- |
 | Lote            | **L4** — Escala de superficies `base-100/200/300` (`@docs/BUILD-BATCHES.md` §L4) |
-| Rama base       | `develop` (en `11bf5a8`; integrado después con `f3526d3`, que trae el lote 3) |
-| Rama de trabajo | `claude/lote-4`                                                              |
-| Estado general  | **COMPLETO** — 5 tasks, 0 bloqueadas, 5/5 criterios cumplidos                |
-| Fecha           | 2026-11-20                                                                   |
+| Rama base       | `develop` (en `11bf5a8`; integrado después con `f3526d3`, que trae el lote 3)    |
+| Rama de trabajo | `claude/lote-4`                                                                  |
+| Estado general  | **COMPLETO** — 5 tasks, 0 bloqueadas, 5/5 criterios cumplidos                    |
+| Fecha           | 2026-11-20                                                                       |
 
 > **Nota sobre el número de lote.** El prompt programado llegó por **cuarta** vez con el
 > marcador `{{N}}` sin sustituir. Se resuelve a **N = 4**. Registrado como **D-01**.
@@ -47,44 +47,44 @@ Reglas de oro de `@docs/BUILD-BATCHES.md` que condicionan este lote en particula
 
 ### Criterios de aceptación del lote (del backlog)
 
-| ID  | Criterio                                                                                           |
-| --- | -------------------------------------------------------------------------------------------------- |
+| ID  | Criterio                                                                                                           |
+| --- | ------------------------------------------------------------------------------------------------------------------ |
 | AC1 | `grep -rn "color-base-" packages/tw-theme/src/css/` — todo token referenciado existe en `light.ts` **y** `dark.ts` |
-| AC2 | Fixture e2e: `.bg-base-100` resuelve a blanco en light y a oscuro con `data-theme="dark"`           |
-| AC3 | Un `.dropdown` renderizado tiene `background-color` ≠ `rgba(0,0,0,0)`                              |
-| AC4 | Un `.btn` sin variante es legible en ambos temas (fondo claro + texto oscuro en light)             |
-| AC5 | Documentada la escala en `AGENTS.md` §4.2                                                          |
+| AC2 | Fixture e2e: `.bg-base-100` resuelve a blanco en light y a oscuro con `data-theme="dark"`                          |
+| AC3 | Un `.dropdown` renderizado tiene `background-color` ≠ `rgba(0,0,0,0)`                                              |
+| AC4 | Un `.btn` sin variante es legible en ambos temas (fondo claro + texto oscuro en light)                             |
+| AC5 | Documentada la escala en `AGENTS.md` §4.2                                                                          |
 
 ---
 
 ## 3. Tabla de SLICES
 
-| ID  | Descripción                                                                                   | Criterios | Archivos afectados                                   | Depende de | Estado |
-| --- | --------------------------------------------------------------------------------------------- | --------- | ---------------------------------------------------- | ---------- | ------ |
-| S01 | `--color-base-100/200/300/-content` en el tema light, con los valores de la ficha             | AC1, AC2, AC4 | `src/themes/light.ts`                            | —          | HECHO |
-| S02 | Los mismos cuatro tokens en el tema dark                                                      | AC1, AC2, AC4 | `src/themes/dark.ts`                             | —          | HECHO |
-| S03 | `rootColors.ts` retirado (ya no queda color invariante) y `themes/index.ts` simplificado       | AC1       | `src/themes/rootColors.ts` (borrado), `src/themes/index.ts` | S01, S02 | HECHO |
-| S04 | Los comentarios de `button.css` dejan de afirmar que los `--color-base-*` viven en `rootColors.ts` | —     | `src/css/button.css`                                 | S03        | HECHO |
-| S05 | Tipo `SurfaceColorName` / `SurfaceColorToken` en `types.ts`                                   | AC1       | `src/types.ts`                                       | —          | HECHO |
-| S06 | `surfaceColorNames` + utilidades de superficie (`bg`/`text`/`border`/`divide`, sin `-content`/`-focus`) | AC2 | `src/utilities/colors.ts`                      | S05        | HECHO |
-| S07 | Test unitario de las utilidades de superficie (y de que **no** emiten `-content`/`-focus`)    | AC2       | `src/utilities/__tests__/colors.test.ts` (nuevo)     | S06        | HECHO |
-| S08 | Test unitario de contrato: todo `--color-base-*` referenciado en `src/css/` existe en light y dark, y el par superficie/`-content` pasa WCAG AA | AC1, AC4 | `src/__tests__/surfaces.test.ts` (nuevo) | S03 | HECHO |
-| S09 | Fixture e2e `base-surfaces/` (superficies, `.dropdown`, `.btn` sin variante, light y dark)    | AC2, AC3, AC4 | `e2e/fixtures/base-surfaces/*`                   | S03, S06   | HECHO |
-| S10 | Spec e2e que mide los estilos computados del fixture en Chromium                              | AC2, AC3, AC4 | `e2e/tests/base-surfaces.spec.ts`                | S09        | HECHO |
-| S11 | `AGENTS.md` §4.2 reescrita + §4.3/§4.4/§4.5 y §9.6 al día                                     | AC5       | `AGENTS.md`                                          | S03, S06   | HECHO |
-| S12 | Changeset con el impacto de versión y el cambio observable                                    | —         | `.changeset/lote-4-*.md`                             | S01–S11    | HECHO |
+| ID  | Descripción                                                                                                                                     | Criterios     | Archivos afectados                                          | Depende de | Estado |
+| --- | ----------------------------------------------------------------------------------------------------------------------------------------------- | ------------- | ----------------------------------------------------------- | ---------- | ------ |
+| S01 | `--color-base-100/200/300/-content` en el tema light, con los valores de la ficha                                                               | AC1, AC2, AC4 | `src/themes/light.ts`                                       | —          | HECHO  |
+| S02 | Los mismos cuatro tokens en el tema dark                                                                                                        | AC1, AC2, AC4 | `src/themes/dark.ts`                                        | —          | HECHO  |
+| S03 | `rootColors.ts` retirado (ya no queda color invariante) y `themes/index.ts` simplificado                                                        | AC1           | `src/themes/rootColors.ts` (borrado), `src/themes/index.ts` | S01, S02   | HECHO  |
+| S04 | Los comentarios de `button.css` dejan de afirmar que los `--color-base-*` viven en `rootColors.ts`                                              | —             | `src/css/button.css`                                        | S03        | HECHO  |
+| S05 | Tipo `SurfaceColorName` / `SurfaceColorToken` en `types.ts`                                                                                     | AC1           | `src/types.ts`                                              | —          | HECHO  |
+| S06 | `surfaceColorNames` + utilidades de superficie (`bg`/`text`/`border`/`divide`, sin `-content`/`-focus`)                                         | AC2           | `src/utilities/colors.ts`                                   | S05        | HECHO  |
+| S07 | Test unitario de las utilidades de superficie (y de que **no** emiten `-content`/`-focus`)                                                      | AC2           | `src/utilities/__tests__/colors.test.ts` (nuevo)            | S06        | HECHO  |
+| S08 | Test unitario de contrato: todo `--color-base-*` referenciado en `src/css/` existe en light y dark, y el par superficie/`-content` pasa WCAG AA | AC1, AC4      | `src/__tests__/surfaces.test.ts` (nuevo)                    | S03        | HECHO  |
+| S09 | Fixture e2e `base-surfaces/` (superficies, `.dropdown`, `.btn` sin variante, light y dark)                                                      | AC2, AC3, AC4 | `e2e/fixtures/base-surfaces/*`                              | S03, S06   | HECHO  |
+| S10 | Spec e2e que mide los estilos computados del fixture en Chromium                                                                                | AC2, AC3, AC4 | `e2e/tests/base-surfaces.spec.ts`                           | S09        | HECHO  |
+| S11 | `AGENTS.md` §4.2 reescrita + §4.3/§4.4/§4.5 y §9.6 al día                                                                                       | AC5           | `AGENTS.md`                                                 | S03, S06   | HECHO  |
+| S12 | Changeset con el impacto de versión y el cambio observable                                                                                      | —             | `.changeset/lote-4-*.md`                                    | S01–S11    | HECHO  |
 
 ---
 
 ## 4. Tabla de TASKS
 
-| ID  | Slices           | Predecesora | Modo + justificación                                                                                                                                                   | Commit | Estado |
-| --- | ---------------- | ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------ | ------ |
-| T1  | S01, S02, S03, S04 | —         | **SECUENCIAL** (es la base del lote). Los cuatro slices comparten el contrato de tokens y `themes/index.ts`: separarlos dejaría commits intermedios con el token definido en dos sitios a la vez. | `3e29c85` | HECHO |
-| T2  | S05, S06         | T1          | **SECUENCIAL.** No comparte archivos con T1, pero sí dependencia semántica: una utilidad `.bg-base-100` que apunte a un token aún inexistente es exactamente el bug que el lote arregla. Ante dependencia o duda, secuencial. | `8ffd63e` | HECHO |
-| T3  | S07, S08         | T1, T2      | **SECUENCIAL.** Los tests leen el resultado de T1 y T2; no tiene sentido escribirlos contra un estado que todavía no existe.                                            | `8481876` | HECHO |
-| T4  | S09, S10         | T1, T2      | **SECUENCIAL por decisión** (ver **D-08**). Es la única task del lote que **podría** ir en PARALELO con T3: no comparte ningún archivo con ella y ambas dependen sólo de T1+T2. | `fffd088` | HECHO |
-| T5  | S11, S12         | T1–T4       | **SECUENCIAL.** La documentación y el changeset describen el resultado verificado, así que van al final por definición.                                                  | `d404f79` | HECHO |
+| ID  | Slices             | Predecesora | Modo + justificación                                                                                                                                                                                                          | Commit    | Estado |
+| --- | ------------------ | ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- | ------ |
+| T1  | S01, S02, S03, S04 | —           | **SECUENCIAL** (es la base del lote). Los cuatro slices comparten el contrato de tokens y `themes/index.ts`: separarlos dejaría commits intermedios con el token definido en dos sitios a la vez.                             | `3e29c85` | HECHO  |
+| T2  | S05, S06           | T1          | **SECUENCIAL.** No comparte archivos con T1, pero sí dependencia semántica: una utilidad `.bg-base-100` que apunte a un token aún inexistente es exactamente el bug que el lote arregla. Ante dependencia o duda, secuencial. | `8ffd63e` | HECHO  |
+| T3  | S07, S08           | T1, T2      | **SECUENCIAL.** Los tests leen el resultado de T1 y T2; no tiene sentido escribirlos contra un estado que todavía no existe.                                                                                                  | `8481876` | HECHO  |
+| T4  | S09, S10           | T1, T2      | **SECUENCIAL por decisión** (ver **D-08**). Es la única task del lote que **podría** ir en PARALELO con T3: no comparte ningún archivo con ella y ambas dependen sólo de T1+T2.                                               | `fffd088` | HECHO  |
+| T5  | S11, S12           | T1–T4       | **SECUENCIAL.** La documentación y el changeset describen el resultado verificado, así que van al final por definición.                                                                                                       | `d404f79` | HECHO  |
 
 ### Mapa de dependencias
 
@@ -111,25 +111,25 @@ tokens que crea T1; T3 y T4 afirman sobre lo que producen T1 y T2; T5 documenta 
 
 Todos verificados contra evidencia real (ejecución, no lectura de archivos).
 
-| ID  | Estado | Evidencia |
-| --- | ------ | --------- |
+| ID  | Estado          | Evidencia                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| --- | --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | AC1 | ✅ **CUMPLIDO** | `grep -rhoE "\-\-color-base-[a-z0-9]+" packages/tw-theme/src/css/` devuelve `base-100`, `base-200`, `base-content`; los tres (y además `base-300`) están en `light.ts` y `dark.ts`. Fijado como gate automático en `src/__tests__/surfaces.test.ts`, que **extrae** las referencias del CSS en vez de comparar contra una lista a mano. Commits `3e29c85` + `8481876`. **Verificado por mutación:** sustituyendo `--color-base-100` por `--color-base-999` en `dropdown.css`, la suite falla nombrando el archivo (`--color-base-999 (usado en [ 'dropdown.css' ])`). |
-| AC2 | ✅ **CUMPLIDO** | Fixture `e2e/fixtures/base-surfaces/` + `e2e/tests/base-surfaces.spec.ts`. `.bg-base-100` computa `rgb(255, 255, 255)` en light y `rgb(29, 35, 42)` bajo `data-theme="dark"`; se comprueban igual `200`, `300`, `text-base-content`, `border-base-300` y `divide-base-300`. Commits `8ffd63e` (utilidades) + `fffd088` (fixture). CSS compilado comprobado: `grep "--color-base-" e2e/dist/base-surfaces/output.css` lista los 4 tokens por duplicado, un juego por tema. |
-| AC3 | ✅ **CUMPLIDO** | `base-surfaces.spec.ts` › AC-3: el `#dropdown` computa `background-color: rgb(255, 255, 255)` (antes `rgba(0, 0, 0, 0)`), y `rgb(29, 35, 42)` en dark. Incluye el `.dropdown-item` y su contraste. Commits `3e29c85` + `fffd088`. |
-| AC4 | ✅ **CUMPLIDO** | Doble evidencia. (1) e2e: un `.btn` **sin variante** computa `rgb(242, 242, 242)` de fondo y `rgb(31, 41, 55)` de texto en light (fondo claro + texto oscuro, el criterio literal), y lo inverso en dark; más una aserción explícita de que ya no es `rgb(0, 0, 0)`. (2) unitario: contraste WCAG 2.1 AA ≥ 4.5:1 de las 3 superficies contra `base-content` en los dos temas. Commits `8481876` + `fffd088`. |
-| AC5 | ✅ **CUMPLIDO** | `AGENTS.md` §4.2 reescrita como «Escala de superficies — `src/themes/light.ts` y `dark.ts`» con la tabla de los 4 tokens × 2 temas, los 3 consumidores, la explicación del fallo (IACVT) y la consecuencia de `themes: false`. Al día también §3, §4.4, §4.5 (120 → 136 utilidades), §9.6 (deuda cerrada), §10 y §11.3. Commit `d404f79`. |
+| AC2 | ✅ **CUMPLIDO** | Fixture `e2e/fixtures/base-surfaces/` + `e2e/tests/base-surfaces.spec.ts`. `.bg-base-100` computa `rgb(255, 255, 255)` en light y `rgb(29, 35, 42)` bajo `data-theme="dark"`; se comprueban igual `200`, `300`, `text-base-content`, `border-base-300` y `divide-base-300`. Commits `8ffd63e` (utilidades) + `fffd088` (fixture). CSS compilado comprobado: `grep "--color-base-" e2e/dist/base-surfaces/output.css` lista los 4 tokens por duplicado, un juego por tema.                                                                                             |
+| AC3 | ✅ **CUMPLIDO** | `base-surfaces.spec.ts` › AC-3: el `#dropdown` computa `background-color: rgb(255, 255, 255)` (antes `rgba(0, 0, 0, 0)`), y `rgb(29, 35, 42)` en dark. Incluye el `.dropdown-item` y su contraste. Commits `3e29c85` + `fffd088`.                                                                                                                                                                                                                                                                                                                                     |
+| AC4 | ✅ **CUMPLIDO** | Doble evidencia. (1) e2e: un `.btn` **sin variante** computa `rgb(242, 242, 242)` de fondo y `rgb(31, 41, 55)` de texto en light (fondo claro + texto oscuro, el criterio literal), y lo inverso en dark; más una aserción explícita de que ya no es `rgb(0, 0, 0)`. (2) unitario: contraste WCAG 2.1 AA ≥ 4.5:1 de las 3 superficies contra `base-content` en los dos temas. Commits `8481876` + `fffd088`.                                                                                                                                                          |
+| AC5 | ✅ **CUMPLIDO** | `AGENTS.md` §4.2 reescrita como «Escala de superficies — `src/themes/light.ts` y `dark.ts`» con la tabla de los 4 tokens × 2 temas, los 3 consumidores, la explicación del fallo (IACVT) y la consecuencia de `themes: false`. Al día también §3, §4.4, §4.5 (120 → 136 utilidades), §9.6 (deuda cerrada), §10 y §11.3. Commit `d404f79`.                                                                                                                                                                                                                             |
 
 ### Verificación final de la rama (tras rebase sobre `develop`)
 
-| Verificación | Partida (`develop` = `11bf5a8`) | Final (`d404f79`) | Veredicto |
-| --- | --- | --- | --- |
-| `pnpm test` | 8 suites / 89 tests ✅ | **10 suites / 122 tests ✅** | +2 suites, +33 tests |
-| `pnpm test:tw-theme` | 35 tests | **68 tests** | +33 |
-| `npx tsc --noEmit` (tw-theme) | limpio | **limpio** | ✅ |
-| `pnpm build` | ok | **ok** (1 task, tsup + DTS) | ✅ |
-| `pnpm e2e` (Chromium) | 98 passed ✅ | **116 passed ✅** | +18 |
-| `pnpm lint` | ❌ 288 problemas (5 errores, 283 warnings) | ❌ **288 problemas (5 errores, 283 warnings)** | **idéntico: el lote no añade ni uno** (B-02) |
-| `eslint` sobre los 11 archivos del lote | — | **exit 0, limpio** | ✅ |
+| Verificación                            | Partida (`develop` = `11bf5a8`)            | Final (`d404f79`)                              | Veredicto                                    |
+| --------------------------------------- | ------------------------------------------ | ---------------------------------------------- | -------------------------------------------- |
+| `pnpm test`                             | 8 suites / 89 tests ✅                     | **10 suites / 122 tests ✅**                   | +2 suites, +33 tests                         |
+| `pnpm test:tw-theme`                    | 35 tests                                   | **68 tests**                                   | +33                                          |
+| `npx tsc --noEmit` (tw-theme)           | limpio                                     | **limpio**                                     | ✅                                           |
+| `pnpm build`                            | ok                                         | **ok** (1 task, tsup + DTS)                    | ✅                                           |
+| `pnpm e2e` (Chromium)                   | 98 passed ✅                               | **116 passed ✅**                              | +18                                          |
+| `pnpm lint`                             | ❌ 288 problemas (5 errores, 283 warnings) | ❌ **288 problemas (5 errores, 283 warnings)** | **idéntico: el lote no añade ni uno** (B-02) |
+| `eslint` sobre los 11 archivos del lote | —                                          | **exit 0, limpio**                             | ✅                                           |
 
 > El único criterio que no pasa a nivel repo es `pnpm lint`, y falla **exactamente igual que
 > antes del lote**: los 5 errores son de `jest.setup.js` y de stories de componentes, archivos
@@ -153,8 +153,8 @@ no reescribir la historia de una rama ya publicada— en el commit de merge `6ae
 
 - **Sin conflictos.** `AGENTS.md` se auto-fusionó, como predecía la comprobación previa.
 - **Pero el merge limpio dejó el documento contradiciéndose**, que es lo que un `merge-tree`
-  no puede ver: el lote 4 había documentado el bug de CI (*«`ci.yml` se dispara sólo en PRs
-  hacia `main`», «las PRs de lote no ejecutan CI»*) y el *«queda pendiente la parte de CI»* de
+  no puede ver: el lote 4 había documentado el bug de CI (_«`ci.yml` se dispara sólo en PRs
+  hacia `main`», «las PRs de lote no ejecutan CI»_) y el _«queda pendiente la parte de CI»_ de
   §9.2, y el lote 3 **ya los había arreglado**. Se reconcilian los dos bloques y se actualizan
   las cifras de la suite (§6.1 y §9.2: 8 suites/89 tests → **10/122**; e2e ~88 → **116**).
 - **Las cifras de lint cambian a mejor**: el baseline de `develop` pasó de 5 errores a **4**,
@@ -167,13 +167,13 @@ no reescribir la historia de una rama ya publicada— en el commit de merge `6ae
 
 **Suite completa sobre el merge** (`6ae2b79`), en limpio:
 
-| | Resultado |
-|---|---|
-| `pnpm build` | **6/6 paquetes** |
-| `pnpm test` | **10 suites / 122 tests** |
-| `pnpm e2e` (Chromium) | **116 passed** |
-| `pnpm lint` | 4 errores / 283 warnings — baseline de `develop`, sin aportar ninguno |
-| **CI en el PR #31** | **verde**, los 12 pasos ejecutados (run 44732736065) |
+|                       | Resultado                                                             |
+| --------------------- | --------------------------------------------------------------------- |
+| `pnpm build`          | **6/6 paquetes**                                                      |
+| `pnpm test`           | **10 suites / 122 tests**                                             |
+| `pnpm e2e` (Chromium) | **116 passed**                                                        |
+| `pnpm lint`           | 4 errores / 283 warnings — baseline de `develop`, sin aportar ninguno |
+| **CI en el PR #31**   | **verde**, los 12 pasos ejecutados (run 44732736065)                  |
 
 ---
 
@@ -338,8 +338,8 @@ no reescribir la historia de una rama ya publicada— en el commit de merge `6ae
   (3) Búsqueda de la herramienta `add_repo` que sugiere el error → **no está disponible en
   esta sesión**; es una acción del entorno, no del agente.
 - **Causa.** Configuración del entorno cloud: el repositorio no está en el conjunto de
-  *sources* autorizadas de la sesión. No es algo que el agente pueda cambiar.
-- **Qué hace falta (acción del dueño).** Añadir `ferbbo/own-ui` a los *sources* del entorno de
+  _sources_ autorizadas de la sesión. No es algo que el agente pueda cambiar.
+- **Qué hace falta (acción del dueño).** Añadir `ferbbo/own-ui` a los _sources_ del entorno de
   Claude Code (con acceso de escritura) y volver a lanzar el lote; o aplicar el parche a mano.
 - **Entrega alternativa.** La rama `claude/lote-4` queda commiteada en local y se entrega como
   **parche `git format-patch`** aplicable con `git am`.
@@ -382,7 +382,7 @@ no reescribir la historia de una rama ya publicada— en el commit de merge `6ae
 
 ### Gaps (fuera de alcance, para el backlog)
 
-- **G-01.** *(actualizado tras el merge del lote 3)* `pnpm lint` falla en `develop` con
+- **G-01.** _(actualizado tras el merge del lote 3)_ `pnpm lint` falla en `develop` con
   **4 errores** y 283 warnings de formato. El lote 3 arregló el quinto (`jest.setup.js`) y
   **metió `lint` en CI**, pero con `continue-on-error`: los 4 que quedan son el
   `rules-of-hooks` de `Dropdown.stories.tsx`, alcance del lote 6. Al cerrarlos hay que quitar
@@ -399,8 +399,8 @@ no reescribir la historia de una rama ya publicada— en el commit de merge `6ae
 - **G-03.** `src/plugin.ts` tiene una **clave duplicada** en el objeto `baseStyles`:
   ```ts
   let baseStyles = {
-    [root]: { "color-scheme": colorScheme },   // ← se pierde
-    [root]: { ...builtInThemes.root },         // ← sobrescribe la anterior
+    [root]: { "color-scheme": colorScheme }, // ← se pierde
+    [root]: { ...builtInThemes.root }, // ← sobrescribe la anterior
   };
   ```
   La segunda sobrescribe la primera, así que **`color-scheme` nunca se emite** y la opción
@@ -459,19 +459,19 @@ cd packages/tw-theme && pnpm e2e   # 116 tests en Chromium
 
 ## 10. Log cronológico
 
-| Momento | Hecho |
-| ------- | ----- |
-| 1 | Entorno: repo clonado por HTTPS anónimo. `git push` y API REST → **403** (B-01). Buscada la herramienta `add_repo`: no existe en esta sesión. |
-| 2 | `{{N}}` sin sustituir por 4ª vez → resuelto a N=4 (D-01). `CLAUDE.md` ya existe en `develop` y apunta a `AGENTS.md`: no hace falta crearlo. |
-| 3 | Rama `claude/lote-4` creada desde `origin/develop` (`11bf5a8`) (D-02). |
-| 4 | Estado de partida medido: test 89/89 ✅, tsc ✅, e2e 98/98 ✅, lint ❌ preexistente (B-02). |
-| 5 | Playwright: build 1200 ausente en el contenedor → symlink al 1243 (D-10). |
-| 6 | Fase 0 cerrada: 12 slices, 5 tasks, dependencias mapeadas. |
-| 7 | **T1** (`3e29c85`): escala a `light.ts`/`dark.ts`, `rootColors.ts` borrado, `themes/index.ts` simplificado, comentarios al día. tsc ✅, 89 tests ✅, AC1 por grep ✅. |
-| 8 | **T2** (`8ffd63e`): `surfaceColorNames` + `generateSurfaceUtilities()`, 16 clases. Comprobado en caliente que emite `.bg-base-100` → `var(--color-base-100)`. |
-| 9 | **T3** (`8481876`): 33 tests unitarios. Primer intento falló: `import.meta` no funciona en el proyecto `tw-theme` de Jest (declara preset ESM pero ts-jest emite CJS) → la ruta del CSS se resuelve desde `process.cwd()` con dos candidatas. Validado por mutación. |
-| 10 | **T4** (`fffd088`): fixture `base-surfaces/` + 18 tests e2e. Primer intento falló 1 test: asumí que `getPropertyValue("--tw-divide-color")` devolvía el texto `var(...)`; al no estar registrada con `@property`, devuelve el token ya sustituido. Corregido comparando contra el token. |
-| 11 | **T5** (`d404f79`): `AGENTS.md` §4.2 reescrita, §4.5 a 136 utilidades, §9.6 cerrada, §3/§4.4/§10/§11.3 al día, y changeset `minor`. |
-| 12 | Fase final: rebase sobre `develop` (sin cambios, 0 conflictos) y `merge-tree` contra `claude/lote-3` (0 conflictos). Suite completa: 122 unit ✅, tsc ✅, build ✅, 116 e2e ✅, lint idéntico al de partida. |
-| 13 | Mensaje de `8481876` enmendado: decía «20 tests nuevos» cuando son 33 (20 + 13). La rama no estaba publicada, así que se corrigió con `rebase --onto` en vez de dejar un dato falso en el historial. |
-| 14 | `git push` reintentado: **403** (B-01). Sin push no hay PR. El lote se empaqueta con `git format-patch` y se entrega como adjunto. |
+| Momento | Hecho                                                                                                                                                                                                                                                                                    |
+| ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1       | Entorno: repo clonado por HTTPS anónimo. `git push` y API REST → **403** (B-01). Buscada la herramienta `add_repo`: no existe en esta sesión.                                                                                                                                            |
+| 2       | `{{N}}` sin sustituir por 4ª vez → resuelto a N=4 (D-01). `CLAUDE.md` ya existe en `develop` y apunta a `AGENTS.md`: no hace falta crearlo.                                                                                                                                              |
+| 3       | Rama `claude/lote-4` creada desde `origin/develop` (`11bf5a8`) (D-02).                                                                                                                                                                                                                   |
+| 4       | Estado de partida medido: test 89/89 ✅, tsc ✅, e2e 98/98 ✅, lint ❌ preexistente (B-02).                                                                                                                                                                                              |
+| 5       | Playwright: build 1200 ausente en el contenedor → symlink al 1243 (D-10).                                                                                                                                                                                                                |
+| 6       | Fase 0 cerrada: 12 slices, 5 tasks, dependencias mapeadas.                                                                                                                                                                                                                               |
+| 7       | **T1** (`3e29c85`): escala a `light.ts`/`dark.ts`, `rootColors.ts` borrado, `themes/index.ts` simplificado, comentarios al día. tsc ✅, 89 tests ✅, AC1 por grep ✅.                                                                                                                    |
+| 8       | **T2** (`8ffd63e`): `surfaceColorNames` + `generateSurfaceUtilities()`, 16 clases. Comprobado en caliente que emite `.bg-base-100` → `var(--color-base-100)`.                                                                                                                            |
+| 9       | **T3** (`8481876`): 33 tests unitarios. Primer intento falló: `import.meta` no funciona en el proyecto `tw-theme` de Jest (declara preset ESM pero ts-jest emite CJS) → la ruta del CSS se resuelve desde `process.cwd()` con dos candidatas. Validado por mutación.                     |
+| 10      | **T4** (`fffd088`): fixture `base-surfaces/` + 18 tests e2e. Primer intento falló 1 test: asumí que `getPropertyValue("--tw-divide-color")` devolvía el texto `var(...)`; al no estar registrada con `@property`, devuelve el token ya sustituido. Corregido comparando contra el token. |
+| 11      | **T5** (`d404f79`): `AGENTS.md` §4.2 reescrita, §4.5 a 136 utilidades, §9.6 cerrada, §3/§4.4/§10/§11.3 al día, y changeset `minor`.                                                                                                                                                      |
+| 12      | Fase final: rebase sobre `develop` (sin cambios, 0 conflictos) y `merge-tree` contra `claude/lote-3` (0 conflictos). Suite completa: 122 unit ✅, tsc ✅, build ✅, 116 e2e ✅, lint idéntico al de partida.                                                                             |
+| 13      | Mensaje de `8481876` enmendado: decía «20 tests nuevos» cuando son 33 (20 + 13). La rama no estaba publicada, así que se corrigió con `rebase --onto` en vez de dejar un dato falso en el historial.                                                                                     |
+| 14      | `git push` reintentado: **403** (B-01). Sin push no hay PR. El lote se empaqueta con `git format-patch` y se entrega como adjunto.                                                                                                                                                       |

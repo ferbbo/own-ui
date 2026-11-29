@@ -38,6 +38,7 @@ To enable automated publishing to npm, you need to configure an NPM access token
 ### 2. Package Access Configuration
 
 All publishable packages are configured with:
+
 ```json
 {
   "publishConfig": {
@@ -129,14 +130,14 @@ pnpm release
 
 The following packages are automatically published when they have changes:
 
-| Package | Description | npm |
-|---------|-------------|-----|
-| `@ownui/tw-theme` | Tailwind CSS theme plugin | [![npm](https://img.shields.io/npm/v/@ownui/tw-theme.svg)](https://www.npmjs.com/package/@ownui/tw-theme) |
-| `@ownui/ui` | Main UI component package | [![npm](https://img.shields.io/npm/v/@ownui/ui.svg)](https://www.npmjs.com/package/@ownui/ui) |
-| `@ownui/button` | Button component | [![npm](https://img.shields.io/npm/v/@ownui/button.svg)](https://www.npmjs.com/package/@ownui/button) |
-| `@ownui/dropdown` | Dropdown component | [![npm](https://img.shields.io/npm/v/@ownui/dropdown.svg)](https://www.npmjs.com/package/@ownui/dropdown) |
-| `@ownui/loader` | Loader component | [![npm](https://img.shields.io/npm/v/@ownui/loader.svg)](https://www.npmjs.com/package/@ownui/loader) |
-| `@ownui/dom-utils` | DOM utility functions | [![npm](https://img.shields.io/npm/v/@ownui/dom-utils.svg)](https://www.npmjs.com/package/@ownui/dom-utils) |
+| Package            | Description               | npm                                                                                                         |
+| ------------------ | ------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `@ownui/tw-theme`  | Tailwind CSS theme plugin | [![npm](https://img.shields.io/npm/v/@ownui/tw-theme.svg)](https://www.npmjs.com/package/@ownui/tw-theme)   |
+| `@ownui/ui`        | Main UI component package | [![npm](https://img.shields.io/npm/v/@ownui/ui.svg)](https://www.npmjs.com/package/@ownui/ui)               |
+| `@ownui/button`    | Button component          | [![npm](https://img.shields.io/npm/v/@ownui/button.svg)](https://www.npmjs.com/package/@ownui/button)       |
+| `@ownui/dropdown`  | Dropdown component        | [![npm](https://img.shields.io/npm/v/@ownui/dropdown.svg)](https://www.npmjs.com/package/@ownui/dropdown)   |
+| `@ownui/loader`    | Loader component          | [![npm](https://img.shields.io/npm/v/@ownui/loader.svg)](https://www.npmjs.com/package/@ownui/loader)       |
+| `@ownui/dom-utils` | DOM utility functions     | [![npm](https://img.shields.io/npm/v/@ownui/dom-utils.svg)](https://www.npmjs.com/package/@ownui/dom-utils) |
 
 ## Changeset Configuration
 
@@ -157,6 +158,7 @@ The following packages are automatically published when they have changes:
 ```
 
 Key settings:
+
 - **commit**: Automatically commits version updates
 - **access**: All packages are public
 - **baseBranch**: Releases are based on `main`
@@ -172,6 +174,7 @@ strict-peer-dependencies=false
 ```
 
 The `NPM_TOKEN` environment variable is:
+
 - Set in the GitHub workflow from the `NPM_TOKEN` secret
 - Used by pnpm to authenticate with npm registry
 - Required for publishing packages
@@ -183,6 +186,7 @@ The `NPM_TOKEN` environment variable is:
 **Problem**: `npm ERR! code ENEEDAUTH` or `401 Unauthorized`
 
 **Solution**:
+
 1. Verify `NPM_TOKEN` secret exists in GitHub repository settings
 2. Check that the token hasn't expired on npmjs.com
 3. Ensure the token has "Automation" permissions
@@ -193,6 +197,7 @@ The `NPM_TOKEN` environment variable is:
 **Problem**: Workflow runs but no packages are published
 
 **Solution**:
+
 1. Ensure changesets were created for the changes: `pnpm changeset status`
 2. Check that the "Version Packages" PR was merged (not just closed)
 3. Verify packages have `publishConfig.access: "public"` in their `package.json`
@@ -203,6 +208,7 @@ The `NPM_TOKEN` environment variable is:
 **Problem**: Changes merged but no "Version Packages" PR appears
 
 **Solution**:
+
 1. Verify changesets exist in `.changeset/` directory
 2. Check that commits include `.changeset/*.md` files
 3. Ensure the workflow has permissions to create PRs

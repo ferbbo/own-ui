@@ -2,13 +2,13 @@
 
 ## 1. Meta
 
-| Campo           | Valor                                                                        |
-| --------------- | ---------------------------------------------------------------------------- |
-| Lote            | **L7** — Dropdown: accesibilidad e higiene de props (`@docs/BUILD-BATCHES.md` §L7) |
-| Rama base       | `develop` (en `368b3fe`, "Merge pull request #33 from ferbbo/claude/lote-6") |
-| Rama de trabajo | `claude/lote-7`                                                              |
+| Campo           | Valor                                                                                                             |
+| --------------- | ----------------------------------------------------------------------------------------------------------------- |
+| Lote            | **L7** — Dropdown: accesibilidad e higiene de props (`@docs/BUILD-BATCHES.md` §L7)                                |
+| Rama base       | `develop` (en `368b3fe`, "Merge pull request #33 from ferbbo/claude/lote-6")                                      |
+| Rama de trabajo | `claude/lote-7`                                                                                                   |
 | Estado general  | **COMPLETO** — 3 tasks, 0 bloqueadas, 6/6 criterios cumplidos. Incluye las decisiones de la revisión (D-05, D-06) |
-| Fecha           | 2026-11-21                                                                   |
+| Fecha           | 2026-11-21                                                                                                        |
 
 > Parte del `develop` que ya tiene los lotes 0–6. El lote 6 dejó el CSS del menú y del
 > trigger; este cierra el comportamiento, que es la mitad que falta: hoy el Dropdown emite
@@ -36,43 +36,43 @@ Reglas de `AGENTS.md` que condicionan este lote:
 
 ### Criterios de aceptación del lote (del backlog)
 
-| ID  | Criterio                                                                                   |
-| --- | ------------------------------------------------------------------------------------------ |
-| AC1 | `render` del Dropdown no emite warnings de React (test que falla si `console.error` recibe algo) |
-| AC2 | El HTML del contenedor no contiene atributos `variant`, `size`, `defaultOpen`, etc.        |
+| ID  | Criterio                                                                                                                      |
+| --- | ----------------------------------------------------------------------------------------------------------------------------- |
+| AC1 | `render` del Dropdown no emite warnings de React (test que falla si `console.error` recibe algo)                              |
+| AC2 | El HTML del contenedor no contiene atributos `variant`, `size`, `defaultOpen`, etc.                                           |
 | AC3 | Tests de teclado: flechas mueven foco, `Esc` cierra y el foco vuelve al trigger, `Enter` selecciona, los `disabled` se saltan |
-| AC4 | Test de click-outside                                                                      |
-| AC5 | `aria-controls` del trigger = `id` del menú                                                |
-| AC6 | Listener removido al desmontar (test con spy en `removeEventListener`)                     |
+| AC4 | Test de click-outside                                                                                                         |
+| AC5 | `aria-controls` del trigger = `id` del menú                                                                                   |
+| AC6 | Listener removido al desmontar (test con spy en `removeEventListener`)                                                        |
 
 ---
 
 ## 3. Tabla de SLICES
 
-| ID  | Descripción | Criterios | Archivos | Depende de | Estado |
-| --- | ----------- | --------- | -------- | ---------- | ------ |
-| S01 | `DropdownRoot` separa `contextProps` de `domProps` explícitamente; el `<div>` recibe sólo atributos DOM válidos | AC1, AC2 | `Dropdown.tsx`, `Dropdown.types.ts` | — | HECHO |
-| S02 | `useId` en el provider → `menuId` / `triggerId` en contexto; `aria-controls` + `id` en el trigger, `id` + `aria-labelledby` en el menú | AC5 | `DropdownContext.tsx`, `useDropdown.tsx`, `Dropdown.types.ts` | S01 | HECHO |
-| S03 | `useDropdownItem` devuelve `itemClasses` aparte, como el resto de hooks | — | `useDropdown.tsx`, `Dropdown.tsx` | — | HECHO |
-| S04 | Navegación por teclado en el menú: `ArrowDown`/`ArrowUp` (saltando deshabilitados), `Home`/`End`, `Esc` (cierra + devuelve foco), `Tab` (cierra) | AC3 | `useDropdown.tsx` | S02 | HECHO |
-| S05 | `Enter`/`Space` seleccionan en el item; `ArrowDown`/`ArrowUp` en el trigger abren y enfocan | AC3 | `useDropdown.tsx` | S04 | HECHO |
-| S06 | Foco inicial al abrir (item activo si hay, primero si no) y retorno al trigger al cerrar con `Esc` o selección | AC3 | `useDropdown.tsx` | S04 | HECHO |
-| S07 | Click-outside: listener de `pointerdown` en `document` sólo mientras está abierto, con limpieza | AC4, AC6 | `useDropdown.tsx` | S01 | HECHO |
-| S08 | Tests de higiene: sin warnings de React y sin props de configuración en el DOM | AC1, AC2 | `__test__/Dropdown.test.tsx` | S01 | HECHO |
-| S09 | Tests de teclado, foco y click-outside, incluida la limpieza del listener | AC3, AC4, AC6 | `__test__/Dropdown.test.tsx` | S04–S07 | HECHO |
-| S10 | `AGENTS.md` (§5.3, §9.8), changeset y spec | — | `AGENTS.md`, `.changeset/`, `specs/lote-7.md` | S01–S09 | HECHO |
-| S11 | **D-06** El panel deja de desmontarse al cerrarse: queda montado con `aria-hidden` + `inert`, para que la transición se vea | — | `Dropdown.tsx`, `useDropdown.tsx`, `__test__/Dropdown.test.tsx`, `e2e/fixtures/dropdown/`, `e2e/tests/dropdown.spec.ts` | S01–S09 | HECHO |
-| S12 | **D-05** El impacto de versión baja a `minor` y se corrige el gap G-01, que era falso | — | `.changeset/`, `AGENTS.md`, `useDropdown.tsx`, `specs/lote-7.md` | S11 | HECHO |
+| ID  | Descripción                                                                                                                                      | Criterios     | Archivos                                                                                                                | Depende de | Estado |
+| --- | ------------------------------------------------------------------------------------------------------------------------------------------------ | ------------- | ----------------------------------------------------------------------------------------------------------------------- | ---------- | ------ |
+| S01 | `DropdownRoot` separa `contextProps` de `domProps` explícitamente; el `<div>` recibe sólo atributos DOM válidos                                  | AC1, AC2      | `Dropdown.tsx`, `Dropdown.types.ts`                                                                                     | —          | HECHO  |
+| S02 | `useId` en el provider → `menuId` / `triggerId` en contexto; `aria-controls` + `id` en el trigger, `id` + `aria-labelledby` en el menú           | AC5           | `DropdownContext.tsx`, `useDropdown.tsx`, `Dropdown.types.ts`                                                           | S01        | HECHO  |
+| S03 | `useDropdownItem` devuelve `itemClasses` aparte, como el resto de hooks                                                                          | —             | `useDropdown.tsx`, `Dropdown.tsx`                                                                                       | —          | HECHO  |
+| S04 | Navegación por teclado en el menú: `ArrowDown`/`ArrowUp` (saltando deshabilitados), `Home`/`End`, `Esc` (cierra + devuelve foco), `Tab` (cierra) | AC3           | `useDropdown.tsx`                                                                                                       | S02        | HECHO  |
+| S05 | `Enter`/`Space` seleccionan en el item; `ArrowDown`/`ArrowUp` en el trigger abren y enfocan                                                      | AC3           | `useDropdown.tsx`                                                                                                       | S04        | HECHO  |
+| S06 | Foco inicial al abrir (item activo si hay, primero si no) y retorno al trigger al cerrar con `Esc` o selección                                   | AC3           | `useDropdown.tsx`                                                                                                       | S04        | HECHO  |
+| S07 | Click-outside: listener de `pointerdown` en `document` sólo mientras está abierto, con limpieza                                                  | AC4, AC6      | `useDropdown.tsx`                                                                                                       | S01        | HECHO  |
+| S08 | Tests de higiene: sin warnings de React y sin props de configuración en el DOM                                                                   | AC1, AC2      | `__test__/Dropdown.test.tsx`                                                                                            | S01        | HECHO  |
+| S09 | Tests de teclado, foco y click-outside, incluida la limpieza del listener                                                                        | AC3, AC4, AC6 | `__test__/Dropdown.test.tsx`                                                                                            | S04–S07    | HECHO  |
+| S10 | `AGENTS.md` (§5.3, §9.8), changeset y spec                                                                                                       | —             | `AGENTS.md`, `.changeset/`, `specs/lote-7.md`                                                                           | S01–S09    | HECHO  |
+| S11 | **D-06** El panel deja de desmontarse al cerrarse: queda montado con `aria-hidden` + `inert`, para que la transición se vea                      | —             | `Dropdown.tsx`, `useDropdown.tsx`, `__test__/Dropdown.test.tsx`, `e2e/fixtures/dropdown/`, `e2e/tests/dropdown.spec.ts` | S01–S09    | HECHO  |
+| S12 | **D-05** El impacto de versión baja a `minor` y se corrige el gap G-01, que era falso                                                            | —             | `.changeset/`, `AGENTS.md`, `useDropdown.tsx`, `specs/lote-7.md`                                                        | S11        | HECHO  |
 
 ---
 
 ## 4. Tabla de TASKS
 
-| ID  | Slices | Predecesora | Modo + justificación | Commit | Estado |
-| --- | ------ | ----------- | -------------------- | ------ | ------ |
-| T1  | S01–S09 | — | **SECUENCIAL** | `2eb5410` | HECHO |
-| T2  | S10 | T1 | **SECUENCIAL** — documenta el resultado | `026dddb` | HECHO |
-| T3  | S11, S12 | T2 | **SECUENCIAL** — decisiones de la revisión; tocan los mismos archivos que T1 | `(este commit)` | HECHO |
+| ID  | Slices   | Predecesora | Modo + justificación                                                         | Commit          | Estado |
+| --- | -------- | ----------- | ---------------------------------------------------------------------------- | --------------- | ------ |
+| T1  | S01–S09  | —           | **SECUENCIAL**                                                               | `2eb5410`       | HECHO  |
+| T2  | S10      | T1          | **SECUENCIAL** — documenta el resultado                                      | `026dddb`       | HECHO  |
+| T3  | S11, S12 | T2          | **SECUENCIAL** — decisiones de la revisión; tocan los mismos archivos que T1 | `(este commit)` | HECHO  |
 
 **Desviación del plan, registrada (D-02).** El plan abría con tres tasks: props+ids, teclado y
 documentación. Las dos primeras se fusionaron en T1 al ejecutarlas: el teclado necesita los
@@ -96,14 +96,14 @@ lote es todo comportamiento en un único paquete.
 Todas las evidencias son del commit `2eb5410`, en
 `packages/ui/src/Dropdown/__test__/Dropdown.test.tsx`.
 
-| ID  | Criterio | Estado | Evidencia |
-| --- | -------- | ------ | --------- |
-| AC1 | Sin warnings de React al renderizar | ✅ **CUMPLIDO** | Test «AC1: renderizar no emite ningún warning de React»: espía `console.error` y falla si recibe **cualquier** llamada, con el dropdown renderizado con las seis props de configuración a la vez. Es más estricto que mirar atributos: React avisa por consola también de props desconocidas en los hijos |
-| AC2 | El HTML del contenedor no lleva props de configuración | ✅ **CUMPLIDO** | Test «no filtra props de configuración al DOM»: comprueba los seis atributos y, además, que las props que **sí** son del DOM siguen llegando (la clase se compone, no se pisa). Era el `test.failing` que dejó el lote 2 como marcador: al cerrarse la fuga empezó a pasar y Jest lo reportó, que es exactamente para lo que estaba puesto |
+| ID  | Criterio                                                       | Estado          | Evidencia                                                                                                                                                                                                                                                                                                                                                  |
+| --- | -------------------------------------------------------------- | --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| AC1 | Sin warnings de React al renderizar                            | ✅ **CUMPLIDO** | Test «AC1: renderizar no emite ningún warning de React»: espía `console.error` y falla si recibe **cualquier** llamada, con el dropdown renderizado con las seis props de configuración a la vez. Es más estricto que mirar atributos: React avisa por consola también de props desconocidas en los hijos                                                  |
+| AC2 | El HTML del contenedor no lleva props de configuración         | ✅ **CUMPLIDO** | Test «no filtra props de configuración al DOM»: comprueba los seis atributos y, además, que las props que **sí** son del DOM siguen llegando (la clase se compone, no se pisa). Era el `test.failing` que dejó el lote 2 como marcador: al cerrarse la fuga empezó a pasar y Jest lo reportó, que es exactamente para lo que estaba puesto                 |
 | AC3 | Teclado: flechas, `Esc` + foco, `Enter`, saltar deshabilitados | ✅ **CUMPLIDO** | 12 tests en el bloque «AC3: teclado»: foco inicial (primero y item seleccionado), `ArrowDown` saltando un deshabilitado, `ArrowUp`, vuelta circular en los dos sentidos, `Home`/`End`, `Enter`, `Space`, item deshabilitado que no selecciona, `Esc` con retorno de foco, `Tab` sin retorno, `ArrowDown` en el trigger, y `tabIndex=-1` en todos los items |
-| AC4 | Click fuera | ✅ **CUMPLIDO** | Tests «un click fuera cierra el menú», «un click fuera NO devuelve el foco al trigger» y «un click dentro del menú no lo cierra» |
-| AC5 | `aria-controls` del trigger = `id` del menú | ✅ **CUMPLIDO** | Tests «AC5: aria-controls del trigger es el id del menú» (comprueba también el `aria-labelledby` recíproco) y «dos dropdowns en la misma página no comparten ids» |
-| AC6 | Listener retirado al desmontar | ✅ **CUMPLIDO** | Test «AC6: el listener se quita al desmontar», con espías en `addEventListener` y `removeEventListener`: verifica que el handler retirado **es el mismo** que se registró, no sólo que hubo una llamada. Más «el listener no se registra mientras está cerrado» |
+| AC4 | Click fuera                                                    | ✅ **CUMPLIDO** | Tests «un click fuera cierra el menú», «un click fuera NO devuelve el foco al trigger» y «un click dentro del menú no lo cierra»                                                                                                                                                                                                                           |
+| AC5 | `aria-controls` del trigger = `id` del menú                    | ✅ **CUMPLIDO** | Tests «AC5: aria-controls del trigger es el id del menú» (comprueba también el `aria-labelledby` recíproco) y «dos dropdowns en la misma página no comparten ids»                                                                                                                                                                                          |
+| AC6 | Listener retirado al desmontar                                 | ✅ **CUMPLIDO** | Test «AC6: el listener se quita al desmontar», con espías en `addEventListener` y `removeEventListener`: verifica que el handler retirado **es el mismo** que se registró, no sólo que hubo una llamada. Más «el listener no se registra mientras está cerrado»                                                                                            |
 
 ### Verificación de que los tests prueban algo
 
@@ -115,13 +115,13 @@ test no mira».
 
 ### Suite completa
 
-| | Antes del lote | Ahora |
-|---|---|---|
-| Unitarios | 211 | **232** |
-| E2E (Chromium) | 147 | 147 (sin cambios: este lote no toca CSS) |
-| `pnpm lint` | código 0 | código 0 |
-| `tsc --noEmit` del paquete | 0 errores | 0 errores |
-| `pnpm build` | 6/6 | 6/6 |
+|                            | Antes del lote | Ahora                                    |
+| -------------------------- | -------------- | ---------------------------------------- |
+| Unitarios                  | 211            | **232**                                  |
+| E2E (Chromium)             | 147            | 147 (sin cambios: este lote no toca CSS) |
+| `pnpm lint`                | código 0       | código 0                                 |
+| `tsc --noEmit` del paquete | 0 errores      | 0 errores                                |
+| `pnpm build`               | 6/6            | 6/6                                      |
 
 ---
 
@@ -167,7 +167,7 @@ relación coste/beneficio, porque la alternativa dejaba un commit que no compila
 ### D-03 — ⚠️ REVERTIDA en la revisión: el menú sigue desmontándose al cerrar
 
 > El mantenedor pidió arreglarlo. Ver **D-06**. El texto original se conserva porque el
-> razonamiento sigue siendo válido en una parte: el cambio *es* observable y necesitaba
+> razonamiento sigue siendo válido en una parte: el cambio _es_ observable y necesitaba
 > decisión — lo que cambia es quién la toma.
 
 #### Texto original
@@ -178,7 +178,7 @@ relación coste/beneficio, porque la alternativa dejaba un commit que no compila
   cerrado, así que el panel se monta ya abierto y la transición de apertura que tiene el CSS no
   se ve nunca. Aquel gap apuntaba a este lote.
 - **Opciones.** (a) Mantener el menú montado con `hidden`/`aria-hidden` y `pointer-events:
-  none`, que haría visible la transición. (b) Dejarlo como está.
+none`, que haría visible la transición. (b) Dejarlo como está.
 - **Decisión.** (b), y el gap se queda abierto con el motivo.
 - **Razón.** No es un detalle de implementación, es **comportamiento observable y ya testeado**:
   hay un test del lote 2 que afirma que los items **no están en el documento** con el menú
@@ -191,7 +191,7 @@ relación coste/beneficio, porque la alternativa dejaba un commit que no compila
 ### D-04 — ⚠️ CORREGIDA: el `Button` no tenía el bug
 
 > **Me equivoqué, y la corrección importa porque esto quedó escrito en `AGENTS.md`.** Afirmé
-> que `Button.tsx` monta la ref *forwarded* y que el bug «sigue abierto ahí». Es falso: el
+> que `Button.tsx` monta la ref _forwarded_ y que el bug «sigue abierto ahí». Es falso: el
 > **lote 5 ya lo arregló** — `useButton` devuelve `domRef: innerRef`, `Button.tsx` monta
 > `ref={domRef}` y hay un comentario en el hook explicando exactamente este fallo. Lo afirmé
 > por el patrón que describe `AGENTS.md` §5.2 sin abrir el archivo.
@@ -209,7 +209,7 @@ relación coste/beneficio, porque la alternativa dejaba un commit que no compila
 ### D-04 (original) — El arreglo de refs se limita al Dropdown
 
 - **Contexto.** `useDOMRef` devuelve una `innerRef` que los componentes **no montan**: montan la
-  ref *forwarded*. El resultado es que `innerRef.current` es siempre `null`, React Aria trabaja
+  ref _forwarded_. El resultado es que `innerRef.current` es siempre `null`, React Aria trabaja
   sin nodo y la ref del consumidor resuelve a `null`. Está igual en `Button.tsx`.
 - **Decisión.** Arreglarlo en el Dropdown (el retorno de foco lo necesita) y **no** tocar el
   Button, dejándolo como gap **G-01** con el arreglo ya identificado.
@@ -218,7 +218,7 @@ relación coste/beneficio, porque la alternativa dejaba un commit que no compila
   (ref del consumidor, `onPress` de React Aria) que son un lote de Button, no de Dropdown.
 - **Reversibilidad.** Trivial, es una línea por componente.
 
-### D-05 — El impacto de versión baja a `minor` *(decisión del mantenedor)*
+### D-05 — El impacto de versión baja a `minor` _(decisión del mantenedor)_
 
 - **Contexto.** Pregunta abierta 1: puse `major` porque `useDropdownItem` cambia su API
   (exportada en `index.ts`) y los items pasan a `tabIndex={-1}`. Respuesta: **sí**, los hooks
@@ -234,7 +234,7 @@ relación coste/beneficio, porque la alternativa dejaba un commit que no compila
   ni un lector de pantalla ni las consultas por rol lo ven.
 - **Reversibilidad.** Una línea del changeset.
 
-### D-06 — El panel cerrado se queda montado *(decisión del mantenedor)*
+### D-06 — El panel cerrado se queda montado _(decisión del mantenedor)_
 
 - **Contexto.** Era el gap G-01 del lote 6 y la D-03 de este lote, que había decidido dejarlo
   para más adelante. El mantenedor pidió arreglarlo.
@@ -275,15 +275,15 @@ relación coste/beneficio, porque la alternativa dejaba un commit que no compila
 
 ### Gaps (fuera de alcance)
 
-| ID | Hallazgo | Dónde corresponde |
-| --- | --- | --- |
-| ~~G-01~~ | ❌ **Retirado: era falso.** Afirmé que `Button` tenía el bug de refs sin abrir el archivo; el lote 5 ya lo había arreglado. Ver D-04 | — |
-| ~~G-02~~ | ✅ **Resuelto en la revisión.** El menú ya no se desmonta, así que la transición se ve. Ver D-06 | — |
-| G-07 | `AGENTS.md` §9.10 dice que `@ownui/dom-utils` «no tiene tests». **Tiene 6** desde el lote 5. Hay más entradas de §9.10 que pueden estar igual de desactualizadas: la lista merece una pasada completa contra el código, no parches sueltos | L9 (verdad en la documentación) |
-| G-03 | **`@ownui/dropdown` no declara las dependencias que importa**: `useDropdown.tsx` importa `@react-aria/button` y `@react-aria/utils`, que están en el `package.json` **raíz**, no en el del paquete. Funciona en el monorepo por el hoisting de pnpm y es frágil al publicar. Es el §9.10 de `AGENTS.md`, y este lote añade un import más (`mergeRefs`) a la cuenta | L9 o un lote de empaquetado |
-| G-04 | **Sin typeahead.** El patrón de menú de la APG incluye saltar al item que empieza por la letra pulsada. No está en los criterios del lote y es acumulativo (hace falta un buffer con temporizador) | L16 (Select) |
-| G-05 | **El menú no se reposiciona** si no cabe en el viewport (viene del lote 6, G-05): sigue abriéndose siempre hacia abajo | L15 / L16 |
-| G-06 | `@react-aria/menu` como motor, cuando el componente se rehaga con API de colección (D-01) | L16 |
+| ID       | Hallazgo                                                                                                                                                                                                                                                                                                                                                           | Dónde corresponde               |
+| -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------- |
+| ~~G-01~~ | ❌ **Retirado: era falso.** Afirmé que `Button` tenía el bug de refs sin abrir el archivo; el lote 5 ya lo había arreglado. Ver D-04                                                                                                                                                                                                                               | —                               |
+| ~~G-02~~ | ✅ **Resuelto en la revisión.** El menú ya no se desmonta, así que la transición se ve. Ver D-06                                                                                                                                                                                                                                                                   | —                               |
+| G-07     | `AGENTS.md` §9.10 dice que `@ownui/dom-utils` «no tiene tests». **Tiene 6** desde el lote 5. Hay más entradas de §9.10 que pueden estar igual de desactualizadas: la lista merece una pasada completa contra el código, no parches sueltos                                                                                                                         | L9 (verdad en la documentación) |
+| G-03     | **`@ownui/dropdown` no declara las dependencias que importa**: `useDropdown.tsx` importa `@react-aria/button` y `@react-aria/utils`, que están en el `package.json` **raíz**, no en el del paquete. Funciona en el monorepo por el hoisting de pnpm y es frágil al publicar. Es el §9.10 de `AGENTS.md`, y este lote añade un import más (`mergeRefs`) a la cuenta | L9 o un lote de empaquetado     |
+| G-04     | **Sin typeahead.** El patrón de menú de la APG incluye saltar al item que empieza por la letra pulsada. No está en los criterios del lote y es acumulativo (hace falta un buffer con temporizador)                                                                                                                                                                 | L16 (Select)                    |
+| G-05     | **El menú no se reposiciona** si no cabe en el viewport (viene del lote 6, G-05): sigue abriéndose siempre hacia abajo                                                                                                                                                                                                                                             | L15 / L16                       |
+| G-06     | `@react-aria/menu` como motor, cuando el componente se rehaga con API de colección (D-01)                                                                                                                                                                                                                                                                          | L16                             |
 
 ### Preguntas abiertas
 
@@ -319,28 +319,28 @@ Texto original de las preguntas:
   `tabIndex`, y **nada** de teclado, foco ni `aria-controls`.
 - **2026-11-21 ~22:00** — **T1** (`2eb5410`): higiene de props, ids, refs, teclado, foco y
   click-outside, con 21 tests. Dos hallazgos durante la ejecución:
-    · El lote 2 había dejado un `test.failing` como marcador de la fuga de props. Al cerrarla,
-      Jest lo reportó («Failing test passed even though it was supposed to fail»), que es
-      exactamente el aviso que ese marcador existía para dar. Promovido a test normal y
-      ampliado.
-    · `useDOMRef` no estaba montado por ningún componente del repo (montan la ref *forwarded*),
-      así que el nodo del trigger no existía — y sin nodo no hay retorno de foco. Arreglado en
-      el Dropdown; en `Button` queda como G-01 (D-04).
+  · El lote 2 había dejado un `test.failing` como marcador de la fuga de props. Al cerrarla,
+  Jest lo reportó («Failing test passed even though it was supposed to fail»), que es
+  exactamente el aviso que ese marcador existía para dar. Promovido a test normal y
+  ampliado.
+  · `useDOMRef` no estaba montado por ningún componente del repo (montan la ref _forwarded_),
+  así que el nodo del trigger no existía — y sin nodo no hay retorno de foco. Arreglado en
+  el Dropdown; en `Button` queda como G-01 (D-04).
   Los 21 tests pasaron a la primera, así que se verificaron por mutación antes de commitear.
 - **2026-11-21 ~22:10** — **T2**: `AGENTS.md` (§5.3 con el árbol, la tabla de teclas y las tres
   decisiones de implementación; §9.8 marcada como resuelta), changeset `major` y esta spec.
 - **2026-11-21 ~22:30** — **Revisión del mantenedor.** Tres respuestas: `minor` (D-05), `Tab`
   se queda como está, y «arréglalo» a lo que había dejado fuera. Implementado como **T3**:
-    · **D-06** — el panel se queda montado con `aria-hidden` + `inert`. Falló, como estaba
-      previsto, el único test que afirmaba que los items **no** están en el documento con el
-      menú cerrado (lo escribió el lote 2): actualizado al contrato nuevo — lo que se comprueba
-      es que no está *expuesto*, y para eso `queryByRole` ya respeta `aria-hidden` igual que un
-      lector de pantalla. Los 21 tests del lote pasaron sin tocar nada por ese mismo motivo.
-      4 tests unitarios nuevos y 3 e2e, estos últimos midiendo la interpolación real en
-      Chromium.
-    · **D-04** — al ir a arreglar el bug de refs del `Button` resultó que **no existe**: el
-      lote 5 ya lo había corregido. Mi gap G-01 era falso y estaba escrito en `AGENTS.md`;
-      corregido ahí, en el comentario del hook y en la spec. De paso salió que §9.10 también
-      miente sobre los tests de `dom-utils` (G-07).
+  · **D-06** — el panel se queda montado con `aria-hidden` + `inert`. Falló, como estaba
+  previsto, el único test que afirmaba que los items **no** están en el documento con el
+  menú cerrado (lo escribió el lote 2): actualizado al contrato nuevo — lo que se comprueba
+  es que no está _expuesto_, y para eso `queryByRole` ya respeta `aria-hidden` igual que un
+  lector de pantalla. Los 21 tests del lote pasaron sin tocar nada por ese mismo motivo.
+  4 tests unitarios nuevos y 3 e2e, estos últimos midiendo la interpolación real en
+  Chromium.
+  · **D-04** — al ir a arreglar el bug de refs del `Button` resultó que **no existe**: el
+  lote 5 ya lo había corregido. Mi gap G-01 era falso y estaba escrito en `AGENTS.md`;
+  corregido ahí, en el comentario del hook y en la spec. De paso salió que §9.10 también
+  miente sobre los tests de `dom-utils` (G-07).
   Suite tras los cambios: **236** unitarios (211 en la base), **150** e2e (147), lint en código
   0, build 6/6.

@@ -3,14 +3,7 @@ import { InputHTMLAttributes, ReactNode } from "react";
 
 /** Roles semanticos. Cada valor tiene entrada en `theme` de `variants/switch.ts`. */
 export type SwitchTheme =
-  | "primary"
-  | "secondary"
-  | "accent"
-  | "neutral"
-  | "info"
-  | "success"
-  | "warning"
-  | "error";
+  "primary" | "secondary" | "accent" | "neutral" | "info" | "success" | "warning" | "error";
 
 /** Tamanos del control. */
 export type SwitchSize = "xs" | "sm" | "md" | "lg" | "xl";

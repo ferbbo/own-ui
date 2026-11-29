@@ -62,16 +62,17 @@ The package provides multiple entry points for different use cases:
 
 ```typescript
 // Main plugin with components and utilities
-import tailwindPlugin from '@ownui/tw-theme';
+import tailwindPlugin from "@ownui/tw-theme";
 
 // Individual theme plugin for custom themes
-import themePlugin from '@ownui/tw-theme/theme';
+import themePlugin from "@ownui/tw-theme/theme";
 
 // Component variants for programmatic usage
-import { button, dropdown, loader } from '@ownui/tw-theme/variants';
+import { button, dropdown, loader } from "@ownui/tw-theme/variants";
 ```
 
 **Available Exports:**
+
 - `@ownui/tw-theme` - Main plugin (includes all features)
 - `@ownui/tw-theme/theme` - Individual theme plugin
 - `@ownui/tw-theme/variants` - Component variant definitions
@@ -107,19 +108,19 @@ module.exports = {
   twTheme: {
     themes: [
       "light", // Built-in light theme as default
-      "dark",  // Built-in dark theme
+      "dark", // Built-in dark theme
       {
         // Custom theme
-        "brand": {
-          "primary": "#3b82f6",
+        brand: {
+          primary: "#3b82f6",
           "primary-content": "#ffffff",
           "primary-focus": "#2563eb",
-          "secondary": "#f59e0b",
+          secondary: "#f59e0b",
           "secondary-content": "#000000",
           "secondary-focus": "#d97706",
           // ... other semantic colors
-        }
-      }
+        },
+      },
     ],
   },
 };
@@ -130,6 +131,7 @@ module.exports = {
 The plugin provides both pre-built CSS components and semantic color utilities:
 
 **Using Pre-built CSS Components:**
+
 ```html
 <!-- Buttons with built-in variants -->
 <button class="btn btn-primary btn-md">Primary Action</button>
@@ -146,10 +148,11 @@ The plugin provides both pre-built CSS components and semantic color utilities:
 ```
 
 **Using Semantic Color Utilities:**
+
 ```jsx
 function CustomButton({ children, variant = "primary" }) {
   return (
-    <button 
+    <button
       className={`
         bg-${variant} text-${variant}-content 
         hover:bg-${variant}-focus focus:ring-${variant}
@@ -163,14 +166,13 @@ function CustomButton({ children, variant = "primary" }) {
 
 function Card({ children }) {
   return (
-    <div className="bg-base-100 text-base-content border-base-300 rounded-lg p-6">
-      {children}
-    </div>
+    <div className="bg-base-100 text-base-content border-base-300 rounded-lg p-6">{children}</div>
   );
 }
 ```
 
 **Using Component Variants API:**
+
 ```typescript
 import { button } from '@ownui/tw-theme/variants';
 
@@ -192,20 +194,21 @@ function Button({ variant = 'primary', size = 'md' }) {
 module.exports = {
   plugins: ["@ownui/tw-theme"],
   twTheme: {
-    root: ":root",                    // CSS root selector
-    colorScheme: "light dark",        // CSS color-scheme values
+    root: ":root", // CSS root selector
+    colorScheme: "light dark", // CSS color-scheme values
     themes: [
-      "light",                        // Built-in light theme
-      "dark",                         // Built-in dark theme
-      "custom-theme-name",            // Reference to custom theme
+      "light", // Built-in light theme
+      "dark", // Built-in dark theme
+      "custom-theme-name", // Reference to custom theme
       {
-        "theme-name": {               // Inline custom theme
+        "theme-name": {
+          // Inline custom theme
           primary: "#color",
           // ... other colors
-        }
-      }
-    ]
-  }
+        },
+      },
+    ],
+  },
 };
 ```
 
@@ -226,7 +229,6 @@ For creating single custom themes:
 }
 ```
 
-
 ## Built-in CSS Components
 
 The plugin includes pre-built, fully-styled CSS components that work seamlessly with the semantic theming system. These components are automatically available when you include the plugin.
@@ -238,9 +240,11 @@ The plugin includes pre-built, fully-styled CSS components that work seamlessly 
 The button component provides a comprehensive set of variants and sizes with built-in accessibility features.
 
 **Base Classes:**
+
 - `.btn` - Base button styles with semantic theming
 
 **Theme Variants (Semantic Colors):**
+
 - `.btn-primary` - Primary action button
 - `.btn-secondary` - Secondary action button
 - `.btn-accent` - Accent button
@@ -253,10 +257,12 @@ The button component provides a comprehensive set of variants and sizes with bui
 - `.btn-link` - Link-styled button
 
 **Style Modifiers (Visual Styles):**
+
 - `.btn-outline` - Outlined style modifier
 - `.btn-solid` - Solid style modifier (default)
 
 **Size Variants:**
+
 - `.btn-xs` - Extra small button
 - `.btn-sm` - Small button
 - `.btn-md` - Medium button (default)
@@ -264,6 +270,7 @@ The button component provides a comprehensive set of variants and sizes with bui
 - `.btn-xl` - Extra large button
 
 **Usage Example:**
+
 ```html
 <!-- Primary button with medium size -->
 <button class="btn btn-primary btn-md">Click me</button>
@@ -280,9 +287,11 @@ The button component provides a comprehensive set of variants and sizes with bui
 A fully-featured dropdown component with menu support.
 
 **Base Classes:**
+
 - `.dropdown` - Base dropdown container
 
 **Usage Example:**
+
 ```html
 <div class="dropdown">
   <button class="btn btn-primary">Menu</button>
@@ -297,9 +306,11 @@ A fully-featured dropdown component with menu support.
 Loading spinner component with various styles.
 
 **Base Classes:**
+
 - `.loader` - Base loader/spinner styles
 
 **Usage Example:**
+
 ```html
 <div class="loader"></div>
 ```
@@ -314,7 +325,7 @@ All CSS components follow a hierarchical custom property pattern:
   background-color: var(--btn-bg);
   color: var(--btn-fg);
   border-color: var(--btn-border);
-  
+
   /* Component-specific variables that cascade with theme colors */
   --btn-color: var(--color-base-200);
   --btn-bg: var(--btn-color);
@@ -329,6 +340,7 @@ All CSS components follow a hierarchical custom property pattern:
 ```
 
 This architecture ensures:
+
 - **Automatic theme adaptation**: Components automatically adapt to theme changes
 - **Consistent styling**: All components follow the same theming patterns
 - **Easy customization**: Override CSS custom properties to customize components
@@ -342,16 +354,16 @@ Switch themes at runtime using the `data-theme` attribute:
 
 ```javascript
 // Switch to dark theme
-document.documentElement.setAttribute('data-theme', 'dark');
+document.documentElement.setAttribute("data-theme", "dark");
 
 // Switch to light theme
-document.documentElement.setAttribute('data-theme', 'light');
+document.documentElement.setAttribute("data-theme", "light");
 
 // Switch to custom theme
-document.documentElement.setAttribute('data-theme', 'corporate');
+document.documentElement.setAttribute("data-theme", "corporate");
 
 // Remove theme (use default)
-document.documentElement.removeAttribute('data-theme');
+document.documentElement.removeAttribute("data-theme");
 ```
 
 ### Built-in Themes
@@ -359,6 +371,7 @@ document.documentElement.removeAttribute('data-theme');
 The plugin includes two built-in themes:
 
 #### Light Theme
+
 ```css
 :root {
   --color-primary: #3b82f6;
@@ -371,6 +384,7 @@ The plugin includes two built-in themes:
 ```
 
 #### Dark Theme
+
 ```css
 [data-theme="dark"] {
   --color-primary: #60a5fa;
@@ -392,28 +406,28 @@ const customTheme = {
   "color-primary": "#3b82f6",
   "color-primary-content": "#ffffff",
   "color-primary-focus": "#2563eb",
-  
+
   // Secondary colors
   "color-secondary": "#f59e0b",
   "color-secondary-content": "#000000",
   "color-secondary-focus": "#d97706",
-  
+
   // Accent colors
   "color-accent": "#10b981",
   "color-accent-content": "#000000",
   "color-accent-focus": "#059669",
-  
+
   // Neutral colors
   "color-neutral": "#64748b",
   "color-neutral-content": "#000000",
   "color-neutral-focus": "#475569",
-  
+
   // Base/Background colors
   "color-base-100": "#ffffff",
   "color-base-200": "#f1f5f9",
   "color-base-300": "#e2e8f0",
   "color-base-content": "#1e293b",
-  
+
   // State colors
   "color-info": "#0ea5e9",
   "color-info-content": "#000000",
@@ -422,7 +436,7 @@ const customTheme = {
   "color-warning": "#f59e0b",
   "color-warning-content": "#000000",
   "color-error": "#ef4444",
-  "color-error-content": "#ffffff"
+  "color-error-content": "#ffffff",
 };
 ```
 
@@ -436,25 +450,25 @@ const flexibleTheme = {
   primary: "#3b82f6",
   secondary: "#f59e0b",
   accent: "#10b981ff", // with alpha
-  
+
   // RGB/RGBA
   neutral: "rgb(100, 116, 139)",
   "neutral-content": "rgba(0, 0, 0, 0.8)",
-  
+
   // HSL/HSLA
   info: "hsl(198, 93%, 60%)",
   success: "hsla(142, 76%, 36%, 0.9)",
-  
+
   // Named colors
   warning: "orange",
   error: "red",
-  
+
   // CSS custom properties
   "base-100": "var(--color-custom-bg)",
-  
+
   // Special values
   transparent: "transparent",
-  current: "currentColor"
+  current: "currentColor",
 };
 ```
 
@@ -463,6 +477,7 @@ const flexibleTheme = {
 For each semantic color, the following utility classes are automatically generated:
 
 ### Background Colors
+
 - `bg-primary`, `bg-secondary`, `bg-accent`, `bg-neutral`
 - `bg-primary-content`, `bg-secondary-content`, etc.
 - `bg-primary-focus`, `bg-secondary-focus`, etc.
@@ -470,19 +485,23 @@ For each semantic color, the following utility classes are automatically generat
 - `bg-info`, `bg-success`, `bg-warning`, `bg-error`
 
 ### Text Colors
+
 - `text-primary`, `text-secondary`, `text-accent`, `text-neutral`
 - `text-primary-content`, `text-secondary-content`, etc.
 - `text-base-content`, `text-info`, `text-success`, `text-warning`, `text-error`
 
 ### Border Colors
+
 - `border-primary`, `border-secondary`, `border-accent`, `border-neutral`
 - `border-base-200`, `border-base-300`, etc.
 
 ### Ring Colors
+
 - `ring-primary`, `ring-secondary`, `ring-accent`, `ring-neutral`
 - `ring-info`, `ring-success`, `ring-warning`, `ring-error`
 
 ### Other Utilities
+
 - `divide-*` - Divide colors for lists
 - `decoration-*` - Text decoration colors
 - `placeholder-*` - Placeholder text colors
@@ -495,7 +514,7 @@ The package exports a structured variants system for component theming. This is 
 ### Importing Variants
 
 ```typescript
-import { button, dropdown, loader } from '@ownui/tw-theme/variants';
+import { button, dropdown, loader } from "@ownui/tw-theme/variants";
 ```
 
 ### Button Variants Structure
@@ -503,32 +522,32 @@ import { button, dropdown, loader } from '@ownui/tw-theme/variants';
 ```typescript
 // Theme variants - semantic color-based button styles
 button.theme = {
-  'primary': 'btn-primary',
-  'secondary': 'btn-secondary',
-  'accent': 'btn-accent',
-  'neutral': 'btn-neutral',
-  'info': 'btn-info',
-  'success': 'btn-success',
-  'warning': 'btn-warning',
-  'error': 'btn-error',
-  'ghost': 'btn-ghost',
-  'link': 'btn-link',
+  primary: "btn-primary",
+  secondary: "btn-secondary",
+  accent: "btn-accent",
+  neutral: "btn-neutral",
+  info: "btn-info",
+  success: "btn-success",
+  warning: "btn-warning",
+  error: "btn-error",
+  ghost: "btn-ghost",
+  link: "btn-link",
 };
 
 // Style variants - visual style modifiers
 button.variant = {
-  'outline': 'btn-outline',
-  'solid': 'btn-solid',
-  'ghost': 'btn-ghost',
+  outline: "btn-outline",
+  solid: "btn-solid",
+  ghost: "btn-ghost",
 };
 
 // Size variants
 button.size = {
-  'xs': 'btn-xs',
-  'sm': 'btn-sm',
-  'md': 'btn-md',
-  'lg': 'btn-lg',
-  'xl': 'btn-xl'
+  xs: "btn-xs",
+  sm: "btn-sm",
+  md: "btn-md",
+  lg: "btn-lg",
+  xl: "btn-xl",
 };
 ```
 
@@ -549,7 +568,7 @@ function Button({ variant = 'primary', size = 'md', styleVariant }: ButtonProps)
   const themeClass = button.theme[variant];
   const sizeClass = button.size[size];
   const variantClass = styleVariant ? button.variant[styleVariant] : '';
-  
+
   return (
     <button className={`btn ${themeClass} ${sizeClass} ${variantClass}`.trim()}>
       Click me
@@ -564,6 +583,7 @@ function Button({ variant = 'primary', size = 'md', styleVariant }: ButtonProps)
 ```
 
 This approach provides:
+
 - **Type safety**: TypeScript autocomplete for all available variants
 - **Consistency**: Ensures correct class name usage across your codebase
 - **Maintainability**: Centralized variant definitions that stay in sync with CSS
@@ -580,7 +600,7 @@ For large theme objects (1000+ colors), the plugin is optimized:
 // Performance test example
 const largeTheme = {};
 for (let i = 0; i < 1000; i++) {
-  largeTheme[`color-${i}`] = `#${i.toString(16).padStart(6, '0')}`;
+  largeTheme[`color-${i}`] = `#${i.toString(16).padStart(6, "0")}`;
 }
 
 // generateThemeProperties handles this efficiently
@@ -604,16 +624,16 @@ const invalidTheme = {
 
 ```javascript
 // React styled-components example
-import styled from 'styled-components';
+import styled from "styled-components";
 
 const Button = styled.button`
   background-color: var(--color-primary);
   color: var(--color-primary-content);
-  
+
   &:hover {
     background-color: var(--color-primary-focus);
   }
-  
+
   &:focus {
     ring: 2px solid var(--color-primary);
   }
@@ -623,36 +643,31 @@ const Button = styled.button`
 ### Component Library Integration
 
 **Option 1: Using Pre-built CSS Components**
+
 ```tsx
 // Simplest approach - use built-in CSS components
 interface ButtonProps {
-  variant?: 'primary' | 'secondary' | 'accent' | 'neutral';
-  size?: 'sm' | 'md' | 'lg';
-  styleVariant?: 'outline' | 'solid' | 'ghost';
+  variant?: "primary" | "secondary" | "accent" | "neutral";
+  size?: "sm" | "md" | "lg";
+  styleVariant?: "outline" | "solid" | "ghost";
   children: React.ReactNode;
 }
 
-export function Button({ 
-  variant = 'primary', 
-  size = 'md', 
-  styleVariant,
-  children 
-}: ButtonProps) {
+export function Button({ variant = "primary", size = "md", styleVariant, children }: ButtonProps) {
   const variantClass = `btn-${variant}`;
   const sizeClass = `btn-${size}`;
-  const styleClass = styleVariant ? `btn-${styleVariant}` : '';
-  
+  const styleClass = styleVariant ? `btn-${styleVariant}` : "";
+
   return (
-    <button className={`btn ${variantClass} ${sizeClass} ${styleClass}`.trim()}>
-      {children}
-    </button>
+    <button className={`btn ${variantClass} ${sizeClass} ${styleClass}`.trim()}>{children}</button>
   );
 }
 ```
 
 **Option 2: Using Component Variants API (Type-safe)**
+
 ```tsx
-import { button } from '@ownui/tw-theme/variants';
+import { button } from "@ownui/tw-theme/variants";
 
 interface ButtonProps {
   variant?: keyof typeof button.theme;
@@ -661,27 +676,25 @@ interface ButtonProps {
   children: React.ReactNode;
 }
 
-export function Button({ 
-  variant = 'primary', 
-  size = 'md',
-  styleVariant,
-  children 
-}: ButtonProps) {
+export function Button({ variant = "primary", size = "md", styleVariant, children }: ButtonProps) {
   const classes = [
-    'btn',
+    "btn",
     button.theme[variant],
     button.size[size],
-    styleVariant ? button.variant[styleVariant] : ''
-  ].filter(Boolean).join(' ');
-  
+    styleVariant ? button.variant[styleVariant] : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
+
   return <button className={classes}>{children}</button>;
 }
 ```
 
 **Option 3: Custom Components with Semantic Colors**
+
 ```tsx
 // Build your own component using semantic color utilities
-export function CustomButton({ variant = 'primary', children }: ButtonProps) {
+export function CustomButton({ variant = "primary", children }: ButtonProps) {
   return (
     <button
       className={`
@@ -792,7 +805,9 @@ This ensures that CSS components are pre-processed and available as JavaScript o
 ```css
 /* Theme for e-commerce */
 @plugin "@ownui/tw-theme" {
-  themes: light --default, dark --prefersdark;
+  themes:
+    light --default,
+    dark --prefersdark;
 }
 ```
 
@@ -807,9 +822,7 @@ function ProductCard({ product }) {
         <div className="flex justify-between items-center mt-4">
           <span className="text-primary font-bold text-lg">${product.price}</span>
           {/* Using built-in button component */}
-          <button className="btn btn-primary btn-md">
-            Add to Cart
-          </button>
+          <button className="btn btn-primary btn-md">Add to Cart</button>
         </div>
       </div>
     </div>
@@ -850,27 +863,12 @@ function Dashboard() {
       <nav className="bg-primary text-primary-content p-4">
         <h1 className="text-xl font-bold">Corporate Dashboard</h1>
       </nav>
-      
+
       <main className="p-6">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <StatCard 
-            title="Revenue" 
-            value="$12,345" 
-            change="+12%" 
-            variant="success" 
-          />
-          <StatCard 
-            title="Users" 
-            value="1,234" 
-            change="+5%" 
-            variant="info" 
-          />
-          <StatCard 
-            title="Orders" 
-            value="567" 
-            change="-2%" 
-            variant="warning" 
-          />
+          <StatCard title="Revenue" value="$12,345" change="+12%" variant="success" />
+          <StatCard title="Users" value="1,234" change="+5%" variant="info" />
+          <StatCard title="Orders" value="567" change="-2%" variant="warning" />
         </div>
       </main>
     </div>
@@ -896,13 +894,13 @@ function ThemeProvider({ tenant, children }) {
   useEffect(() => {
     // Load tenant-specific theme
     const themeConfig = {
-      tenant1: 'corporate',
-      tenant2: 'vibrant',
-      tenant3: 'minimal'
+      tenant1: "corporate",
+      tenant2: "vibrant",
+      tenant3: "minimal",
     };
-    
-    const themeName = themeConfig[tenant] || 'light';
-    document.documentElement.setAttribute('data-theme', themeName);
+
+    const themeName = themeConfig[tenant] || "light";
+    document.documentElement.setAttribute("data-theme", themeName);
   }, [tenant]);
 
   return children;
@@ -933,10 +931,10 @@ function ThemeProvider({ tenant, children }) {
 
 ```javascript
 // Check if theme exists
-console.log(document.documentElement.getAttribute('data-theme'));
+console.log(document.documentElement.getAttribute("data-theme"));
 
 // Verify CSS custom properties
-console.log(getComputedStyle(document.documentElement).getPropertyValue('--color-primary'));
+console.log(getComputedStyle(document.documentElement).getPropertyValue("--color-primary"));
 ```
 
 #### 3. Missing Utility Classes
@@ -951,7 +949,7 @@ module.exports = {
   content: [
     "./src/**/*.{js,ts,jsx,tsx,html}", // Make sure your files are included
   ],
-  plugins: ["@ownui/tw-theme"]
+  plugins: ["@ownui/tw-theme"],
 };
 ```
 
@@ -962,8 +960,8 @@ module.exports = {
 **Solution**: Ensure proper imports and type definitions:
 
 ```typescript
-import type { ThemeColors, PluginOptions } from '@ownui/tw-theme';
-import { generateThemeProperties } from '@ownui/tw-theme';
+import type { ThemeColors, PluginOptions } from "@ownui/tw-theme";
+import { generateThemeProperties } from "@ownui/tw-theme";
 ```
 
 ### Performance Issues
@@ -994,8 +992,8 @@ module.exports = {
   plugins: ["@ownui/tw-theme"],
   twTheme: {
     debug: true, // Enable debug logging
-    themes: ["light", "dark"]
-  }
+    themes: ["light", "dark"],
+  },
 };
 ```
 

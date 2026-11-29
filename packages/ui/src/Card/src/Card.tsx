@@ -102,10 +102,9 @@ const MemoizedCardFooter = React.memo(CardFooter);
  * que ya usa el Dropdown (`AGENTS.md` §5.3) y el que conserva los tipos de
  * cada subcomponente.
  */
-interface CardCompoundComponent
-  extends React.NamedExoticComponent<
-    CardProps & React.RefAttributes<HTMLDivElement | HTMLAnchorElement | HTMLButtonElement>
-  > {
+interface CardCompoundComponent extends React.NamedExoticComponent<
+  CardProps & React.RefAttributes<HTMLDivElement | HTMLAnchorElement | HTMLButtonElement>
+> {
   Header: typeof MemoizedCardHeader;
   Title: typeof MemoizedCardTitle;
   Body: typeof MemoizedCardBody;

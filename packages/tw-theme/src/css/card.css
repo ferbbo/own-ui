@@ -102,8 +102,10 @@
      sangre se saldría por las esquinas. */
   overflow: hidden;
 
-  transition: color var(--card-transition-duration),
-    background-color var(--card-transition-duration), border-color var(--card-transition-duration),
+  transition:
+    color var(--card-transition-duration),
+    background-color var(--card-transition-duration),
+    border-color var(--card-transition-duration),
     box-shadow var(--card-transition-duration);
 }
 

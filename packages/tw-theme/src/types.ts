@@ -2,14 +2,7 @@
  * Semantic color token names
  */
 export type SemanticColorName =
-  | "primary"
-  | "secondary"
-  | "accent"
-  | "neutral"
-  | "info"
-  | "success"
-  | "warning"
-  | "error";
+  "primary" | "secondary" | "accent" | "neutral" | "info" | "success" | "warning" | "error";
 
 /**
  * Semantic color variant suffixes

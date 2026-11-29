@@ -87,8 +87,7 @@ interface ButtonIconOnlyProps {
  * - Hereda todos los atributos nativos de <button>, incluido `children`.
  */
 export interface ButtonAsButtonProps
-  extends ButtonBaseProps,
-    ButtonHTMLAttributes<HTMLButtonElement> {
+  extends ButtonBaseProps, ButtonHTMLAttributes<HTMLButtonElement> {
   as?: "button";
 }
 
@@ -99,8 +98,7 @@ export interface ButtonAsButtonProps
  * - `disabled` no aplica en <a>, así que lo prohibimos.
  */
 export interface ButtonAsAnchorProps
-  extends ButtonBaseProps,
-    Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "disabled"> {
+  extends ButtonBaseProps, Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "disabled"> {
   as: "a";
   href: string;
   disabled?: never;

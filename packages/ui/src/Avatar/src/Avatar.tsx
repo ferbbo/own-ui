@@ -86,8 +86,9 @@ const MemoizedAvatarGroup = React.memo(AvatarGroup);
 /**
  * El compound se ensambla con un cast, como el Dropdown (`AGENTS.md` §5.3).
  */
-interface AvatarCompoundComponent
-  extends React.NamedExoticComponent<AvatarProps & React.RefAttributes<HTMLSpanElement>> {
+interface AvatarCompoundComponent extends React.NamedExoticComponent<
+  AvatarProps & React.RefAttributes<HTMLSpanElement>
+> {
   Group: typeof MemoizedAvatarGroup;
 }
 

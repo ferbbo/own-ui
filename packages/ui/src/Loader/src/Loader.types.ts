@@ -51,8 +51,7 @@ export type LoaderElement = "div" | "span" | "output";
  * acotado y los atributos del DOM son los de un elemento real.
  */
 export interface LoaderProps
-  extends LoaderBaseProps,
-    Omit<HTMLAttributes<HTMLElement>, keyof LoaderBaseProps> {
+  extends LoaderBaseProps, Omit<HTMLAttributes<HTMLElement>, keyof LoaderBaseProps> {
   /** Elemento a renderizar. Por defecto, `div`. */
   as?: LoaderElement;
 }

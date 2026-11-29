@@ -10,14 +10,7 @@ import { HTMLAttributes, ReactNode } from "react";
  * hacia `--color-base-content`. Ver la anatomía de `css/avatar.css`.
  */
 export type AvatarTheme =
-  | "primary"
-  | "secondary"
-  | "accent"
-  | "neutral"
-  | "info"
-  | "success"
-  | "warning"
-  | "error";
+  "primary" | "secondary" | "accent" | "neutral" | "info" | "success" | "warning" | "error";
 
 /** Forma de la caja. */
 export type AvatarShape = "circle" | "square";
@@ -73,8 +66,10 @@ export type AvatarProps = AvatarBaseProps &
   Omit<HTMLAttributes<HTMLSpanElement>, keyof AvatarBaseProps>;
 
 /** Props del grupo de avatares. */
-export interface AvatarGroupProps
-  extends Omit<HTMLAttributes<HTMLSpanElement>, "children" | "className"> {
+export interface AvatarGroupProps extends Omit<
+  HTMLAttributes<HTMLSpanElement>,
+  "children" | "className"
+> {
   /** Avatares del grupo. */
   children?: ReactNode;
   /** Clases CSS adicionales. */

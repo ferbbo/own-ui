@@ -1,4 +1,1 @@
-export * from './dom.ts'
-
-
-
+export * from "./dom.ts";
