@@ -10,7 +10,8 @@ const meta: Meta<typeof Loader> = {
     layout: "centered",
     docs: {
       description: {
-        component: "Componente Loader para mostrar estados de carga con diferentes tamaños y colores.",
+        component:
+          "Componente Loader para mostrar estados de carga con diferentes tamaños y colores.",
       },
     },
   },
