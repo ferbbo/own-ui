@@ -22,17 +22,23 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v5
-        with:
-          node-version: 20
-          registry-url: 'https://registry.npmjs.org'
-
+      # pnpm ANTES que Node: desde setup-node@v5 la cache del gestor de
+      # paquetes esta activada por defecto y la action busca `pnpm` en el
+      # PATH al arrancar. Con el orden al reves el job muere con
+      # "Unable to locate executable file: pnpm".
       - name: Setup pnpm
         # Sin `version:` a proposito: action-setup@v4 toma la version del
         # campo `packageManager` del package.json (pnpm@10.7.0) y avisa si se
         # le dan las dos. Una sola fuente de verdad.
         uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 20
+          registry-url: 'https://registry.npmjs.org'
+          # La cache del store la lleva el paso explicito de mas abajo.
+          package-manager-cache: false
 
       - name: Get pnpm store directory
         id: pnpm-cache
