@@ -200,29 +200,43 @@
   --btn-shadow: none;
 }
 
+/* Ghost y link son roles sin color propio: `--btn-color` les llega de la base
+   (`--color-base-200`) y como texto sobre la superficie del tema daba 1.1:1.
+   Van con el color de texto del tema. */
 .btn-ghost {
   --btn-bg: #0000;
   --btn-border: #0000;
-  --btn-fg: var(--btn-color, currentColor);
+  --btn-fg: var(--color-base-content);
   --btn-shadow: none;
 }
 
-/* Link respeta el rol (usa --btn-color), no hardcodea primary */
 .btn-link {
   --btn-bg: #0000;
   --btn-border: #0000;
-  --btn-fg: var(--btn-color, currentColor);
+  --btn-fg: var(--color-base-content);
   --btn-shadow: none;
   --btn-border-width: 0;
   text-decoration: underline;
 }
 
-/* Soft: "tint" suave basado en el rol */
+/* Soft: "tint" suave basado en el rol.
+   El `-content` del rol esta pensado para ir sobre el relleno solido, no sobre
+   el tint, asi que el texto se deriva: mitad rol, mitad texto del tema. El
+   fixture e2e `button/` mide el ratio WCAG de los ocho roles en los dos temas. */
 .btn-soft {
   --btn-bg: color-mix(in oklab, var(--btn-color) 10%, var(--color-base-200));
   --btn-border: color-mix(in oklab, var(--btn-color) 14%, var(--color-base-200));
+  --btn-fg: color-mix(in oklab, var(--btn-color) 50%, var(--color-base-content));
   --btn-shadow: none;
-  /* --btn-fg queda como venga del rol */
+}
+
+/* Pulsado: refuerza el tint en vez de saltar al relleno solido del rol, sobre
+   el que el texto derivado no se lee. El texto baja al 40% del rol para
+   compensar el tint mas intenso. */
+.btn-soft:active:not(.btn-active) {
+  --btn-bg: color-mix(in oklab, var(--btn-color) 18%, var(--color-base-200));
+  --btn-border: color-mix(in oklab, var(--btn-color) 22%, var(--color-base-200));
+  --btn-fg: color-mix(in oklab, var(--btn-color) 40%, var(--color-base-content));
 }
 
 /* Dash: como outline + dashed */
@@ -240,6 +254,12 @@
 .btn-active {
   --btn-bg: color-mix(in oklab, var(--btn-color), #000 var(--btn-hover-depth, 7%));
   --btn-shadow: none;
+}
+/* `:where()` para no subir la especificidad y que disabled siga ganando. */
+.btn-soft:where(.btn-active) {
+  --btn-bg: color-mix(in oklab, var(--btn-color) 18%, var(--color-base-200));
+  --btn-border: color-mix(in oklab, var(--btn-color) 22%, var(--color-base-200));
+  --btn-fg: color-mix(in oklab, var(--btn-color) 40%, var(--color-base-content));
 }
 
 /* =========================================================

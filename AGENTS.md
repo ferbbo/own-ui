@@ -387,8 +387,8 @@ Dos aclaraciones del contrato de `button`, porque la intuición falla:
 
 - **No existe `variant="solid"`.** El botón sólido es la *ausencia* de tratamiento: el `.btn`
   base ya pinta `--btn-bg: var(--btn-color)`. `.btn-solid` nunca existió en el CSS.
-- **`ghost` es un rol, no un tratamiento** (`theme="ghost"`): fija el color de texto desde
-  `--btn-color`. Estaba duplicado en los dos mapas hasta el lote 5.
+- **`ghost` es un rol, no un tratamiento** (`theme="ghost"`): no tiene color propio, así que
+  pinta el texto con `--color-base-content`. Estaba duplicado en los dos mapas hasta el lote 5.
 
 ### 4.8 Convención CSS por componente — `src/css/*.css`
 
@@ -432,7 +432,7 @@ Clases existentes hoy:
 
 | Archivo | Selectores |
 |---|---|
-| `button.css` (306 ln) | `.btn`, `.btn-active`, 8 semánticos, `.btn-ghost`, `.btn-link`, `.btn-outline`, `.btn-dash`, `.btn-soft`, `.btn-{xs..xl}`, `.btn-square`, `.btn-circle`, `.btn-wide`, `.btn-block` |
+| `button.css` (328 ln) | `.btn`, `.btn-active`, 8 semánticos, `.btn-ghost`, `.btn-link`, `.btn-outline`, `.btn-dash`, `.btn-soft`, `.btn-{xs..xl}`, `.btn-square`, `.btn-circle`, `.btn-wide`, `.btn-block` |
 | `dropdown.css` (540 ln) | `.dropdown` (wrapper), `.dropdown-open`, `.dropdown-trigger` (+ `-active`, sobre `.btn`), `.dropdown-menu` (+ `-open`/`-closed`), `.dropdown-item` (+ selected/disabled/text), **8** semánticos, `.dropdown-{xs..xl}`, `.dropdown-{ghost,bordered,compact}`, y los mismos tres grupos repetidos con prefijo `.dropdown-menu-*`, más un bloque `prefers-reduced-motion` |
 | `loader.css` (119 ln) | `.loader`, `.loader-spinner`, `@keyframes loader-spin`, `.loader-{2xs..lg}`, 8 colores + `.loader-current` (hereda `currentColor`, L5), soporte `prefers-reduced-motion` |
 | `input.css` (335 ln) | `.input-field`, `.input` (la caja), `.input-label`, `.input-control`, `.input-icon`, `.input-description`, `.input-error-message`, 8 semánticos **sobre el borde**, `.input-{outline,ghost,bordered}`, `.input-{xs..xl}`, `.input-{invalid,readonly,disabled}` |

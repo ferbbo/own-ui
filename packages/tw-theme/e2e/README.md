@@ -35,6 +35,7 @@ e2e/fixtures/<caso>/{tailwind.config.js, input.css, index.html}
 | `custom-root-scope` | 12    | La opción `root`: aplicar el tema a un ámbito y no a `:root`                                       |
 | `base-surfaces`     | 18    | La escala de superficies `base-100/200/300` (lote 4)                                               |
 | `component-styles`  | 21    | Que el CSS de componentes publicado define de verdad `.btn`, `.dropdown` y `.loader` (lote 1)      |
+| `button`            | 24    | **Contraste AA medido** de `ghost`, `link` y `soft` en reposo, pulsado y activo                    |
 | `dropdown`          | 31    | Posicionamiento, elevación y orden de importación del menú y el trigger (lote 6)                   |
 | `input`             | 26    | El rol colorea el borde y el anillo de foco, no el relleno del campo (lote 10)                     |
 | `card`              | 20    | Superficie, separadores de las partes, tratamientos del marco y card accionable (lote 12)          |
