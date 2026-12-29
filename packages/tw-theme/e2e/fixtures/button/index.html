@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Button Test</title>
+    <link rel="stylesheet" href="output.css" />
+    <style>
+      body {
+        margin: 0;
+        padding: 20px;
+        font-family: system-ui, -apple-system, sans-serif;
+      }
+      .test-section {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 20px;
+        padding: 20px;
+        border: 2px solid #ccc;
+        border-radius: 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Roles sin relleno: el texto va sobre la superficie del tema. -->
+    <div class="test-section">
+      <button class="btn btn-md btn-ghost" id="ghost">ghost</button>
+      <button class="btn btn-md btn-link" id="link">link</button>
+      <button class="btn btn-md btn-ghost btn-active" id="ghost-active">ghost active</button>
+      <button class="btn btn-md btn-ghost" id="ghost-disabled" disabled>ghost disabled</button>
+      <button class="btn btn-md btn-primary" id="plain-disabled" disabled>disabled</button>
+    </div>
+
+    <!-- Soft: relleno tenue del rol y texto derivado. -->
+    <div class="test-section">
+      <button class="btn btn-md btn-primary btn-soft" id="soft-primary">primary</button>
+      <button class="btn btn-md btn-secondary btn-soft" id="soft-secondary">secondary</button>
+      <button class="btn btn-md btn-accent btn-soft" id="soft-accent">accent</button>
+      <button class="btn btn-md btn-neutral btn-soft" id="soft-neutral">neutral</button>
+      <button class="btn btn-md btn-info btn-soft" id="soft-info">info</button>
+      <button class="btn btn-md btn-success btn-soft" id="soft-success">success</button>
+      <button class="btn btn-md btn-warning btn-soft" id="soft-warning">warning</button>
+      <button class="btn btn-md btn-error btn-soft" id="soft-error">error</button>
+      <button class="btn btn-md btn-primary btn-soft" id="soft-disabled" disabled>disabled</button>
+    </div>
+
+    <!-- Soft con el modificador btn-active. -->
+    <div class="test-section">
+      <button class="btn btn-md btn-primary btn-soft btn-active" id="soft-active-primary">
+        primary
+      </button>
+      <button class="btn btn-md btn-secondary btn-soft btn-active" id="soft-active-secondary">
+        secondary
+      </button>
+      <button class="btn btn-md btn-accent btn-soft btn-active" id="soft-active-accent">
+        accent
+      </button>
+      <button class="btn btn-md btn-neutral btn-soft btn-active" id="soft-active-neutral">
+        neutral
+      </button>
+      <button class="btn btn-md btn-info btn-soft btn-active" id="soft-active-info">info</button>
+      <button class="btn btn-md btn-success btn-soft btn-active" id="soft-active-success">
+        success
+      </button>
+      <button class="btn btn-md btn-warning btn-soft btn-active" id="soft-active-warning">
+        warning
+      </button>
+      <button class="btn btn-md btn-error btn-soft btn-active" id="soft-active-error">error</button>
+      <button class="btn btn-md btn-primary btn-soft btn-active" id="soft-active-disabled" disabled>
+        disabled
+      </button>
+    </div>
+  </body>
+</html>

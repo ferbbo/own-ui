@@ -387,8 +387,8 @@ Dos aclaraciones del contrato de `button`, porque la intuición falla:
 
 - **No existe `variant="solid"`.** El botón sólido es la *ausencia* de tratamiento: el `.btn`
   base ya pinta `--btn-bg: var(--btn-color)`. `.btn-solid` nunca existió en el CSS.
-- **`ghost` es un rol, no un tratamiento** (`theme="ghost"`): fija el color de texto desde
-  `--btn-color`. Estaba duplicado en los dos mapas hasta el lote 5.
+- **`ghost` es un rol, no un tratamiento** (`theme="ghost"`): no tiene color propio, así que
+  pinta el texto con `--color-base-content`. Estaba duplicado en los dos mapas hasta el lote 5.
 
 ### 4.8 Convención CSS por componente — `src/css/*.css`
 
